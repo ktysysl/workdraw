@@ -1,0 +1,263 @@
+// WorkDraw — masaüstü kabuğu (eski adı: Çak Bi Sistım)
+const { app, BrowserWindow, ipcMain, dialog, Menu, shell, clipboard, nativeImage } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+const APP_NAME = 'WorkDraw';
+// Ad değişse de otomatik kayıt, son açılanlar ve görseller aynı klasörde kalsın
+try { app.setPath('userData', path.join(app.getPath('appData'), 'Çak Bi Sistım')); } catch (_) {}
+let win = null;
+let pendingFile = null;
+let rendererReady = false;
+let state = { dirty: false, filePath: null, title: '' };
+let forceClose = false;
+let closeAfterSave = false;
+// birden çok proje sekmesi: kapatırken herhangi biri kaydedilmemişse sor
+const anyDirty = () => (state.any !== undefined ? !!state.any : !!state.dirty);
+
+const fileFromArgs = (argv) => argv.slice(1).find((a) => /\.(wdf|cbs|json)$/i.test(a) && fs.existsSync(a));
+
+function readProjectFile(p) {
+  return { text: fs.readFileSync(p, 'utf8'), name: path.basename(p), path: p };
+}
+
+// Dosyalar yeni proje sekmesinde açılır; açık projeler kapanmadığı için eskisi gibi sormaya gerek yok.
+function askDiscard() {
+  return true;
+}
+
+function openPath(p) {
+  if (!p) return;
+  if (!rendererReady) { pendingFile = p; return; }
+  if (!askDiscard()) return;
+  try { win.webContents.send('open-file', readProjectFile(p)); }
+  catch (e) { dialog.showErrorBox(APP_NAME, 'Dosya açılamadı:\n' + p + '\n\n' + e.message); }
+}
+
+function updateTitle() {
+  if (!win) return;
+  const name = state.filePath ? path.basename(state.filePath) : (state.title || 'Adsız proje');
+  win.setTitle((state.dirty ? '• ' : '') + name + ' — ' + APP_NAME + ' v' + app.getVersion());
+  win.setDocumentEdited(!!state.dirty);
+}
+
+function buildMenu() {
+  const send = (cmd) => () => win && win.webContents.send('menu', cmd);
+  const tpl = [
+    {
+      label: 'Dosya',
+      submenu: [
+        { label: 'Yeni proje', click: send('new') },
+        { label: 'Aç…', accelerator: 'CmdOrCtrl+O', registerAccelerator: false, click: send('open') },
+        { type: 'separator' },
+        { label: 'Kaydet', accelerator: 'CmdOrCtrl+S', registerAccelerator: false, click: send('save') },
+        { label: 'Farklı kaydet…', accelerator: 'CmdOrCtrl+Shift+S', registerAccelerator: false, click: send('saveas') },
+        { type: 'separator' },
+        { label: 'Çıkış', role: 'quit' },
+      ],
+    },
+    {
+      label: 'Düzen',
+      submenu: [
+        { label: 'Geri al', accelerator: 'CmdOrCtrl+Z', registerAccelerator: false, click: send('undo') },
+        { label: 'Yinele', accelerator: 'CmdOrCtrl+Shift+Z', registerAccelerator: false, click: send('redo') },
+        { type: 'separator' },
+        { label: 'Kes', role: 'cut' },
+        { label: 'Kopyala', role: 'copy' },
+        { label: 'Yapıştır', role: 'paste' },
+      ],
+    },
+    {
+      label: 'Görünüm',
+      submenu: [
+        { label: 'Tam ekran', role: 'togglefullscreen' },
+        { label: 'Yenile', role: 'reload' },
+        { label: 'Geliştirici araçları', role: 'toggleDevTools' },
+      ],
+    },
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(tpl));
+}
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1440,
+    height: 900,
+    minWidth: 900,
+    minHeight: 600,
+    title: APP_NAME + ' v' + app.getVersion(),
+    backgroundColor: '#eceff5',
+    autoHideMenuBar: true,
+    icon: path.join(__dirname, 'app', 'icon.png'),
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, spellcheck: false },
+  });
+  win.on('page-title-updated', (e) => e.preventDefault()); // başlık her zaman "… — WorkDraw vX.Y.Z"
+  win.maximize();
+  win.loadFile(path.join(__dirname, 'app', 'index.html'));
+
+  // Web bağlantıları programın içinde değil, varsayılan tarayıcıda açılır
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, url) => {
+    if (!url.startsWith('file://')) { e.preventDefault(); if (/^https?:\/\//i.test(url)) shell.openExternal(url); }
+  });
+
+  win.on('close', (e) => {
+    if (forceClose || !anyDirty()) return;
+    e.preventDefault();
+    const r = dialog.showMessageBoxSync(win, {
+      type: 'question',
+      buttons: ['Kaydet', 'Kaydetme', 'Vazgeç'],
+      defaultId: 0,
+      cancelId: 2,
+      title: APP_NAME,
+      message: 'Değişiklikler kaydedilsin mi?',
+      detail: 'Kaydetmezsen son değişikliklerin bir sonraki açılışta yine de geri yüklenir, ama .wdf dosyana yazılmaz.',
+    });
+    if (r === 0) { closeAfterSave = true; win.webContents.send('menu', 'closesave'); }
+    else if (r === 1) { forceClose = true; win.close(); }
+  });
+  win.on('closed', () => { win = null; });
+}
+
+/* ---------- IPC ---------- */
+ipcMain.on('ready', () => {
+  rendererReady = true;
+  if (pendingFile) { const p = pendingFile; pendingFile = null; try { win.webContents.send('open-file', readProjectFile(p)); } catch (e) { dialog.showErrorBox(APP_NAME, 'Dosya açılamadı:\n' + p); } }
+});
+
+ipcMain.on('set-state', (_e, s) => {
+  state = { ...state, ...s };
+  updateTitle();
+  if (closeAfterSave && !anyDirty()) { closeAfterSave = false; forceClose = true; win.close(); }
+});
+
+ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
+  let target = p;
+  if (!target) {
+    const r = await dialog.showSaveDialog(win, {
+      title: 'Projeyi kaydet',
+      defaultPath: path.join(app.getPath('documents'), defaultName || 'proje.wdf'),
+      filters: [{ name: 'WorkDraw projesi', extensions: ['wdf'] }],
+    });
+    if (r.canceled || !r.filePath) { closeAfterSave = false; return null; }
+    target = r.filePath;
+    if (!/\.wdf$/i.test(target)) target += '.wdf';
+  }
+  // eski .cbs / .json proje kaydedilirken aynı adla .wdf'ye dönüştürülür (eski dosyaya dokunulmaz)
+  let converted = null;
+  if (/\.(cbs|json)$/i.test(target)) { converted = target; target = target.replace(/\.(cbs|json)$/i, '.wdf'); }
+  try {
+    fs.writeFileSync(target + '.tmp', text, 'utf8');
+    fs.renameSync(target + '.tmp', target);
+    app.addRecentDocument(target);
+    return { path: target, converted };
+  } catch (e) {
+    closeAfterSave = false;
+    dialog.showErrorBox(APP_NAME, 'Kaydedilemedi:\n' + target + '\n\n' + e.message);
+    return null;
+  }
+});
+
+ipcMain.handle('open-project', async () => {
+  if (!askDiscard()) return null;
+  const r = await dialog.showOpenDialog(win, {
+    title: 'Proje aç',
+    defaultPath: app.getPath('documents'),
+    properties: ['openFile'],
+    filters: [{ name: 'WorkDraw projesi', extensions: ['wdf', 'cbs', 'json'] }],
+  });
+  if (r.canceled || !r.filePaths[0]) return null;
+  app.addRecentDocument(r.filePaths[0]);
+  return readProjectFile(r.filePaths[0]);
+});
+
+const EXT_NAMES = { png: 'PNG görsel', jpg: 'JPG görsel', pdf: 'PDF belge', svg: 'SVG vektör', json: 'JSON', wdf: 'WorkDraw projesi', cbs: 'WorkDraw projesi (eski)', vsdx: 'Visio çizimi', vssx: 'Visio şablonu' };
+ipcMain.handle('save-as', async (_e, { defaultName, data }) => {
+  const ext = (path.extname(defaultName || '').slice(1) || 'png').toLowerCase();
+  const r = await dialog.showSaveDialog(win, {
+    title: 'Dışa aktar',
+    defaultPath: path.join(app.getPath('documents'), defaultName),
+    filters: [{ name: EXT_NAMES[ext] || ext.toUpperCase(), extensions: [ext] }],
+  });
+  if (r.canceled || !r.filePath) return null;
+  let target = r.filePath;
+  if (!target.toLowerCase().endsWith('.' + ext)) target += '.' + ext;
+  try { fs.writeFileSync(target, Buffer.from(data)); return { path: target }; }
+  catch (e) { dialog.showErrorBox(APP_NAME, 'Kaydedilemedi:\n' + e.message); return null; }
+});
+
+ipcMain.handle('open-path', async (_e, p) => {
+  try {
+    if (typeof p !== 'string' || !/\.(wdf|cbs|json)$/i.test(p) || !fs.existsSync(p)) return { error: 'Dosya bulunamadı' };
+    app.addRecentDocument(p);
+    return readProjectFile(p);
+  } catch (e) { return { error: e.message }; }
+});
+
+ipcMain.handle('show-in-folder', async (_e, p) => {
+  try { if (typeof p === 'string' && fs.existsSync(p)) { shell.showItemInFolder(p); return true; } } catch (_) {}
+  return false;
+});
+
+ipcMain.handle('copy-image', async (_e, dataUrl) => {
+  try { clipboard.writeImage(nativeImage.createFromDataURL(String(dataUrl))); return true; } catch (_) { return false; }
+});
+
+/* ---------- yazdırma ---------- */
+ipcMain.handle('list-printers', async () => {
+  try {
+    const ps = await win.webContents.getPrintersAsync();
+    return ps.map((p) => ({ name: p.name, displayName: p.displayName || p.name, isDefault: !!p.isDefault }));
+  } catch (e) { return []; }
+});
+
+ipcMain.handle('print-pages', async (_e, { pages, wMM, hMM, deviceName, copies, color, silent }) => {
+  const os = require('os');
+  const tmp = path.join(os.tmpdir(), 'workdraw-baski-' + Date.now() + '.html');
+  const html = '<!doctype html><html><head><meta charset="utf-8"><style>@page{margin:0}html,body{margin:0;padding:0}'
+    + 'img{display:block;width:' + wMM + 'mm;height:' + hMM + 'mm;break-after:page;page-break-after:always}'
+    + 'img:last-child{break-after:auto;page-break-after:auto}</style></head><body>'
+    + pages.map((u) => '<img src="' + u + '">').join('') + '</body></html>';
+  fs.writeFileSync(tmp, html, 'utf8');
+  const pw = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true } });
+  try {
+    await pw.loadFile(tmp);
+    await pw.webContents.executeJavaScript('Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))).then(()=>true)');
+    const opts = {
+      silent: !!silent,
+      printBackground: true,
+      color: color !== false,
+      copies: Math.max(1, Math.min(99, (copies | 0) || 1)),
+      margins: { marginType: 'none' },
+      scaleFactor: 100,
+      landscape: wMM > hMM,
+      pageSize: { width: Math.round(Math.min(wMM, hMM) * 1000), height: Math.round(Math.max(wMM, hMM) * 1000) },
+    };
+    if (deviceName) opts.deviceName = deviceName;
+    return await new Promise((res) => pw.webContents.print(opts, (ok, reason) => res({ ok: !!ok, reason: reason || '' })));
+  } catch (e) {
+    return { ok: false, reason: e.message };
+  } finally {
+    setTimeout(() => { try { pw.destroy(); } catch (_) {} fs.unlink(tmp, () => {}); }, 3000);
+  }
+});
+
+/* ---------- açılış ---------- */
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', (_e, argv) => {
+    if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
+    openPath(fileFromArgs(argv));
+  });
+  app.whenReady().then(() => {
+    app.setAppUserModelId('com.kutay.cakbisistim');
+    Menu.setApplicationMenu(null); // menü sayfanın içinde (Dosya, Düzen, Ekle, Görünüm, Yardım)
+    pendingFile = fileFromArgs(process.argv) || null;
+    createWindow();
+  });
+  app.on('window-all-closed', () => app.quit());
+}

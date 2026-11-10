@@ -1,0 +1,78 @@
+{
+  "name": "cak-bi-sistim",
+  "productName": "WorkDraw",
+  "version": "2.5.0",
+  "description": "WorkDraw — sistem ağacı ve şema tahtası",
+  "author": "Kutay Soysal",
+  "main": "main.js",
+  "private": true,
+  "build": {
+    "appId": "com.kutay.cakbisistim",
+    "productName": "WorkDraw",
+    "executableName": "WorkDraw",
+    "copyright": "© 2026 Kutay Soysal",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "afterPack": "./afterPack.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "WorkDraw",
+      "artifactName": "WorkDraw-Kurulum-${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "WorkDraw",
+      "language": "1055",
+      "installerLanguages": [
+        "tr_TR"
+      ],
+      "deleteAppDataOnUninstall": false
+    },
+    "fileAssociations": [
+      {
+        "ext": "wdf",
+        "name": "WorkDrawProje",
+        "description": "WorkDraw projesi",
+        "icon": "build/file.ico",
+        "role": "Editor"
+      },
+      {
+        "ext": "cbs",
+        "name": "WorkDrawEskiProje",
+        "description": "WorkDraw projesi (eski .cbs)",
+        "icon": "build/file.ico",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "jspdf": "^2.5.1",
+    "mammoth": "^1.6.0",
+    "pdfjs-dist": "^3.11.174",
+    "resedit": "^1.7.2"
+  }
+}

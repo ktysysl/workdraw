@@ -1,0 +1,143 @@
+# WorkDraw sürüm notları
+
+Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
+
+## 2.5.0 (5 Kasım 2026)
+- **Proje sekmeleri (üstte)**: pencerenin en üstünde tarayıcı gibi bir sekme şeridi; her sekme ayrı bir **açık proje**. (Alttaki "Tablolar" sekmeleri hâlâ bir projenin içindeki tablolardır.) Her projenin kendi geri alma geçmişi, dosya yolu, "kaydedilmemiş" noktası ve çalışma alanları vardır; sekme değiştirince çizim kaldığı yerden (yakınlaştırma dahil) açılır.
+  - **+ düğmesi / Dosya → Yeni proje**: açılan pencerede proje adı, **çalışma alanı** (Yok, A0–A6, B4, B5, Letter, Legal, Tabloid, Full HD, 4:3 ya da **Özel**: cm / mm / inç / px), yön, "alanın dışına çıkmasın" ve "dışa aktarmayı bu alanla sınırla" seçilir. Örn. A3 yatay seçince yeni sekmede A3 çerçevesi hazır gelir. Son seçim hatırlanır. "Şablondan başla…" yeni sekmede şablon ekranını açar.
+  - **Dosya aç / şablon / örnek proje / Visio'dan yeni proje** boş olmayan bir projenin üstüne yazmaz, **yeni sekmede** açılır (geçerli sekme boşsa onun yerine geçer). Aynı dosya zaten açıksa o sekmeye geçilir. Dosyaya çift tıklayınca (masaüstü) yeni sekmede açılır; eski "değişiklikler kaybolabilir" uyarısı kalktı.
+  - **Sekme**: tıkla = geç; × (ya da orta tuş, Ctrl+W) = kapat (kaydedilmemişse sorar); sağ tık = Yeniden adlandır, Projeyi çoğalt (yeni sekmede kopya), Kapat, Diğerlerini kapat. Ctrl+Tab / Ctrl+Shift+Tab sekmeler arasında gezer. Başlıktaki turuncu nokta kaydedilmemiş değişiklik demektir. Son sekme kapanınca açılış ekranı gelir.
+  - **Pencereyi kapatırken**: herhangi bir sekmede kaydedilmemiş değişiklik varsa tek soru çıkar; "Kaydet" hepsini sırayla kaydeder (dosyası olmayanlar için kaydetme penceresi açılır).
+  - **Otomatik kayıt**: açık tüm sekmeler (geçerli proje ve diğerleri) kapanıp açılınca geri gelir; geri alma geçmişi geri gelmez. Tarayıcı sürümünde depolama sınırı (~5 MB) dolarsa yalnızca geçerli proje yedeklenir.
+- **Projeler arası kopyala–yapıştır**: bir projede şekilleri seç, Ctrl+C; başka sekmeye geç, Ctrl+V. Görseller, tablolar, QR, bağlantılar, gruplar ve alt kutular gelir; görsel verisi hedef projeye de aktarılır; eski projedeki tablolara giden bağlantılar (ve etiket kaynakları) temizlenir. Yapıştırılan öğeler ekranın ortasına gelir ve hedef projede çalışma alanı varsa **"Alana sığdır" penceresi** kendiliğinden açılır (seçili öğeler, orantılı sığdır; "Vazgeç" dersen olduğu gibi kalır). Böylece A4'te çizilmiş şemayı A3 projesine tek hamlede alıp sığdırabilirsin; tablolar bozulmadan ölçeklenir.
+- Test: 3 yeni paket (sekme geçişi, yeni proje + A3, yapıştırma + sığdırma, ayrı geri alma, yeniden açılışta sekmelerin dönmesi, aynı dosya iki kez, kapatma soruları, pencere kapanırken toplu kaydetme, görsel/bağlantı aktarımı, şablonun yeni sekmede açılması) ve eski 25 paket geçti.
+- Bilinen sınırlar (sekmeler): sekmeler sürüklenerek yeniden sıralanamaz; her proje kendi çizim ölçeğini (1:50 gibi) korur, farklı ölçekli iki mimari projeden yapıştırılan mimari öğeler (oda, duvar, kapı) gerçek ölçüsünü değil piksel boyutunu taşır; sekmeler arası geri al yoktur (her proje ayrı).
+
+## 2.4.0 (5 Kasım 2026)
+- **Çalışma alanı**: üst menüde yeni **Alan** menüsü (Ekle menüsünde de "Çalışma alanı…"). Tahtada çerçeveli bir alan çizer; kağıt ya da ekran boyutunu temsil eder. Her tahtada birden fazla alan olabilir; proje dosyasına kaydedilir.
+  - **Ölçüler**: A0, A1, A2, A3, A4, A5, A6, B4, B5, Letter, Legal, Tabloid, Full HD (1920×1080), 4:3 (1024×768) ya da **Özel ölçü**. Dikey/yatay seçilir. Genişlik ve yükseklik **cm, mm, inç ya da px** cinsinden yazılır; birim değişince değerler dönüştürülür (1 inç = 96 px). Alt satırda px karşılığı görünür. **İç boşluk** (kenar payı) ayarlanır; sığdırma bu payın içine yapılır.
+  - **Çerçeve**: mavi çerçeve, kesikli iç boşluk çizgisi ve sol üstte başlık (ad + ölçü). **Başlığı sürükle** = alan ve içindeki çizim birlikte taşınır (bağlantıların ara noktaları da gider); **Alt + sürükle** = yalnız alan. Başlığa tıkla = ayarlar penceresi (ölçü değiştir, sil, içindekileri seç). Sağ alt köşe tutamacı alanı boyutlandırır (Shift: oran korunur).
+  - **Sınırla**: "Sürüklerken şekiller alanın dışına çıkmasın" işaretliyse kutular alanın iç boşluğunun içinde kalır. **Dışa aktarmayı bu alanla sınırla** işaretliyse PNG / SVG / PDF ve baskı yalnız bu alanı verir (alan bir sayfa gibi çıkar).
+- **Çizimi alana sığdır / ger / taşı** (Alan menüsü): hedef alan, kaynak (tüm çizim ya da seçili öğeler) ve işlem seçilir. Pencerede ölçek ve en küçük yazı boyutu önceden gösterilir.
+  - **Orantılı sığdır**: tüm çizim aynı oranda ölçeklenir ve alanın ortasına (ya da sol üste) yerleşir. Varsayılan olarak küçük çizimi büyütmez; "Küçükse büyüt" ile büyütür.
+  - **Ger**: en ve boy ayrı ölçeklenerek alan doldurulur. Görsel, QR ve semboller oranını korur.
+  - **Yüzde ile ölçekle**: yazılan yüzdeyle ölçekler.
+  - **Yalnız taşı**: boyutlar değişmez.
+  - **Yapı korunur**: tablolarda satır/sütun sayısı, hücre yazıları ve hücre oranları aynı kalır (sütun ve satırlar ölçeklenir); bağlantılar aynı kutuları bağlar, elle çizilmiş çizgilerin ara noktaları birlikte ölçeklenir; QR/görsel kare/oranlı kalır; döndürülmüş kutular ve gizli yazılar korunur. Yazı boyutu, çizgi kalınlığı ve kutu iç boşlukları ölçeğe uyar; sığmayan yazı otomatik küçültülür. Ölçekli (mimari) çizimlerde çizim ölçeği (1:50 gibi) gerçek uzunluklar bozulmasın diye otomatik ayarlanır. Tek adımda **geri alınır** (Ctrl+Z).
+  - Alan ölçüsünü değiştirirken "içindeki çizimi yeni ölçüye sığdır" kutusu işaretlenebilir. "Seçili öğeleri alana taşı…" seçilenleri alanın ortasına getirir. Kilitli öğeler de birlikte ölçeklenir (yapı bozulmasın diye); tahtanın tamamı kilitliyse işlem yapılmaz.
+- **Çakışma kontrolü** (Alan → Çakışma kontrolü…): sol tarafta panel. Üç tür sorun bulur ve tuvalde işaretler: **şekiller üst üste** (kırmızı; iç içe duran kapsayıcı çerçeve, aynı grup ve altlık sayılmaz), **çizgi şeklin içinden geçiyor** (turuncu), **alan dışında** (mavi; hangi alana göre bakılacağı seçilir). Satıra tıklayınca öğe seçilir ve ekranda gösterilir. "Hafif örtüşmeleri yoksay (en çok %30)" seçeneği vardır.
+  - **Düzeltme**: elle sürükle ya da **Çakışanları ayır** (şekilleri en az hareketle ayırır, alt kutular ve gruplar birlikte gider, 12 px boşluk; geri alınabilir) ya da **Alana çek** (alan dışındakileri içeri alır). Çizgi-şekil çakışmaları otomatik düzeltilmez; şekli ya da çizginin kırılma noktasını elle kaydır.
+  - Sığdırma sonrası **yeni** çakışma çıkarsa panel kendiliğinden açılır; önceden var olanlar yalnız bildirilir.
+- **Tablo düzeltmesi**: tablo küçültüldükten sonra (örn. geri al ile) satırlar eski yüksekliğe şişebiliyordu; düzeltildi.
+- Test: 12 şablon ve tablo/QR/görsel/döndürülmüş kutu/elle çizilmiş çizgi içeren zor çizimle A0–A6 sığdırma (konum sapması ≤ 0,01 px, bağlantılar ve tablo yapısı aynı, yeni çakışma yok), germe, geri alma, 1.500 kutulu çizim (tarama 0,2 sn, sığdırma 2,6 sn) ve eski 19 test paketi geçti.
+
+## 2.3.0 (5 Kasım 2026)
+- **Sayfayı yayınla (QR ile telefondan aç)**: Dosya → "Sayfayı yayınla…". Açık çizim sayfası kendi sunucuna (Cloudflare Worker ya da Fly.io) yüklenir; QR kodu okutan telefonda açılır (yakınlaştır −/+ düğmeleri, parmakla büyütme). Sonradan **Güncelle** dersen bağlantı aynı kalır, basılı QR güncel içeriği gösterir. Pencerede: sunucu adresi, yayın parolası, PIN, "Bağlantıyı dene", bağlantıyı kopyala, "QR kod olarak tahtaya ekle", "Yayını kaldır". QR penceresinde "Yayınlanan sayfa" hazır düğmesi var.
+- **Gizli yazılar**: yazıya sağ tık → Yazıyı gizle. Artık gizlenen yazı **ekrandan kaybolmaz**; harf/hane sayısı kadar `*` görünür (boşluklar korunur). "Baskıda gizle": ekranda açık, baskı/dışa aktarma/yayında `*`. "Tamamen gizle": programda da `*`; düzenlemek için çift tık gerçek yazıyı gösterir. Dışa aktarmalar (PNG, PDF, SVG, Visio, baskı) da aynı sayıda `*` kullanır.
+- **PIN ile açma**: yayınlanan sayfada `*` görünür; "🔒 Gizli bilgiler" düğmesi → PIN. Gerçek yazılar **sayfa kaynağında hiç yoktur**, doğru PIN girilince ayrı istekle gelir. 5 yanlış denemede 15 dk kilitlenir. 2 dk sonra otomatik yeniden gizlenir. Sayfa arama motorlarına kapalıdır (noindex), adres tahmin edilemez (16 karakter rastgele).
+- **QR ortasında WD logosu**: programın amblemindeki Wd harfleri (sarı zemin olmadan) QR'ın ortasına konur. Renk: **Siyah**, **Kod rengi** ya da **Yok**. "Logo çevresini temizle" işaretliyken logonun altındaki kare noktalar silinir (okunaklı olur); kapatılırsa harfler noktaların üstüne biner. Logo açıkken hata düzeltme otomatik En yüksek olur. 24 farklı denemede (içerik uzunluğu, renk, temizleme açık/kapalı) kodlar ayrı bir çözücüyle okundu.
+- Sunucu seçenekleri: **Cloudflare Worker** (`workdraw-worker.js`; KV bağlantısı `PAGES`, gizli değer `PUBLISH_TOKEN`) ya da **Fly.io** (`workdraw-fly.zip`: Node sunucusu + Dockerfile + `fly.toml` + `OKU-BENI.md`; veri `/data` diskinde; gizli değer `PUBLISH_TOKEN`; bölge fra). Kurulum (kısa): `fly launch --no-deploy --copy-config --name workdraw --region fra` → `fly volumes create workdraw_data --size 1 --region fra` → `fly secrets set PUBLISH_TOKEN="…"` → `fly deploy --ha=false`; adres `https://workdraw.fly.dev`. Yayın parolası uzun ve rastgele seçilmeli. Yayın bilgisi (adres, PIN) proje dosyasına yazılır; yayın parolası yalnızca bilgisayardaki uygulama ayarında durur.
+- Sınır: gizleme yalnızca kutu yazılarında; tablo hücreleri gizlenemez.
+
+## 2.2.0 (5 Kasım 2026)
+- **QR kod**: araç çubuğunda **Ekle → QR kod** ve üst menüde **Ekle → QR kod…**. Açılan pencerede içerik yazılır; yanda canlı önizleme görünür. Hazır şablonlar: **Web bağlantısı** (https://), **Cihaz etiketi** (Cihaz / IP / Konum / Seri no satırları), **Serbest metin**.
+- Ayarlar: hata düzeltme düzeyi (Düşük %7, Orta %15, Yüksek %25, En yüksek %30), kod rengi, zemin rengi. Kod rengi zeminden açıksa (ters renk) uyarı çıkar. İçerik çok uzunsa "Tahtaya ekle" kapanır ve uyarı gösterir.
+- **Yerleştirme**: "Tahtaya ekle"den sonra tahtada tıkla (140 px) ya da sürükleyerek boyutunu belirle; sürüklerken önizleme görünür. Kare kalır.
+- **Düzenleme**: QR'a çift tık ya da sağ tık → "QR içeriğini düzenle…". Tek adımda geri alınır. Boyutlandırma köşe tutamacıyla, oran korunarak yapılır.
+- Türkçe karakterler (ç, ğ, ş, ı, ö, ü) doğru kodlanır; internet gerekmez (kod üretici uygulamanın içinde).
+- QR bir görsel öğesi gibi davranır: kopyala/yapıştır, taşı, kilitle, döndür, katman. **SVG, PNG, PDF** çıktılarında net gelir; **Visio (.vsdx)** çıktısına resim olarak gider.
+- Test: dört hata düzeltme düzeyinde, 28–900 karakterlik içerikle üretilen kodlar ayrı bir QR çözücüyle okunup içerik birebir doğrulandı.
+
+## 2.1.0 (4 Kasım 2026)
+- **Tablo (draw.io tarzı)**: araç çubuğunda yeni **Tablo** menüsü (Ekle menüsünde de "Tablo…"). 10×10 ızgarada fareyi gezdirerek satır × sütun seçilir (örn. 3 × 4), **Başlık satırı** ve **Kapsayıcı** kutucukları vardır. Seçtikten sonra tahtada tıkla (varsayılan boyut) ya da sürükleyerek tablonun boyutunu belirle; sürüklerken önizleme görünür.
+- **Boyutlandırma**: tablo seçiliyken hücre çizgilerinin üstüne gelince çıkan tutamaçlarla **sütun genişliği / satır yüksekliği** sürüklenir (Shift: toplam boyut değişmesin, komşu hücre telafi etsin). Köşe tutamacı tüm tabloyu orantılı ölçekler. Yazısı sığmayan satır otomatik büyür.
+- **Hücre düzenleme**: hücreye çift tık; **Tab / Shift+Tab** hücreler arası geçer (son hücrede Tab yeni satır ekler), Ctrl+Enter ya da Esc bitirir. Yazı tipi, boyut, kalın/italik, hizalama, yazı/dolgu/kenar rengi ve kenar kalınlığı üst biçim çubuğundan tüm tabloya uygulanır.
+- **Sağ tık → Tablo**: hücreyi düzenle, üstüne/altına satır ekle, soluna/sağına sütun ekle, satırı/sütunu sil, başlık satırı aç/kapat, başlık rengi, satır/sütun boyutlarını eşitle.
+- **Kapsayıcı**: işaretliyse tablo arkada durur; üstüne konan öğeler tabloyla birlikte taşınır.
+- Kopyala/yapıştır/çoğalt, geri al, kilitleme, döndürme, katmanlar çalışır; kopyalar bağımsızdır. **SVG, PNG, PDF** çıktılarında hücre çizgileri ve yazılar gelir; **Visio (.vsdx)** çıktısında her hücre ayrı dikdörtgen olarak gider.
+
+## 2.0.1 (3 Kasım 2026)
+- Sürüm numarası 2.0.1 oldu (1.10.1'e göre yeni özellik yok; yeni logo/ikon, hizala/eşit aralık, akıllı kılavuzlar ve özel renk geçmişi bu sürümde).
+
+## 1.10.1 (3 Kasım 2026)
+- **Yeni logo, ikon ve amblem**: sarı zeminli **WORKDRAW yazı logosu** üst çubukta ve açılış ekranında (açık/koyu temada aynı); sarı zeminli **Wd amblemi** masaüstü/başlat menüsü/görev çubuğu ikonu, pencere ve tarayıcı sekmesi ikonu, Hakkında penceresi ve yükleyici ikonu. **.wdf dosya ikonu** da yeni Wd amblemiyle (altında WDF bandı).
+- Kaynak görseller: `build/icon.ico`, `build/icon.png`, `build/file.ico`, `build/file.png`, `app/icon.png` (Electron projesi).
+
+## 1.10.0 (3 Kasım 2026)
+- **Hizala / eşit aralık**: iki veya daha fazla kutu seçilince üst çubuktaki **Hizala** düğmesi, Yerleşim menüsü ve sağ tık menüsünde: sola / yatay ortala / sağa / üste / dikey ortala / alta hizala; **yatay ve dikey eşit aralık** (3+ kutu; kutuların kenarları arası boşluk eşitlenir, uçtakiler yerinde kalır; farklı boyutlu kutularda da çalışır). Alt kutular ve gruplar birlikte gider, kilitliler yerinde kalır. Tek adımda geri alınır.
+- **Akıllı kılavuzlar**: kutu sürüklerken diğer kutularla kenar/orta hizasına yaklaşınca mıknatıs gibi oturur ve pembe kılavuz çıkar; iki kutu arasında ya da bir sıranın devamında boşluk eşitleniyorsa mesafe etiketiyle gösterilir. Bağlı olduğu kutuya göre ortalanınca çizgi düzleşir. **Alt** basılıysa kılavuz yok.
+- **Hafif eğim düzleştirme**: iki kutuyu çizgiyle bağlayınca (ve çizgi ucu başka kutuya taşınınca) karşılıklı yüzler arasındaki 14 px'e kadar kayma otomatik giderilir; kutu kaydırılır, Ctrl+Z ile geri alınır. Mevcut çizimler için Hizala menüsü / Yerleşim → **Çizgileri düzleştir** (seçili kutuların çizgileri, seçim yoksa tümü; 16 px'e kadar).
+- Düzleştirme yalnızca başka çizgileri bozmayacak kutuyu (ve alt kutularını) kaydırır; kilitli ya da başka çizgilere bağlı kutulara dokunmaz.
+
+## 1.9.2 (1 Kasım 2026)
+- **Özel renk geçmişi**: renk penceresinde (yazı, dolgu, kenar, çizgi rengi) ve arka plan penceresinde seçtiğin her özel renk "Özel renklerim" bölümüne eklenir (en son kullanılan başta, en çok 16). Tıklayınca o renk uygulanır; sağ tık tek rengi siler; "Temizle" hepsini siler. Etiket sayfasındaki yazı/şerit rengi kutularında da son özel renkler öneri olarak çıkar. Liste uygulamayı kapatıp açınca da durur.
+
+## 1.9.1 (1 Kasım 2026)
+- **Çizgi atlaması düzeltildi**: bir kutunun yan bağlantı noktasından çıkan, kısa kırılmalı (dirsekli) çizgi, kırılma köşesine yakın bir yerde başka çizgiyle kesişiyorsa artık sonradan çizilen çizgi öncekinin üzerinden atlıyor. Önceden bu kesişimler köşe payı yüzünden atlanmıyordu.
+- Bilinen sınır: kesişim kırılma köşesine yaklaşık 3 px'ten daha yakınsa atlama çizilmez.
+
+## 1.9.0 (1 Kasım 2026)
+- **285 yeni sembol** (kendi çizimlerim; dışarıdan aktarma yok), Semboller menüsünde toplam 688:
+  - Yeni kategoriler: **Mantık kapıları, dijital** (AND/OR/NOT/NAND/NOR/XOR/XNOR, IEC dikdörtgen kapılar, flip-flop'lar, MUX/DEMUX, sayıcı, DIP entegre, ADC/DAC, 7 segment), **Santral, şalt, OG** (güç/akım/gerilim trafosu, direkler, OG/AG hatları, SF6 ayırıcı, prafuda, santral türleri), **Otomasyon, sensör** (PLC ve G/Ç modülleri, HMI, sürücü, sensörler, şalterler, pnömatik), **Boru, vana, armatür** (boru parçaları, vanalar, pompalar, tanklar, radyatör, sayaç, sprinkler).
+  - Mevcut kategorilere: redresör tüpleri ve köprü, trafo/şok bobin çeşitleri, doğru akım makineleri, jog butonu, klemens, sıhhi tesisat detayları, gaz, paratoner ve topraklama, DIN alıcılar, kat planı eşyaları (ağaç, halı, yemek masası, otomobil, havuz…).
+  - Elektronik ek semboller: anten, IGBT, termokupl, filtre blokları, besleme/kaynak, buzzer, optokuplör, Schottky, varistör.
+
+## 1.8.0 (29 Ekim 2026)
+- **Mimari kroki**: Mimari menüsünde oda, duvar, bölme, L duvar, kolon, kapı (tek/çift/sürme), pencere, merdiven, ölçü çizgisi, kuzey oku. Gerçek ölçekli (1:20–1:200); ilk mimari öğede ölçek 1:50 olur. Kapı ve pencere duvara oturur.
+- **Altlık**: Katman → Altlık yap ile oda soluk ve kilitli olur; elektrik/tesisat üstüne çizilir.
+- **Katman sistemi**: katman paneli, gizle/kilitle/açıklık/kabloların arkasına al, öğeleri katmana taşı, katmanları birleştir. Çıktılara (PNG, PDF, SVG, Visio) yansır.
+- **Sigorta panosu**: şalter sayısı ayarlanır; her şalterin üstünde giriş, altında çıkış noktası. Tekli sigorta şalteri.
+- **Elektrik yük tablosu**: çizimdeki lamba, priz, hat ve gücü devre devre çıkarır; Excel (.xlsx) olarak dışa aktarır (yük tablosu, cihaz listesi, özet).
+- **Yeni açılış ekranı**: Boş çizim · Çalışma şeması · Teknik çizim · Yerleşim krokisi · IT · Broadcast · Etiket · Örnek proje; 16 şablon.
+- Menüler araç çubuğunun altında kalmıyor; yakınlaştırma 16 kata çıktı; çok küçük sembollerin yazısı kolay seçiliyor; Broadcast/IT sembolleri ana Semboller menüsünde.
+
+## 1.7.0
+- **Semboller menüsü**: 354 sembol, 9 kategori; arama. Sembol sözlüğü, teknik tablolar ve hesap yardımcıları (referans penceresi).
+- **cm cetvelleri** ve çizim ölçeği; cetveller yazdırma ve dışa aktarmada da çıkar.
+
+## 1.6.x
+- Şebeke logosu ve gruplama (Ctrl+G); yazıyı gizle.
+
+## 1.5.0 (28 Ekim 2026)
+- **Elektrik menüsü** ve açılışta **Elektrik şeması** şablonu, 27 sembolle: sigorta, otomatik sigorta, kaçak akım rölesi, şalter, röle/kontaktör, elektrik panosu, sayaç, priz, ikili priz, grup priz (priz sayısı 1–12), fiş, anahtar, çift anahtar, ampul, lamba (şema), spot, LED panel/floresan, fan, UPS, PDU (rack priz, kabine oturur), akü, jeneratör, motor, transformatör, güneş paneli, buat, topraklama.
+- **IT menüsüne eklenenler**: kullanıcı, kullanıcı grubu, dizüstü, monitör, yazıcı, IP telefon, akıllı telefon, tablet, kablosuz erişim noktası, router (ağ), güvenlik duvarı, bulut/internet, veritabanı, NAS, IP kamera, modem.
+- **Yeni araç çubuğu** (üstte): Çizgi · Şekil · Yazı · Broadcast · IT · Elektrik · Kütüphane · Ekle. Menüler aşağı açılır. Çizgi menüsünde "Çizgi çiz (L)" ve yeni çizgi ayarları var. Ekle menüsünde Görsel ve Dosya var. Biçim çubuğu yalnızca bir şey seçiliyken görünür; açılıp kapanınca tahta kaymaz.
+- **Döndür**: başlıktaki Döndür düğmesi, sağ tık menüsü ve Düzen menüsü üzerinden sağa/sola 90° ve 180°. Sembol, yazı, görsel ve kutularda çalışır. Bağlantılar dönen noktayla birlikte gider; PNG, PDF, SVG ve Visio çıktılarına (Angle) yansır.
+- **Çizgileri sürükleme**: çizgiye basılı tutup sürükle. Bağlı dirsek çizgide tutulan parça kayar; uçları serbest çizgi bütün olarak taşınır.
+- Broadcast **router** sade ve simetrik yeniden çizildi.
+- Küçük sembollerde etiket sembolden geniş olabilir; artık harf harf kırılmıyor.
+
+## 1.4.8
+- Visio dışa aktarımı Visio'nun kendi dosya düzenine getirildi: zip'te klasör kaydı yok, `[Content_Types].xml` başta, yazı tipi Calibri. Önceden dosyalar yalnızca LibreOffice'te açılıyordu.
+
+## 1.4.2 – 1.4.7
+- Boyuta göre ek bağlantı noktaları (kenar başına 1/3/5).
+- Switch'te port başına bağlantı noktası (portun ortasında).
+- Yayımcı: Kutay Soysal.
+- Koyu temada çizim alanı açık renkte kalır.
+- Kısayollar paneli kapalı başlar.
+- PDF dışa aktarmada kaydırırken bozulma düzeltildi (JPEG, 16 MP sınırı).
+
+## 1.4.1
+- **Şekli değiştir**: bir şekle sağ tıkla → "Şekli değiştir…" (Düzen menüsünde de var). Yazı, renk ve bağlantılar korunur.
+- Şekillerin etrafındaki + düğmeleri kaldırıldı. Alt kutu Tab veya sağ tık → "Alt kutu ekle" ile açılır.
+- Yazı boyutu kutusu 3 haneli değerlere sığıyor.
+
+## 1.4.0
+- PC piktogramı monitörsüz kasa.
+- Network switch: portlar ön yüzün tamamına; yazı altta veya üstte; 4–52 port, 1–42U, 19″/10″.
+- Rack kabine mıknatıs (Alt+sürükle: oturtmadan bırak).
+- Visio cihaz çizimleri vektör olarak gelir (EMF dahil). Kütüphane: .vssx şablonları.
+
+## 1.3.0
+- IT menüsü: Network switch, Server, PC, Rack kabin. "IT / network şeması" ve "Rack kabin planı" şablonları.
+- Visio .vsdx içe ve dışa aktarma (her tablo bir sayfa).
+
+## Bilinen sınırlar
+- Eski ikili .vsd / .vss biçimi açılmaz → Visio'da "Farklı Kaydet → .vsdx/.vssx".
+- Visio'ya giden çizgiler yapışık bağlayıcı değil, çizildiği haliyle durur. Semboller ve QR kodlar Visio'ya resim olarak gider.
+- Döndürme 90° adımlarla yapılır (serbest açı yok).
+- Tablolarda hücre birleştirme yok; satır/sütun kenar çizgisi tüm tabloda tek renk ve kalınlıktadır; tablo hücreleri gizlenemez.
+- QR kod en çok yaklaşık 2.000–2.900 karakter taşır (logo açıkken ve hata düzeltme yükseldikçe daha az); QR okuma (görselden çözme) özelliği yok.
+- Yayınlanan sayfa salt okunur bir anlık görüntüdür (SVG); çizim değişince "Güncelle" gerekir. Cloudflare ücretsiz planında günde 100.000 görüntüleme, 1.000 yayın/güncelleme sınırı var; Fly.io'da aylık fatura 5 doların altında kalırsa alınmaz.
+- Çalışma alanı: bir tahtada alan sınırı yoktur ama çok büyük alanlar (8.000 px üstü) dışa aktarırken yavaşlar. Küçültmede yazı en az 4 px'e iner; çok küçük alanlara büyük çizim sığdırınca yazı okunmaz olabilir (pencere uyarır). Ok başı boyutu ve kutu köşe yuvarlaklığı ölçeklenmez. Çakışma kontrolü sezgiseldir: dar aralıklı sembol dizilerinde (etiket kutuları birbirine biner) önceden var olan örtüşmeleri de bulabilir; "Hafif örtüşmeleri yoksay" bunları eler. Çizgi–şekil çakışmaları otomatik düzeltilmez. Etiket sayfalarında çalışma alanı yoktur.
