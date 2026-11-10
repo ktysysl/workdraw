@@ -15,6 +15,34 @@ let closeAfterSave = false;
 // birden çok proje sekmesi: kapatırken herhangi biri kaydedilmemişse sor
 const anyDirty = () => (state.any !== undefined ? !!state.any : !!state.dirty);
 
+// ---------- dil (Türkçe / English) ----------
+// Arayüz dili sayfadan bildirilir (host.setState({lang})); ilk açılışta sistem diline bakılır.
+const LANG_FILE = () => path.join(app.getPath('userData'), 'lang.txt');
+function readLang() {
+  try { const l = fs.readFileSync(LANG_FILE(), 'utf8').trim(); if (l === 'tr' || l === 'en') return l; } catch (_) {}
+  try { return String(app.getLocale() || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'; } catch (_) { return 'en'; }
+}
+let lang = 'en';
+const STR = {
+  tr: {
+    untitled: 'Adsız proje', save: 'Kaydet', dontSave: 'Kaydetme', cancel: 'Vazgeç',
+    askSave: 'Değişiklikler kaydedilsin mi?',
+    askSaveDetail: 'Kaydetmezsen son değişikliklerin bir sonraki açılışta yine de geri yüklenir, ama .wdf dosyana yazılmaz.',
+    openFail: 'Dosya açılamadı:\n', saveFail: 'Kaydedilemedi:\n', saveProject: 'Projeyi kaydet', openProject: 'Proje aç', export: 'Dışa aktar',
+    projFilter: 'WorkDraw projesi', notFound: 'Dosya bulunamadı',
+    ext: { png: 'PNG görsel', jpg: 'JPG görsel', pdf: 'PDF belge', svg: 'SVG vektör', json: 'JSON', wdf: 'WorkDraw projesi', cbs: 'WorkDraw projesi (eski)', vsdx: 'Visio çizimi', vssx: 'Visio şablonu' },
+  },
+  en: {
+    untitled: 'Untitled project', save: 'Save', dontSave: "Don't save", cancel: 'Cancel',
+    askSave: 'Save your changes?',
+    askSaveDetail: "If you don't save, your latest changes will still be restored the next time you open the app, but they won't be written to your .wdf file.",
+    openFail: 'Could not open the file:\n', saveFail: 'Could not save:\n', saveProject: 'Save project', openProject: 'Open project', export: 'Export',
+    projFilter: 'WorkDraw project', notFound: 'File not found',
+    ext: { png: 'PNG image', jpg: 'JPG image', pdf: 'PDF document', svg: 'SVG vector', json: 'JSON', wdf: 'WorkDraw project', cbs: 'WorkDraw project (legacy)', vsdx: 'Visio drawing', vssx: 'Visio stencil' },
+  },
+};
+const L = () => STR[lang] || STR.en;
+
 const fileFromArgs = (argv) => argv.slice(1).find((a) => /\.(wdf|cbs|json)$/i.test(a) && fs.existsSync(a));
 
 function readProjectFile(p) {
@@ -31,12 +59,12 @@ function openPath(p) {
   if (!rendererReady) { pendingFile = p; return; }
   if (!askDiscard()) return;
   try { win.webContents.send('open-file', readProjectFile(p)); }
-  catch (e) { dialog.showErrorBox(APP_NAME, 'Dosya açılamadı:\n' + p + '\n\n' + e.message); }
+  catch (e) { dialog.showErrorBox(APP_NAME, L().openFail + p + '\n\n' + e.message); }
 }
 
 function updateTitle() {
   if (!win) return;
-  const name = state.filePath ? path.basename(state.filePath) : (state.title || 'Adsız proje');
+  const name = state.filePath ? path.basename(state.filePath) : (state.title || L().untitled);
   win.setTitle((state.dirty ? '• ' : '') + name + ' — ' + APP_NAME + ' v' + app.getVersion());
   win.setDocumentEdited(!!state.dirty);
 }
@@ -109,12 +137,12 @@ function createWindow() {
     e.preventDefault();
     const r = dialog.showMessageBoxSync(win, {
       type: 'question',
-      buttons: ['Kaydet', 'Kaydetme', 'Vazgeç'],
+      buttons: [L().save, L().dontSave, L().cancel],
       defaultId: 0,
       cancelId: 2,
       title: APP_NAME,
-      message: 'Değişiklikler kaydedilsin mi?',
-      detail: 'Kaydetmezsen son değişikliklerin bir sonraki açılışta yine de geri yüklenir, ama .wdf dosyana yazılmaz.',
+      message: L().askSave,
+      detail: L().askSaveDetail,
     });
     if (r === 0) { closeAfterSave = true; win.webContents.send('menu', 'closesave'); }
     else if (r === 1) { forceClose = true; win.close(); }
@@ -125,10 +153,14 @@ function createWindow() {
 /* ---------- IPC ---------- */
 ipcMain.on('ready', () => {
   rendererReady = true;
-  if (pendingFile) { const p = pendingFile; pendingFile = null; try { win.webContents.send('open-file', readProjectFile(p)); } catch (e) { dialog.showErrorBox(APP_NAME, 'Dosya açılamadı:\n' + p); } }
+  if (pendingFile) { const p = pendingFile; pendingFile = null; try { win.webContents.send('open-file', readProjectFile(p)); } catch (e) { dialog.showErrorBox(APP_NAME, L().openFail + p); } }
 });
 
 ipcMain.on('set-state', (_e, s) => {
+  if (s && (s.lang === 'tr' || s.lang === 'en') && s.lang !== lang) {
+    lang = s.lang;
+    try { fs.writeFileSync(LANG_FILE(), lang, 'utf8'); } catch (_) {}
+  }
   state = { ...state, ...s };
   updateTitle();
   if (closeAfterSave && !anyDirty()) { closeAfterSave = false; forceClose = true; win.close(); }
@@ -138,9 +170,9 @@ ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
   let target = p;
   if (!target) {
     const r = await dialog.showSaveDialog(win, {
-      title: 'Projeyi kaydet',
+      title: L().saveProject,
       defaultPath: path.join(app.getPath('documents'), defaultName || 'proje.wdf'),
-      filters: [{ name: 'WorkDraw projesi', extensions: ['wdf'] }],
+      filters: [{ name: L().projFilter, extensions: ['wdf'] }],
     });
     if (r.canceled || !r.filePath) { closeAfterSave = false; return null; }
     target = r.filePath;
@@ -156,7 +188,7 @@ ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
     return { path: target, converted };
   } catch (e) {
     closeAfterSave = false;
-    dialog.showErrorBox(APP_NAME, 'Kaydedilemedi:\n' + target + '\n\n' + e.message);
+    dialog.showErrorBox(APP_NAME, L().saveFail + target + '\n\n' + e.message);
     return null;
   }
 });
@@ -164,34 +196,33 @@ ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
 ipcMain.handle('open-project', async () => {
   if (!askDiscard()) return null;
   const r = await dialog.showOpenDialog(win, {
-    title: 'Proje aç',
+    title: L().openProject,
     defaultPath: app.getPath('documents'),
     properties: ['openFile'],
-    filters: [{ name: 'WorkDraw projesi', extensions: ['wdf', 'cbs', 'json'] }],
+    filters: [{ name: L().projFilter, extensions: ['wdf', 'cbs', 'json'] }],
   });
   if (r.canceled || !r.filePaths[0]) return null;
   app.addRecentDocument(r.filePaths[0]);
   return readProjectFile(r.filePaths[0]);
 });
 
-const EXT_NAMES = { png: 'PNG görsel', jpg: 'JPG görsel', pdf: 'PDF belge', svg: 'SVG vektör', json: 'JSON', wdf: 'WorkDraw projesi', cbs: 'WorkDraw projesi (eski)', vsdx: 'Visio çizimi', vssx: 'Visio şablonu' };
 ipcMain.handle('save-as', async (_e, { defaultName, data }) => {
   const ext = (path.extname(defaultName || '').slice(1) || 'png').toLowerCase();
   const r = await dialog.showSaveDialog(win, {
-    title: 'Dışa aktar',
+    title: L().export,
     defaultPath: path.join(app.getPath('documents'), defaultName),
-    filters: [{ name: EXT_NAMES[ext] || ext.toUpperCase(), extensions: [ext] }],
+    filters: [{ name: L().ext[ext] || ext.toUpperCase(), extensions: [ext] }],
   });
   if (r.canceled || !r.filePath) return null;
   let target = r.filePath;
   if (!target.toLowerCase().endsWith('.' + ext)) target += '.' + ext;
   try { fs.writeFileSync(target, Buffer.from(data)); return { path: target }; }
-  catch (e) { dialog.showErrorBox(APP_NAME, 'Kaydedilemedi:\n' + e.message); return null; }
+  catch (e) { dialog.showErrorBox(APP_NAME, L().saveFail + e.message); return null; }
 });
 
 ipcMain.handle('open-path', async (_e, p) => {
   try {
-    if (typeof p !== 'string' || !/\.(wdf|cbs|json)$/i.test(p) || !fs.existsSync(p)) return { error: 'Dosya bulunamadı' };
+    if (typeof p !== 'string' || !/\.(wdf|cbs|json)$/i.test(p) || !fs.existsSync(p)) return { error: L().notFound };
     app.addRecentDocument(p);
     return readProjectFile(p);
   } catch (e) { return { error: e.message }; }
@@ -216,7 +247,7 @@ ipcMain.handle('list-printers', async () => {
 
 ipcMain.handle('print-pages', async (_e, { pages, wMM, hMM, deviceName, copies, color, silent }) => {
   const os = require('os');
-  const tmp = path.join(os.tmpdir(), 'workdraw-baski-' + Date.now() + '.html');
+  const tmp = path.join(os.tmpdir(), 'workdraw-print-' + Date.now() + '.html');
   const html = '<!doctype html><html><head><meta charset="utf-8"><style>@page{margin:0}html,body{margin:0;padding:0}'
     + 'img{display:block;width:' + wMM + 'mm;height:' + hMM + 'mm;break-after:page;page-break-after:always}'
     + 'img:last-child{break-after:auto;page-break-after:auto}</style></head><body>'
@@ -255,7 +286,8 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.whenReady().then(() => {
     app.setAppUserModelId('com.kutay.cakbisistim');
-    Menu.setApplicationMenu(null); // menü sayfanın içinde (Dosya, Düzen, Ekle, Görünüm, Yardım)
+    lang = readLang();
+    Menu.setApplicationMenu(null); // menü sayfanın içinde (File, Edit, Insert, View, Help)
     pendingFile = fileFromArgs(process.argv) || null;
     createWindow();
   });

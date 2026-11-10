@@ -1,6 +1,6 @@
-# Dosyadaki "workdraw-AD" yerine kendi benzersiz uygulama adını yaz (fly launch bunu senin için de yapar).
+# Replace "workdraw-AD" with your own unique app name (fly launch can do this for you).
 app = "workdraw-AD"
-primary_region = "fra"   # Frankfurt: Türkiye'ye yakın
+primary_region = "fra"   # Frankfurt: close to Turkey / central Europe
 
 [build]
 
@@ -15,9 +15,9 @@ primary_region = "fra"   # Frankfurt: Türkiye'ye yakın
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"    # kullanılmayınca durur (ücret düşer); QR okutulunca kendiliğinden açılır
+  auto_stop_machines = "stop"    # stops when idle (lower cost); starts again by itself when a QR code is scanned
   auto_start_machines = true
-  min_machines_running = 0       # 1 yaparsan ilk açılış beklemesi olmaz (aylık maliyet biraz artar)
+  min_machines_running = 0       # set to 1 to avoid the cold-start wait (monthly cost goes up a little)
 
 
 [[vm]]

@@ -2,3 +2,6 @@ node_modules/
 dist/
 *.log
 tests/app.html
+__pycache__/
+*.pyc
+tests/app_*.html

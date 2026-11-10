@@ -178,7 +178,7 @@ function waView(a){const W=vp.clientWidth,H=vp.clientHeight,pad=70;const z=Math.
   view.z=z;view.x=(W-a.w*z)/2-a.x*z;view.y=(H-a.h*z)/2-a.y*z;renderUI();renderOverlay();applyView()}
 function waSelIn(a){const ids=waContent(a);sel=new Set(ids);selEdge=null;render();toast(ids.length?ids.length+' öğe seçildi':'Bu alanın içinde öğe yok')}
 function waPick(fn){const L=waList();if(!L.length)return;const r=vp.getBoundingClientRect();
-  showCtx(r.left+70,r.top+40,L.map(a=>({l:esc(a.name||'Alan'),k:waLabel(a),run:()=>{waAct=a.id;fn(a)}})))}
+  showCtx(r.left+70,r.top+40,L.map(a=>({l:'<i data-ns style="font-style:normal">'+esc(a.name||'Alan')+'</i>',k:waLabel(a),run:()=>{waAct=a.id;fn(a)}})))}
 /* ----- alan penceresi ----- */
 let waEd=null,waS=null,waAfter=null;
 function waSync(skip){
@@ -299,7 +299,7 @@ function waDoFit(a,o){
   return {k:km,kx,ky,minFs:isFinite(mf)?mf:null,conflicts:cf,newConf:Math.max(0,cf-cf0),dropped,over:P.over};
 }
 function wfFill(){
-  const L=waList(),sel_=$('#wfTg');sel_.innerHTML=L.map(a=>`<option value="${a.id}">${esc(a.name||'Alan')} · ${esc(waLabel(a))}</option>`).join('');
+  const L=waList(),sel_=$('#wfTg');sel_.innerHTML=L.map(a=>`<option data-ns value="${a.id}">${esc(a.name||'Alan')} · ${esc(waLabel(a))}</option>`).join('');
   sel_.value=wfSt.t;$('#wfSc').value=wfSt.sc;$('#wfMd').value=wfSt.md;$('#wfPc').value=String(wfSt.pc).replace('.',',');$('#wfAl').value=wfSt.al;
   $('#wfUp').checked=wfSt.up;$('#wfFs').checked=wfSt.fs;$('#wfLw').checked=wfSt.lw;$('#wfIn').checked=wfSt.inn;
   $('#wfSc').querySelector('option[value=sel]').disabled=!sel.size;wfInfo();
@@ -380,7 +380,7 @@ const waNm=id=>{const n=get(id);if(!n)return '?';let t=String(n.text||'').split(
 function waPanelOpen(areaId){
   if(!doc)return;if(doc.kind==='tags'){toast('Etiket sayfasında kullanılmaz');return}
   waPOpen=true;$('#waP').hidden=false;$('#waPt').checked=waTol;
-  const sel_=$('#waPa');sel_.innerHTML='<option value="">Kapalı</option>'+waList().map(a=>`<option value="${a.id}">${esc(a.name||'Alan')}</option>`).join('');
+  const sel_=$('#waPa');sel_.innerHTML='<option value="">Kapalı</option>'+waList().map(a=>`<option data-ns value="${a.id}">${esc(a.name||'Alan')}</option>`).join('');
   waChk=typeof areaId==='string'&&waById(areaId)?areaId:(waChk&&waById(waChk)?waChk:'');sel_.value=waChk||'';waPanelRender();
 }
 function waPanelClose(){waPOpen=false;$('#waP').hidden=true;$('#waO').innerHTML=''}

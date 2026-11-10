@@ -1,16 +1,16 @@
-// WorkDraw yayın sunucusu — Fly.io (Node) sürümü
-// Aynı Worker kodunu (worker.mjs) çalıştırır; depolama için diskteki bir klasörü (Fly Volume) kullanır.
+// WorkDraw publishing server — Fly.io (Node) edition
+// Runs the same Worker code (worker.mjs); storage is a folder on disk (a Fly Volume).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import worker from './worker.mjs';
 
-// Cloudflare KV'ye benzeyen, dosya tabanlı basit depo
+// A simple file-based store that mimics Cloudflare KV
 class FileKV {
   constructor(dir) { this.dir = dir; fs.mkdirSync(dir, { recursive: true }); }
   file(key) {
-    // anahtar yalnızca harf, rakam, : _ - içerir; yine de dosya adını güvenli hale getir
+    // keys only contain letters, digits and : _ - ; still make the file name safe
     const safe = String(key).replace(/[^A-Za-z0-9:_-]/g, '_').replace(/:/g, '__');
     return path.join(this.dir, safe + '.json');
   }
@@ -24,7 +24,7 @@ class FileKV {
     const f = this.file(key), tmp = f + '.' + crypto.randomBytes(4).toString('hex') + '.tmp';
     const exp = opt && opt.expirationTtl ? Date.now() + opt.expirationTtl * 1000 : 0;
     await fs.promises.writeFile(tmp, JSON.stringify({ v: String(value), exp }));
-    await fs.promises.rename(tmp, f); // yarım dosya kalmasın
+    await fs.promises.rename(tmp, f); // never leave a half-written file
   }
   async delete(key) { await fs.promises.unlink(this.file(key)).catch(() => {}); }
 }
@@ -36,7 +36,7 @@ export function start({ port = 8080, dataDir = '/data', token = process.env.PUBL
   const srv = http.createServer(async (req, res) => {
     try {
       const chunks = []; let size = 0;
-      for await (const c of req) { size += c.length; if (size > MAX_BODY) { res.writeHead(413).end('Çok büyük'); return; } chunks.push(c); }
+      for await (const c of req) { size += c.length; if (size > MAX_BODY) { res.writeHead(413).end('Too large'); return; } chunks.push(c); }
       const proto = (req.headers['x-forwarded-proto'] || 'http').split(',')[0].trim();
       const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost';
       const headers = new Headers();
@@ -51,14 +51,14 @@ export function start({ port = 8080, dataDir = '/data', token = process.env.PUBL
     } catch (e) {
       console.error(e);
       if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' });
-      res.end('Sunucu hatası');
+      res.end('Server error');
     }
   });
   return new Promise((ok) => srv.listen(port, '0.0.0.0', () => ok({ srv, env })));
 }
 
 if (process.argv[1] && process.argv[1].endsWith('server.mjs')) {
-  if (!process.env.PUBLISH_TOKEN) { console.error('PUBLISH_TOKEN tanımlı değil.'); process.exit(1); }
+  if (!process.env.PUBLISH_TOKEN) { console.error('PUBLISH_TOKEN is not set.'); process.exit(1); }
   start({ port: +process.env.PORT || 8080, dataDir: process.env.DATA_DIR || '/data' })
-    .then(() => console.log('WorkDraw yayın sunucusu çalışıyor'));
+    .then(() => console.log('WorkDraw publishing server is running'));
 }

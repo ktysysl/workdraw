@@ -1,0 +1,3489 @@
+Açık projeler
+Yeni proje
+Menü
+Proje adı
+Geri al (Ctrl+Z)
+Geri al
+Yinele (Ctrl+Shift+Z)
+Yinele
+Ara (Ctrl+F)
+Ara
+Seçili ağacı (veya tümünü) düzenli diz
+Şemayı yatay ⇄ dikey çevir (bir kutu seçiliyse sadece onun ağacını)
+Seçili öğeyi döndür: sağa veya sola
+Seçili kutuları hizala, eşit aralıkla dağıt, hafif eğimli çizgileri düzleştir
+Elektrik yük tablosu: devreleri, lamba ve priz sayısını, gücü hesaplar · Excel’e aktarır
+Katmanlar: çizimi katmanlara ayır, gizle, kilitle, birleştir
+Yeni proje (Ctrl+N)
+Aç (Ctrl+O)
+Projeyi kaydet (Ctrl+S)
+Yazdır ve baskı önizleme (Ctrl+P)
+Paylaş: .wdf, PDF, görsel veya panoya kopyala
+Rack genişliği
+Yatay aynala (sağ ↔ sol)
+Dikey aynala (üst ↕ alt)
+Ş1
+Yazılan sigorta değerini tüm şalterlere uygula
+Duvar eksenleri arası, çizim ölçeğine göre gerçek ölçü
+En yakın duvarın ortasına oturt ve açılış yönünü ayarla
+Boş bırakırsan devre çizgilerden otomatik bulunur
+Küçült
+Yazıyı küçült
+Büyüt
+Yazıyı büyüt
+Kalın
+İtalik
+Hizalama
+Sola
+Sola hizala
+Ortaya
+Ortala
+Sağa
+Sağa hizala
+Yazı rengi
+Dolgu rengi
+Kenar rengi
+Kenar kalınlığı
+Katman
+Öne / arkaya
+En öne getir (Ctrl+Shift+])
+En öne getir
+Öne getir (Ctrl+])
+Öne getir
+Arkaya gönder (Ctrl+[)
+Arkaya gönder
+En arkaya gönder (Ctrl+Shift+[)
+En arkaya gönder
+Seçili öğeleri grupla (Ctrl+G) / grubu çöz (Ctrl+Shift+G)
+Bu kutuyu başka bir tabloya veya web adresine bağla
+Yanlışlıkla taşınmasın: kilitle / kilidi aç (Ctrl+L)
+Sil (Delete)
+Çizgi tipi
+Elle çiz: tıkladığın yerlerden 90° kırılır
+Elle çizimde kırılma açısı (Shift ile geçici olarak değiştir)
+Kesişen çizgilerde hangi çizgi atlasın (tüm proje)
+Ok yönü: her basışta İleri → Geri → Oksuz
+Kesikli çizgi
+Çizgi kalınlığı
+Çizgi rengi
+Çizgiyi kilitle / kilidini aç (Ctrl+L)
+Çizgiyi sil (Delete)
+Araçlar
+Çizim alanı
+Çizim ölçeği
+Katmanlar
+Gizli katmanların hepsini göster
+Kapat
+Seçili öğeleri bir katmana taşı
+Çakışma kontrolü
+Yeniden tara
+Üst üste binen şekilleri en az hareketle birbirinden ayırır (geri alınabilir)
+Alan dışında kalan şekilleri alanın içine çeker
+Kutularda ara…
+Kutularda ara
+Önceki (Shift+Enter)
+Önceki sonuç
+Sonraki (Enter)
+Sonraki sonuç
+Aramayı kapat
+Geldiğin tabloya dön
+Uzaklaştır
+Yakınlaştır
+Tümünü göster
+Tabloyu kilitle (Ctrl+Shift+L)
+Tabloyu kilitle
+Arka plan: desen ve renk
+Arka plan
+Patch panel etiket sayfası
+Tablolar
+Yeni boş tablo ekle
+Patch panel etiket sayfası ekle
+Özel arka plan rengi
+Yeni tablo adı
+Web adresi
+Özel renk listesini temizle
+Özel renk
+4–32 karakter
+QR koda yazılacak içerik (bağlantı, cihaz bilgisi, serbest metin…)
+Kağıt (ISO)
+Kağıt (ABD)
+Ekran
+Adsız proje
+Ne çizeceksin? Örn. oda krokisi, tek hat, rack, akış…
+Şablon ara
+Ağacı hizala
+Yataya çevir
+Döndür
+Hizala
+Yük
+Yeni
+Aç
+Kaydet
+Yazdır
+Paylaş
+Dışa aktar
+Panel
+Tip
+Normalli · anahtar
+Normalli · köprü
+Bağlantısız (düz geçiş)
+Sıra
+1 sıra
+2 sıra
+Jak
+Rack
+Yükseklik
+1,5U
+Üst etiket
+Alt etiket
+Yazı
+Altta
+Üstte
+↕ Ters çevir
+Şalter
+Devre adı
+Sigorta
+Hepsine uygula
+Genişlik (cm)
+Yükseklik (cm)
+Duvar kalınlığı (cm)
+Alanı yaz (m²)
+Duvara oturt
+Güç (W)
+Adet
+Gerilim (V)
+cos φ
+Devre (elle)
+Şekil
+Yazı tipi
+Boyut
+A−
+A+
+Yazı yönü
+Yatay
+Dikey ↓ (yukarıdan aşağı)
+Dikey ↑ (aşağıdan yukarı)
+Harfler alt alta
+Dolgu
+Kenar
+Kenarsız
+İnce
+Orta
+Çok kalın
+Grupla
+Bağlantı
+Kilitle
+Sil
+Yeni çizgiler
+Dirsek
+Düz
+Eğri
+Elle
+90° kırılım
+45° kırılım
+Atlama: sonra çizilen
+Atlama: dikey çizgi
+Atlama: yatay çizgi
+Atlama yok
+Ok
+Kesikli
+Renk
+Çizgiyi sil
+Bir kutuya veya çizgiye tıklayarak düzenleyin.
+Hepsini göster
+Seçiliyi taşı ▾
+Alan dışı kontrolü
+Hafif örtüşmeleri yoksay (en çok %30)
+Tara
+Çakışanları ayır
+Alana çek
+Kısayollar
+Tab
+Alt kutu aç (seçili kutudan)
+Enter
+Kardeş kutu aç
+Çift tık
+Şekle yazı ekle / düzenle
+Yazıya tıkla
+Var olan yazıyı düzenle
+Altı çizili yazı
+Tıkla: bağlı tabloya git
+Boş alana çift tık
+Yeni kutu
+Esc
+Yazmayı bitir
+Noktadan sürükle
+Bağlantı çiz, kutuya yaklaşınca yapışır
+Çizgiye tekrar tıkla
+Ok yönü: İleri → Geri → Oksuz (
+/ Çizgi
+Çizgi aracını aç / kapat: istediğin yerden çiz
+Ctrl
+Seçileni kilitle / kilidi aç
+Del
+Kutu veya çizgiyi sil
+Arkaya gönder / öne getir
+Seçilenleri grupla (birlikte seçilir ve taşınır) ·
+Shift
+: grubu çöz
+Sağ tık → Yazıyı gizle
+Baskıda gizle (baskıda * çıkar) veya tamamen gizle (programda da harf sayısı kadar *) · Yayınlanan sayfada PIN ile açılır
+Semboller
+Sekmeler ve arama; üzerine gelince anlamı · Sağ tık → Sembol bilgisi
+Cetvel
+Sol üst köşeye tıkla: çizim ölçeği (1:50, 1:100…) · Görünüm → Cetvel
+Çalışma alanı
+Alan menüsü: A0–A6 ya da cm · px · inç ile alan çiz; çizimi alana sığdır, ger, taşı · başlığından sürükle: içindekilerle taşı (Alt: yalnız alan)
+Sağ tık
+Kutu menüsü · Döndür (sağa / sola)
+Çizgiye basılı tut
+Sürükleyerek çizgiyi veya parçasını taşı
+Çizgi tipi: Elle
+Noktadan başla, tıklayarak kır; seçili çizginin parçasını sürükleyerek kaydır
+Menüden şekil seç
+Tahtada sürükleyerek boyutlandır veya tıkla
+Dosya sürükle
+Görsel, TXT, Word, PDF ekle
+Panodaki görseli/yazıyı yapıştır
+Alt
++sürükle
+Alt kutular olmadan taşı · kabine oturtmadan bırak · hizalama kılavuzlarını kapat
+Boş alanda çoklu seçim
+Boşluk / tekerlek
+Tahtayı kaydır,
++tekerlek yakınlaştırır
+Tüm tablolar
+Boş alana tıkla: köşe · Kutuya veya çizgiye tıkla: bağla · Çift tık /
+Backspace
+: son köşeyi sil ·
+Tablo kilitli
+Kilidi aç
+Geri:
+Sığdır
+Patch panel etiketi
+Panel tipi
+Jak sayısı
+Jak aralığı (mm)
+Şerit genişliği (mm)
+Şerit yüksekliği (mm)
+Şeridin solundan ilk jak merkezine (mm)
+Nasıl ölçerim?
+Jak aralığı:
+İlk jakın merkezinden son jakın merkezine kadar ölç, (jak sayısı − 1)’e böl.
+Şerit:
+Etiket penceresinin (şeffaf kapağın altındaki boşluğun) iç genişliğini ve yüksekliğini ölç.
+İlk jak:
+Pencerenin sol iç kenarından ilk jakın merkezine kadar ölç. Jaklar ortalıysa boş bırak.
+Önce tek şerit bas, panelin üstüne koyup kontrol et, sonra hepsini bas.
+En büyük boyut (pt)
+BÜYÜK HARF
+Dikey yazı
+Şerit rengi
+Şerit
+Jak ayırma çizgileri
+Köşede jak numarası
+İlk jak no
+Yazdır / PDF (1:1)…
+Hücreye tıklayıp yaz · Enter: sonraki jak · Shift+Enter: alt satır · Excel’den sütun yapıştırabilirsin
++ Şerit ekle
++ Panel ekle (üst + alt)
+Desen
+Özel renklerim
+Tüm tablolara uygula
+Bir tabloya bağla
+Yeni tablo oluştur ve bağla
+Oluştur
+Bağla
+Bağlantıya git
+Bağlantıyı kaldır
+Temizle
+Yok
+Özel
+↻ Sağa döndür
+↺ Sola döndür
+Ters çevir
+PNG görsel
+JPG görsel
+PDF belge
+tüm tablolar
+Vektör
+Visio çizimi
+.vsdx · tüm tablolar
+Elektrik yük tablosu
+Çözünürlük
+Cetvel (cm)
+Şeffaf arka plan (PNG, SVG)
+Vazgeç
+Tamam
+Sistem ağacı ve şema tahtası
+Proje dosyası: .wdf · Çıktılar: PNG, JPG, PDF, SVG
+Karşı tarafın ne yapacağına göre biçim seç. Kaydettiğin dosyayı e-posta, WhatsApp, Drive veya USB ile gönderebilirsin.
+Proje dosyası (.wdf)
+WorkDraw ile açılıp düzenlenebilir
+PDF (tüm tablolar)
+Herkes açabilir, yazdırmaya hazır
+PNG görsel (bu tablo)
+Mesajla hızlıca göndermek için
+Visio dosyası (.vsdx)
+Microsoft Visio’da açılıp düzenlenebilir
+Görseli panoya kopyala
+WhatsApp, Outlook veya Teams’e doğrudan yapıştır (Ctrl+V)
+Dosyanın klasörünü aç
+Excel’e aktar (.xlsx)
+Başvuru
+Sembol sözlüğü
+Terimler
+Teknik tablolar
+Hesaplar
+Sayfayı yayınla
+Sunucu adresi (Cloudflare Worker)
+Yayın parolası
+PIN (gizli yazıları görmek için)
+Yayınlanan bağlantı
+Bağlantıyı kopyala
+QR kod olarak tahtaya ekle
+Yayını kaldır
+Bağlantıyı dene
+Yayınla
+QR kod
+Hazır:
+Web bağlantısı
+Cihaz etiketi
+Serbest metin
+Yayınlanan sayfa
+Hata düzeltme
+Düşük (7)
+Orta (15)
+Yüksek (25)
+En yüksek (30)
+Kod rengi
+Zemin rengi
+WD logosu
+Siyah
+Logo çevresini temizle (okunaklı olur)
+Tahtaya ekle
+Ad
+Kağıt / ekran boyutu
+A0 · 841 × 1189 mm
+A1 · 594 × 841 mm
+A2 · 420 × 594 mm
+A3 · 297 × 420 mm
+A4 · 210 × 297 mm
+A5 · 148 × 210 mm
+A6 · 105 × 148 mm
+B4 · 250 × 353 mm
+B5 · 176 × 250 mm
+Letter · 8,5 × 11 inç
+Legal · 8,5 × 14 inç
+Tabloid · 11 × 17 inç
+Full HD · 1920 × 1080 px
+4:3 · 1024 × 768 px
+Özel ölçü (yaz)
+Yön
+Dikey
+Genişlik
+Birim
+inç
+İç boşluk (kenarlardan pay; sığdırma bu payın içine yapılır)
+Ölçü değişirse alanın içindeki çizimi yeni ölçüye orantılı sığdır (tablolar bozulmadan ölçeklenir)
+Sürüklerken şekiller bu alanın dışına çıkmasın
+PNG / SVG / PDF dışa aktarmayı ve yazdırmayı yalnız bu alanla sınırla
+Alanı sil
+İçindekileri seç
+Çizimi buraya sığdır…
+Çizimi alana sığdır
+Hedef alan
+Hangi öğeler
+Tüm çizim
+Seçili öğeler
+Yerleşim
+Alanın ortasına
+Sol üst köşeye
+İşlem
+Orantılı sığdır (yapı korunur)
+Ger (alanı doldur)
+Yüzde ile ölçekle
+Yalnız taşı (boyut aynı)
+Ölçek (%)
+Çizim alandan küçükse büyüt (orantılı sığdırmada; germe her zaman doldurur)
+Yazı boyutları da ölçeklensin (sığmayan yazı otomatik küçültülür)
+Çizgi ve kenarlık kalınlıkları da ölçeklensin
+Alanın iç boşluğuna uy
+Kilitli öğeler de birlikte ölçeklenir (çizimin yapısı bozulmasın diye). Tahtanın tamamı kilitliyse işlem yapılmaz.
+Yeni alan…
+Uygula
+Sürüklerken şekiller alanın dışına çıkmasın
+Başka bir projeden kopyalamak için: o projede şekilleri seç, Ctrl+C; bu projenin sekmesine geç, Ctrl+V. Yapıştırınca alana sığdırma penceresi açılır.
+Şablondan başla…
+Proje oluştur
+Yazıcı
+Yazdırma penceresinde seç
+Kopya sayısı
+Yazdırılacak
+Bu tablo
+Tüm tablolar (her biri ayrı sayfada)
+Sadece seçili kutular
+Kağıt boyutu
+A5 (148 × 210 mm)
+A4 (210 × 297 mm)
+A3 (297 × 420 mm)
+A2 (420 × 594 mm)
+A1 (594 × 841 mm)
+A0 (841 × 1189 mm)
+Letter (216 × 279 mm)
+Legal (216 × 356 mm)
+Tabloid (279 × 432 mm)
+Özel ölçü…
+Otomatik
+Sayfa düzeni
+Tek sayfaya sığdır
+Ölçekle (%)
+Poster: birkaç sayfaya böl
+Ölçek
+%100 = ekrandaki gerçek boyut
+Sütun
+Satır
+Kesim işaretleri
+Kenar boşluğu
+Dar (5 mm)
+Normal (10 mm)
+Geniş (20 mm)
+Renkli
+Gri tonlamalı
+Siyah-beyaz
+Baskı kalitesi
+Taslak (120 dpi)
+Normal (200 dpi)
+Yüksek (300 dpi)
+Sayfada göster
+Proje ve tablo adı
+Tarih
+Sayfa numarası
+Cetvel (cm, çizim ölçeğinde)
+Şemayı sayfada ortala
+Tablonun arka plan rengini bas
+PDF olarak kaydet
+Son çalışmaya devam et
+Visio dosyası aç…
+Dosyadan aç…
+.wdf proje dosyası · eski .cbs ve .json da açılır
+Son açılanlar
+IBM Plex Sans
+Roboto
+Montserrat
+Poppins
+Nunito
+Lora
+Playfair Display
+JetBrains Mono
+Dikdörtgen
+Yuvarlak köşeli dikdörtgen
+Kapsül
+Elips
+Mekik
+Altıgen
+Paralel­kenar
+Silindir
+İleri
+Geri
+Oksuz
+px "
+Patch panel
+Patch noktası
+Rack cihaz
+Router
+Monitör
+Kamera
+Network switch
+Server
+Rack kabin
+Patch
+Cihaz adı
+Video router
+Switch
+Rack 42U
+Şebeke
+Otomatik sigorta
+Kaçak akım rölesi
+Şalter (şema)
+Röle / kontaktör
+Elektrik panosu
+Pano
+Elektrik sayacı
+Sayaç
+kWh
+Priz
+İkili priz
+Grup priz
+Fiş
+Anahtar
+Çift anahtar
+Ampul
+Lamba (şema)
+Spot
+LED panel / floresan
+Fan / aspiratör
+Akü / batarya
+Jeneratör
+Motor
+Transformatör
+Güneş paneli
+Buat
+Topraklama
+Kullanıcı
+Kullanıcı grubu
+Kullanıcılar
+Dizüstü
+IP telefon
+Akıllı telefon
+Tablet
+Kablosuz erişim noktası
+Wi-Fi AP
+Router (ağ)
+Güvenlik duvarı
+Bulut / internet
+Internet
+Veritabanı
+NAS / depolama
+IP kamera
+Modem
+Elektrik tesisat
+Zayıf akım
+Elektronik
+Ölçü aletleri
+Motor, trafo, kumanda
+Sıhhi tesisat
+Gaz
+Emniyet, yangın
+Mimari, mobilya
+Kuvvetli akım hattı
+P M0 10H100
+Enerji (kuvvetli akım) besleme hattı, genel
+DIN 40717 · MEB Tablo 1.8
+Zayıf akım hattı
+Zil, telefon, alarm gibi zayıf akım hatları
+MEB Tablo 1.1
+Yeraltı hattı
+Yeraltına döşenmiş hat, ör. yeraltı kablosu
+DIN 40717-33 · MEB 1.8-11
+Sıva üstü hat
+Sıva üzerinde giden hat
+DIN 40717-36 · MEB 1.8-13
+Sıva içi hat
+Sıva içinde giden hat
+DIN 40717-37 · MEB 1.8-14
+Sıva altı hat
+Sıva altından giden hat
+DIN 40717-38 · MEB 1.8-15
+Üç iletkenli hat
+Kısa çizgi sayısı iletken sayısını gösterir
+DIN 40717 · MEB 1.9-1
+Çizgi üzerine iletken sayısı yazılır; yanına kesit (mm²) eklenir
+DIN 40717-47
+Topraklama hattı
+PD M0 10H100
+Topraklama iletkeni
+MEB 1.8-33 · 1.8-68
+Koruyucu iletken (PE)
+Koruma iletkeni
+DIN 40717-49
+Nötr iletkeni (N)
+Nötr iletkeni
+DIN 40717-51
+PEN iletkeni
+Koruma ve nötr birleşik iletken
+DIN 40717-50
+Bükülebilen hat
+P M0 10C8 2 12 2 20 10S32 18 40 10S52 2 60 10S72 18 80 10S92 2 100 10
+Hareket ettirilebilen iletken, taşınabilir hat
+MEB 1.8-3 · 1.9-6
+Bağlantılı kesişen iletkenler
+Kesişme noktasında elektriksel bağlantı var
+MEB 1.9-8
+Bağlantısız kesişen iletkenler
+P M0 30H100M50 0V60
+Kesişen ama birbirine bağlı olmayan iletkenler
+MEB 1.9-7
+İletkenden kol ayrılması
+Bir iletkenden kol (dal) alınması
+MEB 1.9-9
+Ek ve dağıtım kutusu (buvat)
+DIN 40717-63 · MEB 1.9-24
+Kare buat
+Kare ek kutusu
+MEB 1.9-25
+Yukarı giden hat
+Aşağıdan gelen, yukarı giden besleme
+DIN 40717-58 · MEB 1.9-11
+Aşağı giden hat
+Yukarıdan gelen, aşağı giden besleme
+DIN 40717-59 · MEB 1.9-12
+Yukarı ve aşağı devam eden hat
+Hem yukarı hem aşağı devam eden hat
+DIN 40717-60 · MEB 1.9-16
+Topraklama, genel
+DIN 40717-69 · MEB 1.8-26
+Koruma topraklaması
+VDE 0100'e göre koruma hattının bağlantı noktası
+DIN 40717-70 · MEB 1.8-26
+Şasi / gövde bağlantısı
+Metal gövde (şasi) bağlantısı
+DIN 40717-71 · MEB 1.9-7
+Doğru akım
+Doğru akım (D.A.)
+DIN 40710-1 · MEB 1.1-1
+Alternatif akım
+Alternatif akım (A.A.)
+DIN 40710-2 · MEB 1.1-2
+Akümülatör / pil elemanı
+Uzun çizgi (+), kısa kalın çizgi (−) kutup
+DIN 40717-72 · MEB 1.8-28
+Buşonlu sigorta (1 fazlı)
+Bir fazlı buşonlu sigorta; anma akımı yanına yazılır (ör. 10 A)
+MEB 1.9 Sigortalar-1
+Buşonlu sigorta (3 fazlı)
+Üç fazlı buşonlu sigorta
+MEB 1.9 Sigortalar-2
+Otomatik sigorta (1 fazlı)
+Bir fazlı otomatik sigorta (düğmeli)
+MEB 1.9 Sigortalar-3
+Otomatik sigorta (3 fazlı)
+Üç fazlı otomatik sigorta (düğmeli)
+MEB 1.9 Sigortalar-4
+Anahtarlı otomatik sigorta
+MEB 1.9 Sigortalar-5
+Bıçaklı sigorta
+Bıçaklı (NH) sigorta
+MEB 1.9 Sigortalar-7 · DIN 40717-79
+Anahtar şalter (1 fazlı)
+Bir fazlı anahtar şalter
+MEB 1.9 Anahtarlar-2
+Anahtar şalter (3 fazlı)
+Üç fazlı anahtar şalter
+MEB 1.9 Anahtarlar-3
+Bıçaklı anahtar şalter
+MEB 1.9 Anahtarlar-5
+Kontaktör kontağı
+Kontaktör (yük şalteri) ana kontağı
+MEB 1.9 Anahtarlar-9
+Lamba (genel)
+Genel lamba / aydınlatma çıkışı
+DIN 40717 · MEB 1.8-62
+Aydınlatma armatürü
+P M22 10L78 70M78 10L22 70
+Aydınlatma armatürü (genel)
+DIN 40717-29 · MEB 1.8-61
+Aplik
+Duvar armatürü (aplik)
+MEB 1.8-48
+Çoklu lamba grubu
+Lamba sayısı ve gücü belirtilmiş çoklu aydınlatma (ör. 5×60 W)
+DIN 40717-30 · MEB 1.8-63
+Projektörlü lamba
+Projektör (spot) aydınlatma
+DIN 40717-37 · MEB 1.8-64
+Floresan armatür
+Floresan lamba ile aydınlatma, genel
+DIN 40717-42 · MEB 1.8-60
+Floresan armatür (2 lambalı)
+İki lambalı floresan armatür
+DIN 40717-43
+Isıtmalı floresan lamba
+Isıtmalı (starterli) floresan lamba
+MEB 1.8-59
+Etanj armatür
+Su geçirmez (etanj) armatür
+MEB 1.8-57
+Etanj aplik
+Su geçirmez duvar armatürü
+MEB 1.8-58
+İşaret lambası
+Sinyal / işaret lambası
+DIN 40708-1 · MEB 1.8-44
+Tehlike lambası
+MEB 1.8-71 · DIN 40717-35
+Tehlike çıkış lambası
+Acil çıkış lambası
+DIN 40717-36
+Çift flamanlı lamba
+DIN 40717-39
+Balast
+Floresan balastı
+MEB 1.8-65
+Starter
+Floresan starteri
+MEB 1.8-66
+Adi anahtar (tek kutuplu)
+Tek kutuplu adi anahtar
+DIN 40717-92 · MEB 1.8-47
+Komütatör anahtar
+Komütatör (iki devreli) anahtar
+MEB 1.8-49
+Grup anahtarı
+Bir kutuplu grup anahtarı
+MEB 1.8-50
+Vaviyen anahtar
+Bir kutuplu vaviyen (iki yerden kumanda) anahtar
+DIN 40717-97 · MEB 1.8-51
+Ara vaviyen anahtar
+Ara vaviyen (çapraz) anahtar
+DIN 40717-99 · MEB 1.8-52
+Basma anahtar (buton)
+Buton, basma anahtar
+DIN 40717-89 · MEB 1.8-53
+Işıklı buton
+DIN 40717-90
+Zaman şalteri
+Zaman (merdiven) şalteri
+DIN 40717-100
+Kademeli şalter (dimmer)
+Kademeli şalter / dimmer
+DIN 40717-101
+Priz (normal)
+Bir fazlı normal priz
+DIN 40717 · MEB 1.8-41
+Topraklı priz
+Bir fazlı topraklı (koruma kontaklı) priz
+DIN 40717-111 · MEB 1.8-42
+Üç fazlı priz
+Üç fazlı normal priz
+MEB Prizler-3
+Üç fazlı topraklı priz
+Üç fazlı topraklamalı priz
+DIN 40717-112 · MEB Prizler-4
+Etanj priz
+Bir fazlı etanj (su geçirmez) priz
+MEB 1.8-43
+Çift (ikili) priz
+Çift priz
+DIN 40717-113 · MEB Prizler-7
+Çoklu priz
+Çoklu priz (sayı yanına yazılır, ör. beşli)
+MEB Prizler-8
+Anahtarlı priz
+DIN 40717-114 · MEB Prizler-9
+Döşeme prizi
+Döşemeye monte priz
+MEB Prizler-11
+Telefon prizi
+DIN 40717-126 · MEB 1.1-32
+Anten (TV) prizi
+TV anten prizi
+DIN 40717-127 · MEB 1.1-33
+Işık ana tablosu
+Aydınlatma ana dağıtım tablosu
+MEB 1.8-38 · 1.9-26
+Işık tali dağıtım tablosu
+Işık ikincil (tali) dağıtım tablosu
+MEB 1.8-40 · 1.9-27
+Kuvvet ana tablosu
+RF 4 10 92 30
+Kuvvet ana dağıtım tablosu
+MEB 1.9-28
+Kuvvet tali dağıtım tablosu
+Kuvvet ikincil (tali) dağıtım tablosu
+MEB 1.9-29
+Kumanda tablosu
+MEB 1.9-33
+Sayaç tablosu
+Sayaç tablosu ya da dolabı
+MEB 1.8-39 · 1.9-34
+Dağıtım tablosu (genel)
+Genel dağıtıcı
+DIN 40717-79 · 40711-67
+Aygıtların topluca gösterilmesi
+R 4 10 92 30
+Birden fazla aygıtın tek kutuda gösterilmesi
+MEB 1.9-34
+Aktif sayaç (1 fazlı)
+Bir fazlı aktif enerji sayacı
+MEB 1.1-5 · Sayaçlar-1
+Aktif sayaç (3 fazlı)
+Üç fazlı aktif enerji sayacı
+MEB Sayaçlar-2
+Reaktif sayaç (3 fazlı)
+Üç fazlı reaktif enerji sayacı
+MEB Sayaçlar-3
+Sigortalı kofre
+Bina girişi sigortalı kofre
+MEB 1.9-22
+Yapı bağlantı kutusu
+MEB 1.9-23 · DIN 40717-65
+Yeraltı kablosu ek kutusu (muf)
+Yeraltı kablosu ek kutusu
+MEB 1.9-20
+Kablo başlığı
+MEB 1.9-21
+Parafudr
+Aşırı gerilim koruyucu (parafudr)
+MEB Transformatörler-8 · 1.20
+Kolon hattı
+Numaralı kolon hattı (ör. 2 nolu kolon)
+MEB 1.8-70 · 1.9-5
+Linye hattı
+Numaralı linye hattı (ör. 5 nolu linye)
+MEB 1.8-69 · 1.9-4
+Sıra klemens
+Numaralı sıra klemens
+MEB 1.17
+Paratoner
+Yıldırımdan korunma (paratoner) ucu ve topraklama
+DIN 48820-37
+Yıldız-üçgen anahtarı
+Yıldız-üçgen yol verme anahtarı
+MEB Anahtarlar-13
+Kapı zili
+MEB 1.1-42 · DIN 40717-99
+Vızıltı zili
+Vızıltı (buzzer) zili
+MEB 1.1-43 · DIN 40717-108
+Çağırma butonu
+Zil / çağırma butonu
+MEB 1.1-52
+Kapı zili butonu
+MEB 1.1-17
+Çoklu kapı zili butonu
+Daire sayısınca butonlu kapı zili
+MEB 1.1-18
+Siren
+MEB 1.1-19 · DIN 40717-109
+Hoparlör
+MEB 1.1-22 · DIN 40717-67
+Mikrofon
+MEB 1.3 · DIN 40717-77
+Telefon
+Telefon aygıtı
+MEB 1.1-38
+Paralel telefon aygıtı
+MEB 1.1-9
+Duvar telefon aygıtı
+MEB 1.1-41
+Telefon santrali
+Genel telefon santrali
+MEB 1.1-47 · DIN 40717-72
+Lokal bataryalı telefon santrali
+MEB 1.1-48
+Merkezi bataryalı telefon santrali
+MEB 1.1-49
+Radyo
+MEB 1.1-36 · DIN 40717-68
+Televizyon
+MEB 1.1-37 · DIN 40717-69
+Dağıtım kutusu
+Zayıf akım dağıtım kutusu
+MEB 1.1-40
+Yangın ihbar butonu
+MEB 1.1-46
+Alarm ihbar butonu
+MEB 1.1-53
+Yangın ihbar aygıtı
+MEB 1.1-21
+Yangın ihbar klaksonu
+MEB 1.1-44
+Uyarma düdüğü
+MEB 1.1-39
+Işıklı çağırma lambası
+MEB 1.1-10
+Numaratör
+Numaratör (çağrı göstergesi)
+MEB 1.1-61
+Refkontak
+Refkontak (kapı/pencere kontağı)
+MEB 1.1-60
+Kapı otomatiği
+MEB 1.1-63
+Merdiven otomatiği
+MEB 1.1-57
+Merdiven otomatiği butonu
+MEB 1.1-58
+Anten
+DIN 48820-30
+Diyafon sistemi
+Diyafon (kapı konuşma) sistemi
+MEB 1.3 · DIN 40717-84
+Alarm besleme hattı
+MEB 1.1-16
+Telefon besleme hattı
+MEB 1.1-31
+Yangın ihbar hattı
+MEB 1.1-51
+Kapı otomatiği hattı
+MEB 1.1-34
+Paydos çanı hattı
+MEB 1.1-35
+Hoparlör prizi
+MEB 1.1-54
+Harici telefon prizi
+MEB 1.1-55
+Paralel telefon prizi sortisi
+MEB 1.1-50
+Direnç
+Direnç (genel, IEC)
+MEB Tablo 1.2-2
+Direnç (zikzak)
+P M0 20H22L28 8L36 32L44 8L52 32L60 8L68 32L74 20H100
+Direnç (genel, ANSI)
+MEB Tablo 1.2-1
+Potansiyometre
+Potansiyometre (orta uçlu ayarlı direnç)
+MEB Tablo 1.2-3
+Ayarlı direnç
+MEB Tablo 1.2-4
+Trimer direnç
+Trimer (ön ayarlı) direnç
+MEB Tablo 1.2-5
+Termistör (PTC)
+Pozitif sıcaklık katsayılı direnç
+MEB Tablo 1.2-6
+Termistör (NTC)
+Negatif sıcaklık katsayılı direnç
+MEB Tablo 1.2-7
+Fotodirenç (LDR)
+Işığa duyarlı direnç
+MEB Tablo 1.2-8
+Isıtıcı direnç
+Isıtıcı direnç (rezistans)
+MEB Tablo 1.2-9
+Kondansatör
+Kondansatör (genel)
+MEB Tablo 1.4-1
+Elektrolitik kondansatör
+Kutuplu (elektrolitik) kondansatör
+MEB Tablo 1.4-2/5
+Ayarlı kondansatör
+Ayarlı (varyabl) kondansatör
+MEB Tablo 1.4-3
+Bobin (hava nüveli)
+Hava nüveli bobin
+MEB Tablo 1.13
+Bobin (demir nüveli)
+Demir nüveli bobin
+Ayarlanabilir bobin
+Demir nüveli transformatör
+MEB Tablo 1.13 · 1.14
+Diyot
+MEB Tablo 1.5-1
+Işık yayan diyot
+MEB Tablo 1.5-3
+Zener diyot
+MEB Tablo 1.5-4
+Foto diyot
+Işığa duyarlı diyot
+MEB Tablo 1.5-15
+Köprü diyot
+Köprü (tam dalga) doğrultucu
+MEB Tablo 1.5-12 · 1.18
+Transistör (NPN)
+NPN bipolar transistör
+MEB Tablo 1.5-7
+Transistör (PNP)
+PNP bipolar transistör
+MEB Tablo 1.5-6
+N kanal FET
+N kanallı alan etkili transistör
+MEB Tablo 1.5-8
+P kanal FET
+P kanallı alan etkili transistör
+MEB Tablo 1.5-9
+N kanal MOSFET
+N kanallı MOSFET
+MEB Tablo 1.5-10
+P kanal MOSFET
+P kanallı MOSFET
+MEB Tablo 1.5-11
+Tristör (SCR)
+Kontrollü doğrultucu (tristör)
+MEB Tablo 1.7-1
+Triyak
+Çift yönlü tristör (triyak)
+MEB Tablo 1.7-2
+Diyak
+Diyak (tetikleme elemanı)
+MEB Tablo 1.6-1
+Kristal
+Kuvars kristal
+MEB Tablo 1.3
+Kulaklık
+Röle kontakları
+Röle (bobin ve kontak)
+Neon lamba
+MEB Tablo 1.5-19
+İşlemsel yükselteç (op-amp)
+İşlemsel yükselteç
+IEC 60617
+Göstergeli ölçü aleti
+C 50 50 30
+Göstergeli ölçü aleti (genel)
+MEB Tablo 1.12-1
+Yazıcı ölçü aleti
+R 20 20 60 60
+Yazıcı (kaydedici) ölçü aleti (genel)
+MEB Tablo 1.12-2
+Sayıcı ölçü aleti
+Sayıcı ölçü aleti (genel)
+MEB Tablo 1.12-3
+Ampermetre
+Akım ölçer
+MEB Tablo 1.12-10
+Voltmetre
+Gerilim ölçer
+MEB Tablo 1.12-11
+Wattmetre
+Güç ölçer
+MEB Tablo 1.12-15
+Frekansmetre
+Frekans ölçer
+MEB Tablo 1.12-21
+Kosinüsfimetre
+Güç katsayısı ölçer
+MEB Tablo 1.12-16
+Ohmmetre
+Direnç ölçer
+MEB Tablo 1.12-19
+Lüksmetre
+Aydınlık şiddeti ölçer
+MEB Tablo 1.12-18
+Takometre (turmetre)
+Devir ölçer
+MEB Tablo 1.12-22
+Avometre
+Akım, gerilim ve direnç ölçer
+MEB Tablo 1.12-20
+Osiloskop
+MEB Tablo 1.12-24
+Gausmetre
+Manyetik alan ölçer
+MEB Tablo 1.12-34
+Alternatif akım sayacı (kWh)
+Bir fazlı alternatif akım sayacı
+MEB Tablo 1.12-28
+Reaktif sayaç (kvarh)
+Reaktif enerji sayacı
+MEB Tablo 1.12-30
+Amper-saat metre
+Amper-saat ölçer
+MEB Tablo 1.12-33
+Fark voltmetresi
+MEB Tablo 1.12-14
+Senkronoskop
+Senkronizasyon göstergesi
+MEB Tablo 1.12-17
+Üç fazlı asenkron motor
+MEB Tablo 1.17
+Bir fazlı A.A. motoru
+Bir fazlı alternatif akım motoru
+MEB Tablo 1.15-18
+D.A. motoru
+Doğru akım motoru
+MEB Tablo 1.15-17
+D.A. generatörü
+Doğru akım generatörü
+Üç fazlı A.A. generatörü
+Üç fazlı alternatif akım generatörü
+MEB Tablo 1.15-19
+Motor–generatör grubu
+MEB Tablo 1.15-15
+Akım transformatörü
+MEB Transformatörler-2 · 1.20
+Gerilim transformatörü
+Gerilim (ölçü) transformatörü
+MEB Transformatörler-3 · 1.20
+Kumanda bobini
+Kontaktör / yardımcı kontaktör / röle bobini (TSE)
+MEB Tablo 1.16
+Düz zaman rölesi bobini
+Düz (çekmede gecikmeli) zaman rölesi bobini
+Ters zaman rölesi bobini
+Ters (bırakmada gecikmeli) zaman rölesi bobini
+Normalde açık kontak
+Kapayıcı (NA) kontak
+Normalde kapalı kontak
+Açıcı (NK) kontak
+Konum değiştirme kontağı
+Değiştirme (komütasyon) kontağı
+Start butonu
+Başlatma butonu (tek yollu, NA)
+Stop butonu
+Durdurma butonu (tek yollu, NK)
+Zaman gecikmeli kapanan kontak (NA)
+Normalde açık, zaman gecikmeli kapanan kontak
+Zaman gecikmeli açılan kontak (NK)
+Normalde kapalı, zaman gecikmeli açılan kontak
+Termik aşırı akım rölesi
+Aşırı akım rölesi kontağı
+Aşırı akım rölesi kontağı (NK)
+Sınır anahtarı kontağı (NA)
+Sınır (limit) anahtarı, normalde açık
+Sınır anahtarı kontağı (NK)
+Sınır (limit) anahtarı, normalde kapalı
+Yol verici ayar direnci (reosta)
+Yol verici ayar direnci
+MEB Anahtarlar-14
+Pis su hattı
+Pis su hattı, basınç hattı DS ile işaretlenir
+DIN 1986 · 1451-1
+Yağmur suyu hattı
+Yağmur suyu hattı, basınç hattı DR ile işaretlenir
+DIN 1986-2
+Karma su hattı
+Pis su ve yağmur suyu birlikte
+DIN 1986-3
+Havalandırma hattı
+Havalandırma hattı; yön işaretleri ile gösterilir
+DIN 1986-4
+Alçalma hattı (yön)
+Alçalma hattı yön işareti
+DIN 1986-5
+Banyo küveti
+Banyo küveti (75×170, 85×185)
+DIN 1986-29 · Yapı 27
+Duş küveti
+Duş teknesi (80×80, 90×90)
+DIN 1986-30 · Yapı 29
+Köşe duş
+Köşe duş (90×90)
+Yapı 30
+El lavabosu
+El lavabosu (50×60, 60×70)
+DIN 1986-31 · Yapı 31
+İkiz lavabo
+İkiz lavabo (60×120, 60×140)
+Yapı 33
+Bide
+Bide (38×60)
+DIN 1986-32 · Yapı 37
+Klozet (yerden)
+Yerden montajlı klozet (38×70)
+DIN 1986-35 · Yapı 35
+Klozet (duvarda asılı)
+Duvarda asılı klozet
+DIN 1986-36
+Pisuvar
+Pisuvar (35/30)
+DIN 1986-33 · Yapı 36
+Tek gözlü eviye
+Tek gözlü eviye (60×100)
+DIN 1986-38 · Yapı 39
+İki gözlü eviye
+Çift gözlü eviye (60×150)
+DIN 1986-39 · Yapı 40
+Bulaşık makinesi
+DIN 1986-40
+Çamaşır makinesi
+DIN 1986-41
+Çamaşır kurutucusu
+DIN 1986-42
+Klima
+Klima cihazı
+DIN 1986-43
+Bodrum drenaj pompası
+Bodrum drenaj (dalgıç) pompası
+DIN 1986-27
+Açık akışlı menfez
+Açık akışlı menfez (rögar); pis su hattı gösterilmiş
+DIN 1986-25
+Kapaklı menfez
+DIN 1986-26
+Temizleme tıkayıcısı
+Temizleme ağzı / tıkayıcısı
+DIN 1986-9
+Koku tıkayıcısı (sifon)
+P M20 10V70M20 40H90
+Koku tıkayıcısı
+DIN 1986-11
+Yağ ayırıcı
+DIN 1986-15
+Nişasta ayırıcı
+DIN 1986-16
+Benzin ayırıcı
+Benzin (hafif sıvı) ayırıcı
+DIN 1986-17
+Çamur kolektörü
+DIN 1986-18
+Asit ayırıcı
+DIN 1986-19
+Sızma menfezi, pislik çukuru
+Sızma menfezi / foseptik
+DIN 1986-48
+Soğuk su musluk yeri
+P M10 10V40M10 25H90M60 13V37
+DIN 1986-52
+Sıcak su musluk yeri
+DIN 1986-53
+Savurmalı soğuk su musluğu
+P M10 10V40M10 25H50L86 4
+Savurmalı (döner ağızlı) soğuk su musluk yeri
+DIN 1986-54
+Hortum bağlanabilir musluk
+P M10 10V40M10 25H60C66 14 72 36 78 25S88 14 94 25
+Hortum bağlanabilir musluk yeri
+DIN 1986-55
+Basınç valfi
+Basınç düşürme valfi
+DIN 1986-56
+Şamandıra
+DIN 1986-57
+Duş (musluk yeri)
+Duş musluk yeri
+DIN 1986-58
+Hortumlu duş
+Hortumlu (el) duşu
+DIN 1986-59
+Yer altı yangın musluğu
+Yer altı yangın musluğu (DIN 2425)
+DIN 1986-49
+Yer üstü yangın musluğu
+Yer üstü yangın musluğu (DIN 2425)
+DIN 1986-50
+Bahçe-dolu yangın musluğu
+Bahçe / dolu yangın musluğu (DIN 2425)
+DIN 1986-51
+Gaz hattı (açıkta)
+Açıkta giden gaz hattı (nominal genişlik üzerine yazılır)
+DIN 18012 · Gaz 1
+Gaz hattı (kapalı)
+PD M0 15H100
+Kapalı durumdaki hat
+Gaz 2
+Enine kesit değişikliği
+Nominal genişlik (kesit) değişimi
+Gaz 3
+Gaz hattının ev girişi
+Gaz hattının yapıya girişi (duvar geçişi)
+Gaz 4
+İzolasyon parçası
+İzolasyon (yalıtım) parçası
+Gaz 5
+Yükselen hat
+Yükselen gaz hattı
+Gaz 6
+Alçalan hat
+Alçalan gaz hattı
+Gaz 8
+Bağlantısız iki hattın kesişmesi
+Kesişen ama bağlı olmayan hatlar
+Gaz 9
+Çapraz bağlantı
+Çapraz (dört yollu) bağlantı
+Gaz 10
+Sapma yeri
+Sapma (T) yeri
+Gaz 11
+Flanş bağlantısı
+Gaz 16
+Kaynaklı bağlantı
+Gaz 17
+Uzun vidalı bağlantı
+Gaz 14
+Vidalı tapa
+Gaz 15
+Kapatma musluğu
+Kapatma musluğu (vana)
+Gaz 18
+Kapama kapağı
+Gaz 19
+Kapama ventili
+Gaz 20
+Termik ayırmalı kapama
+Termik ayırmalı kapama tesisatı
+Gaz 21
+Basınç regülatörü
+Basınç regülatör aleti
+Gaz 23
+Gaz sayacı
+Gaz 24
+Gaz ocağı (4 alevli)
+Gaz 25
+Gazla çalışan buzdolabı
+Hava gazı ile çalışan buzdolabı
+Gaz 27
+Gaz ısıtma pompası
+Gaz 28
+Atık gaz tesisatı (baca)
+Atık gaz tesisatı, hava atık gaz bacaları için de geçerli
+Gaz 30
+Filtre
+Gaz 31
+Gazlı oda ısıtıcı
+Gaz 32
+Gazlı su ısıtıcı (şofben)
+Gazlı su ısıtıcı
+Gaz 33
+Gazlı kombi
+Gazlı kombi su ısıtıcı
+Gaz 34
+Gaz ısıtma kazanı
+Gaz 37
+Optik duman dedektörü
+Optik duman uyarıcısı
+DIN Emniyet 37
+Isı dedektörü (azami)
+Azami ısı uyarıcısı
+DIN Emniyet 35
+Diferansiyel ısı dedektörü
+Diferansiyel (sıcaklık artış hızı) ısı uyarıcısı
+DIN Emniyet 36
+İyonlaşma duman dedektörü
+İyonlaşma duman uyarıcısı
+DIN Emniyet 38
+Alev dedektörü
+Alev (IR / UV) uyarıcısı
+DIN Emniyet 39 · 40
+Yangın alarm butonu
+Yangın alarm düğmesi (butonlu alarm)
+DIN 40717-48 · 40711-122
+Sesli uyarıcı (siren)
+Siren, genel
+DIN 40717-109
+Işıklı uyarıcı
+Aydınlatmalı (ışıklı) uyarıcı, genel
+DIN 40708-1
+Güvenlik kamerası
+Televizyon (güvenlik) kamerası
+DIN Emniyet 67
+DIN Emniyet 73
+Kimlik (kart) okuyucu
+Kimlik / kart okuyucu
+DIN Emniyet 76
+Şifre girişli okuyucu
+Şifre girişli okuyucu (stand-alone)
+DIN Emniyet 77
+Hareket dedektörü (PIR)
+Pasif kızılötesi hareket alarmı
+DIN Emniyet 12
+Manyetik kontak
+RF 30 30 40 40
+Manyetik kontak (kapı / pencere)
+DIN Emniyet 3
+Cam kırma dedektörü
+Cam kırma uyarıcısı
+DIN Emniyet 10
+Işık bariyeri
+Işık (kızılötesi) bariyeri
+DIN Emniyet 13
+Turnike
+DIN Emniyet 83
+Alarm santrali
+Saldırı ve hırsızlık bildirme santrali
+DIN Emniyet 45
+Yangın bildirme santrali
+DIN Emniyet 46
+Giriş kontrol santrali
+DIN Emniyet 47
+Masa
+R 6 6 88 88
+Masa (85×85×78 = 4 kişi)
+Yapı 1
+Yuvarlak masa
+C 50 50 44
+Yuvarlak masa (Ø90 = 6 kişi)
+Yapı 2
+Sekizgen masa
+P M30 4H70L96 30V70L70 96H30L4 70V30Z
+Şekilli (sekizgen) masa 70–100
+Yapı 3
+Uzatılabilir masa
+İç içe giren uzatılabilir masa 120×180
+Yapı 4
+Sandalye / tabure
+R 10 10 80 80 4
+Sandalye / tabure (Ø45×50)
+Yapı 5
+Koltuk
+Koltuk 70×80
+Yapı 6
+Kanepe
+Kanepe 80/175
+Yapı 8
+Divan (şezlong)
+Divan (şezlong) 95×195
+Yapı 7
+Yatak (tek kişilik)
+Yatak 95×195
+Yapı 22
+Çift kişilik yatak
+İkiz / çift kişilik yatak 145×195
+Yapı 23 · 24
+Komodin
+Komodin 50×70
+Dolap
+Dolap 60/120
+Yapı 16
+Elbise dolabı
+Elbise dolabı 60×120
+Yapı 26
+Gömme dolap
+Yapı 43
+Üst dolap
+Yapı 44
+Yapı 11
+Piyano
+Piyano 60/140–160
+Yapı 9
+Kalorifer (radyatör)
+Kalorifer peteği
+Yapı 54
+Buzdolabı
+Buzdolabı (KS)
+Yapı 48
+Bulaşık makinesi (plan)
+Bulaşık makinesi (GW)
+Yapı 47
+Derin dondurucu
+Derin dondurucu (KT)
+Yapı 49
+Elektrikli ocak
+Yapı 46
+Ütü masası
+P M2 4H70L98 20L70 36H2Z
+Yapı 45
+Çiçeklik
+Yapı 21
+Yazı masası
+Yazı masası 70×130×78
+Yapı 20
+Asansör
+Asansör (KA hasta, LA yük, PA insan, SA yemek, HA hidrolik)
+Yapı 61
+Şebeke bağlantısı
+Kullanıcı simgesi
+Erime telli sigorta (genel)
+DIN 40717-77
+DIN ray otomatik sigorta (MCB)
+IEC 60898
+Kaçak akım koruma rölesi (hata akımı koruma anahtarı)
+DIN 40717-82 · MEB Anahtarlar-12
+Anahtar / şalter (şema)
+DIN 40717-81
+Röle / kontaktör bobini
+DIN 40717-95
+Elektrik dağıtım panosu
+DIN 40717-67
+Topraklı priz (pictogram)
+İkili priz (pictogram)
+MEB Fişler-1
+Anahtar (pictogram)
+Çift anahtar (pictogram)
+DIN 40717-29
+Spot lamba
+Vantilatör / aspiratör
+DIN 40711-18
+Kesintisiz güç kaynağı
+Rack tipi priz dağıtıcı
+DIN 40708-16/17
+DIN 40711-19
+Motor (genel)
+DIN 40711-20
+Güç transformatörü
+MEB Transformatörler-1
+Buat (pictogram)
+DIN 40717-63
+DIN 40717-69
+M22 5H48A25 25 0 0 1 48 55H22Z
+M18 5C40 5 62 12 75 30C62 48 40 55 18 55C28 40 28 20 18 5Z
+M25 6V54L72 30Z
+P M11 5C21 20 21 40 11 55
+AND kapısı
+Mantıksal VE kapısı: tüm girişler 1 ise çıkış 1
+Mantık kapıları
+NAND kapısı
+VE değil: AND kapısının tersi
+OR kapısı
+Mantıksal VEYA kapısı: girişlerden biri 1 ise çıkış 1
+NOR kapısı
+VEYA değil: OR kapısının tersi
+XOR kapısı
+Özel VEYA: girişler farklı ise çıkış 1
+XNOR kapısı
+Özel VEYA değil: girişler aynı ise çıkış 1
+NOT kapısı (eviren)
+Evirici: girişin tersini verir
+Tampon (buffer)
+Sinyali değiştirmeden güçlendirir
+Schmitt tetikli tampon
+Histerezisli eşik tamponu
+Üç durumlu tampon
+Enable girişiyle çıkışı yüksek empedansa alınabilen tampon
+AND (dikdörtgen, IEC)
+IEC dikdörtgen VE kapısı
+OR (dikdörtgen, IEC)
+IEC dikdörtgen VEYA kapısı
+XOR (dikdörtgen, IEC)
+IEC dikdörtgen özel VEYA kapısı
+NAND (dikdörtgen, IEC)
+IEC dikdörtgen VE-değil kapısı
+NOR (dikdörtgen, IEC)
+IEC dikdörtgen VEYA-değil kapısı
+NOT (dikdörtgen, IEC)
+IEC dikdörtgen evirici
+D tipi flip-flop
+D flip-flop: saat darbesinde D girişini saklar
+Dijital devre
+D flip-flop (Preset/Clear)
+Asenkron set (S) ve reset (R) girişli D flip-flop
+JK flip-flop
+JK flip-flop: J=K=1 iken çıkış her saat darbesinde tersine döner
+SR flip-flop (mandal)
+Set-Reset mandalı
+T tipi flip-flop
+T flip-flop: her saat darbesinde çıkış tersine döner
+Çoklayıcı (MUX 2:1)
+Seçme girişiyle iki girişten birini çıkışa verir
+Çoğullayıcı (DEMUX 1:2)
+Tek girişi seçilen çıkışa yönlendirir
+Entegre devre (blok)
+Genel entegre devre bloğu, 4+4 bacak
+Genel
+DIP entegre (14 bacak)
+İki sıra bacaklı (DIP) entegre kılıfı
+Sayıcı (CTR)
+Genel sayıcı bloğu (saat girişli, çok bitli çıkış)
+Kaydedici (REG)
+Veri kaydedicisi (register)
+Saat (clock) kaynağı
+Kare dalga saat üreteci
+Yedi segment gösterge
+7 segmentli rakam göstergesi
+A/D çevirici (ADC)
+Analog sinyali sayısala çevirir
+D/A çevirici (DAC)
+Sayısal veriyi analog sinyale çevirir
+Karşılaştırıcı (komparatör)
+İki gerilimi karşılaştırıp 0/1 çıkış verir
+Analog-dijital
+P M
+PF M
+Anten (Y tipi)
+P M50 100V45M50 45L18 6M50 45L82 6
+Genel anten sembolü
+Anten (dipol / üçgen)
+Üçgen başlıklı anten sembolü
+IGBT (N kanal)
+Yalıtılmış kapılı bipolar transistör
+Termokupl
+Isıl çift: sıcaklık ölçen sensör
+Toplayıcı (Σ)
+Toplama bloğu
+İntegral alıcı (∫)
+İntegrasyon bloğu
+Fonksiyon bloğu (fn)
+Genel fonksiyon bloğu
+Toplam noktası (+)
+Sinyal toplama noktası
+Çarpım noktası (×)
+Sinyal çarpma noktası
+Alçak geçiren filtre
+Alçak frekansları geçirir
+Yüksek geçiren filtre
+Yüksek frekansları geçirir
+Bant geçiren filtre
+Belirli frekans bandını geçirir
+Besleme (Vdd)
+Pozitif besleme gerilimi
+Besleme (Vss)
+Negatif / referans besleme
+Akım kaynağı
+Bağımsız akım kaynağı
+Gerilim kaynağı (DA)
+Bağımsız doğru gerilim kaynağı
+Alternatif gerilim kaynağı
+Sinüs üreteci / AC kaynak
+Buzzer / sesli uyarıcı
+Elektronik ses vericisi
+Optokuplör
+Işık yoluyla yalıtılmış sinyal aktarımı
+Schottky diyot
+Düşük gerilim düşümlü diyot
+Varistör (VDR)
+Gerilime bağlı direnç
+Sinyal toprağı
+P M50 0V36M20 36H80L50 80Z
+Sinyal (ortak) toprak noktası
+Havası boşaltılmış cam tüp
+C 50 50 40
+Redresör ve elektron tüplerinin cam gövdesi
+MEB Tablo 1.18
+Anot
+P M50 0V80M24 80H76
+Redresör anodu
+Yardımcı anot
+P M50 0V100
+Ateşleme anodu
+Sıcak katot
+Soğuk katot
+Direkt ısıtılan katot
+P M24 100V46C24 -6 76 -6 76 46V100
+Endirekt ısıtılan katot
+Cıvalı katot
+Cıvalı (sıvı) katot
+Flamanı direkt ısıtılan lamba
+Flamanı doğrudan ısıtılan elektron lambası
+Flamanı endirekt ısıtılan lamba
+Flamanı dolaylı ısıtılan elektron lambası
+Cıva buharlı redresör
+Cıva buharlı doğrultucu tüp
+Kuru redresör elemanı
+Kuru (yarı iletken) doğrultucu elemanı
+Bir fazlı köprü bağlı tam dalga redresör
+Tam dalga kuru redresör (A.A. girişli, D.A. çıkışlı)
+İki sargılı transformatör
+Birincil ve ikincil sargılı demir nüveli transformatör
+MEB Tablo 1.14-2
+Üç sekonderli transformatör
+Bir primer, üç ayrı sekonder sargılı transformatör
+MEB Tablo 1.14-3
+Ayarlı oto transformatör
+Çıkış gerilimi kaydırılabilen oto transformatör (varyak)
+MEB Tablo 1.14-4
+Oto transformatör
+Tek sargılı, orta uçlu oto transformatör
+MEB Tablo 1.14-5
+Ayarlı transformatör
+Sargı oranı ayarlanabilen transformatör
+MEB Tablo 1.14-7
+Alçak frekans şok bobini
+Demir nüveli alçak frekans şok bobini
+MEB Tablo 1.14-6
+Radyo frekans şok bobini (RFC)
+Radyo frekansı şok bobini
+MEB Tablo 1.14-9
+Yüksek frekans şok bobini (HFC)
+Yüksek frekans şok bobini
+MEB Tablo 1.14-10
+Sensörlü anahtar
+Dokunmatik / sensörlü anahtar
+MEB Tablo 1.14-17
+Stator–stator sargısı
+Stator – stator sargısı (En/Boy 1/3–1/6)
+MEB Tablo 1.15-1
+İki ayrı sargılı stator
+MEB Tablo 1.15-2
+Kompanzasyon sargısı
+Kompanzasyon sargısı (En/Boy 1/2)
+MEB Tablo 1.15-3
+Yardımcı kutup sargısı
+MEB Tablo 1.15-4
+Yardımcı kutup, daimi mıknatıs
+MEB Tablo 1.15-5
+Halka sargı stator
+Halka sargılı stator
+MEB Tablo 1.15-6
+Müstakil sargılı stator
+C 50 50 38
+MEB Tablo 1.15-7
+Rotor, konstantre sargılı stator
+Konstantre sargılı stator, rotor
+MEB Tablo 1.15-8
+Sincap kafesli rotor
+C 50 50 36
+Kayıcı fırçalı bilezikli rotor
+Fırçalar kalkabilir bilezikli rotor
+MEB Tablo 1.15-9
+Akım fırçalı sargılı rotor
+Akım fırçaları ile alınan sargılı rotor
+MEB Tablo 1.15-10
+Fırçaları ayarlanabilen rotor
+Fırça yeri ayarlanabilen sargılı rotor
+MEB Tablo 1.15-11
+Çıkık kutuplu rotor (relüktans)
+PD M14 50A36 36 0 0 1 86 50A36 36 0 0 1 14 50
+Çıkık kutuplu relüktans makinesi rotoru
+MEB Tablo 1.15-12
+Çıkık kutuplu senkron rotor
+MEB Tablo 1.15-13
+Generatör (genel)
+Generatör (G), genel sembol
+MEB Tablo 1.15-14
+Motor (M), genel sembol
+Doğru endüktlü komitatris
+Doğru endüktlü komitatris (genel)
+MEB Tablo 1.15-16
+Bir fazlı A.A. generatörü (G)
+Bir fazlı alternatif akım generatörü
+Sinkron motor (MS)
+Sinkron motor
+MEB Tablo 1.15-20
+İndüksiyon motor (MJ)
+İndüksiyon motor
+Kollektörlü motor (MK)
+Kollektörlü motor
+D.A. çift motor
+Doğru akım çift motor (genel)
+MEB Tablo 1.15-21
+Jog butonu (çift yollu)
+Çift yollu jog butonu: bir kontağı kapatırken diğerini açar
+Zaman rölesi bobini (genel)
+Zaman rölesi bobini (kumanda elemanı)
+Sıra klemens (4 uçlu)
+Kondansatör (kumanda)
+Kumanda devresi kondansatörü
+Transformatör (kumanda)
+Kumanda transformatörü (iki daire gösterimi)
+Sinyal lambası (kumanda)
+Kumanda panosu sinyal lambası
+Güç transformatörü (OG/AG)
+MEB Tablo 1.19
+Akım transformatörü (hat üzerinde daire)
+MEB Tablo 1.19 · 1.20
+Gerilim transformatörü (iki daire)
+MEB Tablo 1.20
+Gerilim transformatörü (tek kutuplu)
+Gerilim transformatörü, alternatif gösterim
+Aktif güç ölçen sayaç
+Aktif güç (kWh) sayacı
+Kosinüsmetre (cos φ)
+Güç faktörü ölçer
+Ölçü aleti (OM)
+Genel ölçü aleti
+Vatmetre
+Güç ölçer (wattmetre)
+Kuleli santral binası
+Kuleli trafo / santral binası
+İkaz direnci
+İkaz (uyarı) direnci / yıldırım işareti
+Korna
+Sesli uyarı kornası
+Ağaç direk
+Beton direk
+Beton direk (B)
+Demir direk
+Demir direk (D)
+Yeni dikilecek direk
+Yeni dikilecek direk (dolu daire)
+Seksiyoner direği
+Seksiyoner (ayırıcı) direği
+A.G. işletme topraklaması
+A.G. işletme topraklaması (okla)
+O.G. hava hattı
+O.G. hava hattı (iki direkli)
+A.G. hava hattı
+A.G. ili hava hattı
+Monofaze priz
+Akkor flamanlı lamba
+P M20 20L80 80M80 20L20 80
+Akkor flamanlı lamba (çarpı)
+Buşonlu sigorta (monofaze pano çıkışı)
+Monofaze pano çıkışları için buşonlu tip A.G. sigorta
+Monofaze hava hattı sigortası
+Monofaze hava hatları için sigorta
+SF6 gazlı ayırıcı
+SF6 gazlı ayırıcı (yatay)
+SF6 gazlı ayırıcı (dikey)
+Mekanik kilit tertibatı
+Topraklama ayırıcısı
+Kapasitif gerilim bölücü ve göstergeleri
+Kapasitif gerilim bölücü ve gösterge lambası
+Prafuda (parafudr)
+Prafuda / parafudr (aşırı gerilim koruyucu)
+Sigorta (dikey)
+Devre kesici
+Yük altında açma-kapama yapan kesici
+Toplama barası (bara)
+RF 4 4 92 8
+Toplama barası (busbar)
+Enerji nakil hattı
+Yer üstü enerji nakil hattı (izolatörlü)
+Hidroelektrik santral
+Termik santral
+Termik santral (baca ve duman)
+Güneş enerji santrali (GES)
+Güneş enerji santrali
+Rüzgar enerji santrali (RES)
+Rüzgar türbini / RES
+PLC / kontrolör
+Programlanabilir mantık denetleyici (blok)
+Otomasyon
+Dijital giriş modülü
+Dijital giriş (DI) modülü
+Dijital çıkış modülü
+Dijital çıkış (DO) modülü
+Analog giriş modülü
+Analog giriş (AI) modülü
+HMI paneli
+İnsan-makine arayüzü dokunmatik panel
+Frekans konvertörü (sürücü)
+Motor hız kontrol sürücüsü (VFD)
+Yumuşak yolverici
+Soft starter
+Acil stop butonu
+Mantar başlı acil durdurma
+Sinyal kulesi
+Kırmızı-sarı-yeşil ikaz kulesi
+Endüktif yaklaşım sensörü
+Metal algılayan yaklaşım sensörü
+Kapasitif yaklaşım sensörü
+Her malzemeyi algılayabilen kapasitif sensör
+Optik sensör (fotosel)
+Fotoelektrik algılayıcı
+Manyetik (reed) sensör
+Reed kontak / manyetik sensör
+Enkoder
+Döner enkoder
+Basınç şalteri
+Basınçla çalışan şalter
+Sıcaklık şalteri (termostat)
+Sıcaklıkla çalışan şalter
+Seviye şalteri
+Seviyeye bağlı şalter (şamandıra)
+Selenoid bobin
+Elektromıknatıs bobini
+Tek etkili silindir
+Yayla geri dönen pnömatik silindir
+Çift etkili silindir
+Çift yönlü pnömatik silindir
+5/2 yönlendirme valfi
+Pnömatik 5/2 yön valfi
+Kompresör
+Hava kompresörü
+Hava hazırlama ünitesi (FRL)
+Filtre, regülatör, yağlayıcı
+Redüktörlü motor
+Dişli kutulu motor
+Motorlu vana
+Motorlu (aktüatörlü) vana
+P M0 25H
+25H100
+Boru hattı
+Boru hattı (genel)
+Tesisat
+Çift boru (gidiş-dönüş)
+Gidiş (sürekli) ve dönüş (kesik) hattı
+Dirsek (90°)
+Boru parçası
+Dirsek (45°)
+T parçası
+T bağlantı
+Çapraz parça
+Dört yollu bağlantı
+Bağlantısız kesişme
+Birbirine bağlı olmayan kesişen borular
+Redüksiyon
+P M0 15H20M80 25H100M20 5L80 18M20 45L80 32M20 5V45M80 18V32
+Çap daraltma parçası
+Manşon (ek)
+Boru ek manşonu
+Flanşlı bağlantı
+Kör flanş
+Boru ucunu kapatan kör flanş
+Tapa
+Boru ucu tapası
+Nipel (vidalı bağlantı)
+Dişli bağlantı parçası
+Genleşme kompansatörü
+Isıl genleşmeyi karşılayan körüklü parça
+Esnek bağlantı
+Esnek (titreşim önleyici) bağlantı
+Boru kelepçesi / askı
+Boru askı kelepçesi
+Yalıtımlı boru
+Isı yalıtımlı boru
+Küresel vana
+Küresel vana (kapama)
+Vana
+Sürgülü vana
+Sürgülü (kapı) vana
+Glob vana
+Glob (küresel gövdeli) vana
+Kelebek vana
+Çek valf (geri döndürmez)
+Tek yönlü akış sağlayan valf
+Üç yollu vana
+Üç yollu karışım / ayırma vanası
+Emniyet ventili
+Aşırı basınçta açan emniyet ventili
+Selenoid vana
+Elektrik kumandalı selenoid vana
+Basınç düşürücü (PRV)
+Basınç düşürme / regülatör vanası
+Termostatik radyatör vanası
+Radyatör termostatik vanası
+Balans vanası
+Debi ayar (balans) vanası
+Otomatik hava purjörü
+Tesisattan hava alan purjör
+Pislik tutucu (süzgeç)
+Y tipi filtre / pislik tutucu
+Sirkülasyon pompası
+Pompa
+Çift pompa
+Yedekli ikiz pompa
+Dalgıç pompa
+Dalgıç (kuyu) pompası
+Hidrofor
+Pompa ve basınç tankı grubu
+Genleşme tankı
+Kapalı genleşme tankı
+Tank
+Boyler / depo
+Sıcak su boyleri (serpantinli)
+Kazan
+Isıtma kazanı
+Eşanjör (ısı değiştirici)
+Plakalı ısı değiştirici
+Radyatör
+Panel / dilimli radyatör
+Isıtma
+Yerden ısıtma serpantini
+P M10 12H80A12 12 0 0 1 80 36H20A12 12 0 0 0 20 60H80A12 12 0 0 1 80 84H10
+Yerden ısıtma boru devresi
+Manometre
+Basınç göstergesi
+Gösterge
+Termometre
+Sıcaklık göstergesi
+Su sayacı
+Debimetre
+Debi ölçer
+Su filtresi
+Arıtma
+Su yumuşatma cihazı
+Su yumuşatma (iyon değiştirici)
+Sprinkler başlığı
+Yağmurlama (sprinkler) başlığı
+Yangın
+Yangın dolabı
+Hortumlu yangın dolabı
+İtfaiye su verme ağzı
+İtfaiye bağlantı ağzı
+Köşe küvet
+Köşeli banyo küveti
+Oval küvet
+Oval iç gövdeli küvet
+Köşe lavabosu
+Köşe lavabo
+Tezgâh lavabosu (oval)
+Tezgâh üstü oval lavabo
+Klozet (yandan görünüş)
+Rezervuarlı klozet yan görünüş
+Tuvalet (alaturka)
+Alaturka tuvalet taşı
+Yer süzgeci (sifon)
+Döşeme süzgeci
+Rögar kapağı
+Rögar (bakım) kapağı
+Foseptik çukuru
+İki bölmeli foseptik
+Kolon boru (pis su)
+Pis su kolon borusu (kesit)
+Kolon boru (temiz su)
+Temiz su kolon borusu (kesit)
+Çeşme
+Çeşme / bahçe musluğu
+Köşe eviye
+Köşe tezgâh eviyesi
+Su deposu
+Temiz su deposu
+Selenoid gaz vanası
+Elektrik kumandalı gaz kesme vanası
+Gaz emniyet ventili
+Gaz emniyet (tahliye) ventili
+Gaz kaçak dedektörü
+Doğalgaz / LPG kaçak sensörü
+LPG tüpü
+Esnek gaz hortumu
+Esnek gaz bağlantı hortumu
+Baca klapesi
+Baca (duman) klapesi
+İki kademeli regülatör
+Çift kademeli basınç regülatörü
+Gaz sayacı (G4)
+G4 gaz sayacı
+Paratoner (Franklin çubuğu)
+Franklin çubuklu yıldırım tutucu
+Aktif paratoner (ESE)
+Erken ışımalı yıldırım tutucu
+Topraklama çubuğu
+Çubuk topraklama elektrodu
+Topraklama plakası
+Plaka topraklama elektrodu
+İniş iletkeni
+Yıldırım iniş iletkeni
+Ölçüm / test klemensi
+Paratoner iniş hattı test klemensi
+Faraday kafesi
+Faraday kafesi örgü kesiti
+Yıldırım sayacı
+Yıldırım düşme sayacı
+Parafudur (SPD) – kutu
+Aşırı gerilim koruma cihazı
+Sprinkler (yangın)
+Yangın söndürme sprinkleri
+Emniyet
+Yangın söndürme tüpü
+Taşınabilir söndürücü
+Acil çıkış işareti
+Acil çıkış yönlendirme tabelası
+Toplanma noktası
+Acil toplanma alanı işareti
+Alıcı (genel)
+Genel elektrik alıcısı (DIN 40717)
+DIN 40717
+Elektrikli ısıtıcı
+Rezistanslı ısıtıcı
+Elektrikli fırın
+Fırın
+4 gözlü elektrikli ocak
+Pompa motoru
+Pompa (motorlu)
+Kompresör motoru
+Vantilatör motoru
+Vantilatör
+Vinç / kaldırma motoru
+Vinç (kaldırma) motoru
+Kaynak makinesi
+Elektrik ark kaynak makinesi
+Klima (alıcı)
+Duvar tipi klima
+Elektrikli su ısıtıcı (termosifon)
+Termosifon / şofben
+Elektromıknatıs / fren
+Elektromıknatıs, elektrik freni
+Kapı / kepenk motoru
+Otomatik kapı/kepenk motoru
+Asansör motoru
+Asansör makine dairesi alıcısı
+Ağaç (plan)
+Ağaç / büyük bitki (plan görünüş)
+Kat planı
+Çalı / bitki
+Çalı / saksı bitkisi
+Halı
+Halı (plan)
+Yemek masası (6 kişilik)
+Altı kişilik yemek masası
+Yemek masası (4 kişilik)
+Dört kişilik yemek masası
+Kitaplık
+Kitaplık / raf
+Vestiyer / portmanto
+Giriş vestiyeri
+Konsol / tv ünitesi
+TV ünitesi
+Bebek yatağı
+Bebek karyolası
+Şömine / soba
+Şömine
+Otomobil (üstten)
+Araç (üstten görünüş)
+Park yeri
+Otopark
+Havuz
+Yüzme havuzu
+Çit / korkuluk
+Çift kanatlı kapı (plan)
+Çift kanatlı kapı
+Sürme kapı
+Sürme kapı (plan)
+Balkon korkuluğu
+Balkon
+Duş teknesi
+Duş teknesi (üstten)
+Mantık kapıları, dijital
+Santral, şalt, OG
+Otomasyon, sensör
+Boru, vana, armatür
+Sigorta panosu (çoklu)
+Sigorta şalteri (tekli)
+tr-TR
+Oda
+Duvar
+Bölme duvar
+Köşe duvar (L)
+Kolon
+Kapı
+Sürgülü kapı
+Döner kapı
+Kapı boşluğu
+Pencere
+Çift kanatlı pencere
+Merdiven
+Döner merdiven
+Ölçü çizgisi
+Kuzey oku
+m²
+M0 0L
+M0 0H
+M0 0V
+Broadcast
+IT, network
+Elektrik (pictogram)
+Mimari kroki
+Broadcast sembolü
+IT / network sembolü
+Elektrik pictogramı
+Sigorta panosu: şalter sayısı ayarlanır; her şalterin üstünde giriş, altında çıkış bağlantı noktası vardır. Devre takibi ve yük tablosu buradan yapılır.
+Tek sigorta şalteri (MCB): üstte giriş, altta çıkış bağlantı noktası.
+Duvarlı oda; net alanı çizim ölçeğine göre m² olarak yazar
+Taşıyıcı / dış duvar (varsayılan 20 cm)
+İnce bölme duvar (10 cm)
+L köşe duvar
+Betonarme kolon
+Tek kanatlı kapı; duvarı keser, açılış yayı
+Kapısız boşluk
+Pencere (duvar içinde)
+Çift kanatlı açılır pencere
+Düz merdiven; basamaklar 28 cm, ok çıkış yönü
+Döner (spiral) merdiven
+Ölçü çizgisi: uzunluğu çizim ölçeğine göre yazar
+Mimari plan gösterimi
+çıkış (alt)
+giriş (üst)
+bağlantı silindi (kaldırılan şalterlere ait)
+Yakında duvar yok: önce duvar veya oda ekle
+Duvara oturdu
+Çizim
+Etkin katman kilitli ya da gizli: öğe “
+” katmanına eklendi
+Önce taşınacak öğeleri seç
+öğe “
+” katmanına taşındı
+Yeni katmana taşı…
+Önce altlık yapılacak öğeleri seç
+Altlık
+Altlık yapıldı: soluk ve kilitli. Kilidi Katmanlar panelinden aç
+Son katman silinemez
+” katmanına aktarıldı
+Katman silindi
+; önce aç
+INPUT
+Göster
+Gizle
+Kilitle (tıklanamaz)
+Kabloların arkasında
+Açıklık
+Etkin katman yapmak için tıkla · yeniden adlandırmak için çift tıkla
+Daha fazla
+Seçili öğeleri buraya taşı
+Bu katmandakileri seç
+Yeniden adlandır
+Açıklık ▸
+✓ Kabloların arkasında
+Kabloların arkasına al
+Üste al
+Alta al
+Birleştir ▸
+başka katman yok
+” ile birleştir
+Katmanlar birleştirildi: “
+Katmanı sil
+öğeler alttaki katmana geçer
+Escape
+elW
+elQ
+elV
+elC
+Yük tanımla
+Çizim ölçeği 1:50 yapıldı · değiştirmek için cetvele sağ tıkla
+PDU (rack priz)
+px Roboto, Arial, sans-serif
+currentColor
+Tablo
+Ana tablo
+Etiket sayfasının ilk haline geldin
+Bu tablonun ilk haline geldin
+Sürükleyerek bağla
+Boyutlandır
+Baskıda ve dışa aktarmada gizli (* olarak çıkar)
+Yazı gizli (* olarak görünür)
+Tıkla:
+adresini aç · Çift tık: yazıyı düzenle
+Tıkla: “
+” tablosuna git · Çift tık: yazıyı düzenle
+Bağlı tablo silinmiş · Çift tık: yazıyı düzenle
+⚠ Tablo silinmiş
+Bağlı tablo silinmiş
+(yeni sekmede açılır)
+Üst
+sıra, jak
+giriş">
+çıkış">
+px" title="Sürükleyerek bağla">
+Dikeye çevir
+Tablonun kilidini aç (Ctrl+Shift+L)
+Sürükleyip başka kutuya bağla
+" title="Bağlantı ver: başka tabloya veya web adresine" aria-label="Bağlantı ver" style="left:
+<button class="dirb lockb" title="Kilitli çizgi (tıkla: kilidi aç)" aria-label="Çizginin kilidini aç" style="left:
+" title="Ok yönü:
+(tıkla: değiştir)" aria-label="Ok yönünü değiştir, şu an
+Kabin
+Kanal
+Port
+Üst sıra etiketi
+Etiket
+Yok (numaralar)
+Grubu çöz
+Kilitli
+Çizgi
+Elle çizim: kutunun noktasından başla, boş alana tıklayarak kır, hedef kutuya tıklayarak bitir.
+Bu ayarlar yeni çizilen çizgilere uygulanır. Var olan çizgiyi düzenlemek için ona tıkla.
+Ok:
+Yeni çizgiler:
+Yağmur dağıtım ölçüsü
+r(T(n))
+l/(s·ha)
+Yağmur suyu dağıtıcısı; drenaj tesisatının yapı parçalarına göre, ait yağmur süresi (T) ve yağmur miktarına bağlı olarak hesaplanır.
+Yağış alanı
+Yağmur suyunun drenaj tesisatına aktığı yatay izdüşüm yüzeyi.
+Akış emsali (akış katsayısı)
+Drenaj tesisatına akan yağmur suyunun, yağış alanındaki toplam yağmur suyuna oranı (DIN 4045).
+Su girişi
+Ve
+Eş zamanlı inceleme yapılmadan alınan efektif hacim (sürekli akışlar).
+Yağmur suyu boşaltma
+Vr
+Belirlenmiş yağmur dağıtım ölçümü ile çökertme yüzeyinden gelen yağmur suyu boşaltması.
+Atık su boşaltma
+Vs
+Drenaj hattında akış, eş zamanlılık dikkate alınarak birleştirilmiş drenaj cisimlerinin sayısı.
+Karma su akışı
+Vm
+Atık su ve yağmur suyu akışıyla oluşan miktar.
+Debi
+Vp
+Sevk tertibatının hesap yoluyla kullanılmış hacmi akımı, ör. pompa (DIN 4045).
+İrtibat yükü
+AWs
+Bir drenaj cismine düzenlenmiş, sonraki atık su hattının ölçümü için değer.
+Akış tanıtma sayısı
+Yapı şekline bağlı büyüklük, akış karakteristiğinden meydana gelir.
+Akış kapasitesi
+Vv
+Tam dolumdaki, statik alt yada üst basınçsız atık su hattının hesaplanabilir akışı.
+Kısmi dolu akış
+Vt
+Atık su hattının kısmi dolumdaki akışı.
+Dolum derecesi
+Yatay konumdaki atık su hattının dolum yüksekliğinin iç çapa oranı.
+Eğim
+Boru hattı tabanının 1 m boru hattına düşen yükseklik farkı; 1:50 = 2 cm/m (DIN 4044).
+İşletilebilen pürüzlülük
+Hattın tüm kayıplarını dikkate alan hamlık ölçüsü (DIN 4044).
+Nominal genişlik
+Birbirine uyan parçaların (boru, bağlantı, form parçaları) tanıtımında kullanılan sayı; yaklaşık iç çap (mm). Hidrolik ölçüm iç çapın %5 altına inmediği hallerde kullanılır.
+Standart genişlik
+Boruların form parçalarının, menfez kapaklarının iç çap ölçüleri; ürün iç çapı ile uyumlu.
+Asgari genişlik
+DSmin
+Alt sapmanın indirgenmiş nominal genişlikte meydana gelen en küçük kabul edilir genişlik.
+Azami iç çap
+Nominal yüzeye (DN) uygun di; %5 dahilinde iç çap sapmalarına bağlı hesaplanan atık su borusunun iç çapı.
+Taşkın
+Pis suyun ve/veya yağmur suyunun drenaj sisteminden basınçlı akması, yüzeye kalmasıyla binaya girmesi.
+Fazla yükleme
+Pis suyun ve/veya yağmur suyunun drenaj sisteminde basınç altında akması, ama yüzeye ulaşmaması (EN 752-1).
+Parça mesafesi
+Ts
+Volüm akımının, çapın ve/veya eğimin atık su hattında değişmediği hat kesiti.
+Drenaj cisimlerinin bağlantı değerleri (AWs) ve tekil bağlantı DN
+DIN 1986-2 · Tablo 3
+Drenaj cismi ya da hattın cinsi
+Tek bağlantı DN
+El lavabosu, küvet, oturmalı küvet, seri yıkama
+Mutfak akıtma yeri (bulaşık lavabosu, eviye tek/çift), 12 ölçü takıma kadar bulaşık makinesi, boşaltma deliği, 6 kg'a kadar ev tipi çamaşır makinesi
+6–12 kg kuru çamaşır için çamaşır makinesi
+Sanayi tipi bulaşık makinesi, buzluk
+Döşeme süzgeci DN 50
+Döşeme süzgeci DN 70
+Döşeme süzgeci DN 100
+Klozet, portatif lavabo
+Duş teknesi, bide
+Direkt bağlantılı banyo küveti
+Direkt bağlantılı banyo küveti, döşeme üzerinden 1 m'ye kadar hatla ≥ DN 70 hatta bağlı
+Endirekt bağlantılı banyo / duş küveti, akıtmanın arkasında 2 m'ye kadar hat
+Endirekt bağlantılı banyo / duş küveti, 2 m'den uzun hat
+Lavabo ventili ile banyo küveti arasındaki bağlantı hattı
+Laboratuvar akıtma
+Diş doktoru muayene tesisatı akıtması (DIN 13937)
+Pisuar (tek)
+Pisuar adedi 2'ye kadar
+Pisuar adedi 4'e kadar
+Pisuar adedi 6'ya kadar
+Pisuar adedi 6'nın üstünde
+* Mevcut donanım verilerinde ölçümler gerçek değerlere temel oluşturmalıdır.
+Akış tanıtma sayıları K
+DIN 1986-2 · Tablo 2
+Yapı çeşidi
+K (l/s)
+Mesken, lokanta, küçük otel, pansiyon, iş hanı, okul
+Hastane (yatakhane), büyük lokanta, otel
+Seri yıkama tesisleri, seri duş tesisleri
+Sanayi işletmelerinde laboratuvar tesisleri
+* Eğer toplam su akışı Vs ölçü belirleyici değilse.
+Pis su akışı: Vs = K · √ΣAWs + Ve. Hesaplanan Vs, tek bir drenaj cisminin en büyük bağlantı değerinden küçükse o değer ölçü belirleyicidir.
+Belirli birimlerin indirgenmiş bağlantı değerleri ΣAWs
+DIN 1986-2 · Tablo 1
+Çok odalı daire — tüm sıhhi odaların drenaj cisimleri
+Tek odalı daire — mutfaksız tüm drenaj cisimleri
+Tek odalı daire — tüm drenaj cisimleri
+Otel odası — tüm drenaj cisimleri
+Yağmur suyu akış katsayıları ψ
+DIN 1986-2 · Tablo 4
+Yüzey cinsi
+Su geçirmez: çatı > 3° eğim, beton yüzey, rampa, derz yalıtımlı yüzey, siyah tavan, derzli kaldırım
+Çatı ≤ 3° eğim
+Çakıl çatı
+Yeşillendirilmiş çatı — intensif
+Yeşillendirilmiş çatı — ≥ 10 cm geniş yeşillendirme
+Yeşillendirilmiş çatı — < 10 cm geniş yeşillendirme
+Kısmi geçirgen: cüruf/kuma döşenmiş beton taş kaldırım, plak
+10×10 veya daha küçük, derz > %15 kaldırım taşı
+Suya bağlı yüzeyler
+Kısmi bağlantılı çocuk oyun alanları
+Drenajlı spor sahası — plastik yüzey, plastik çim
+Drenajlı spor sahası — harman
+Drenajlı spor sahası — çim
+Önemsiz su dönüşümlü: park alanı, bitki topluluğu, çakıl/cüruf taban, su bağlı bahçe yolu, çim taşı kaplı park yeri
+Yağmur suyu akışı: Vr = ψ · A · r(T(n)) / 10 000 (l/s).
+Pis su alçalma hatları — ana havalandırmalı
+DIN 1986-2 · Şekil 1
+Vs maks (l/s)
+** Tefrik edilmiş alçalma hattına 4 mutfak akış yerinden fazlası bağlanamaz.
+Pis su alçalma hatları — direkt ya da endirekt yan havalandırmalı
+DIN 1986-2 · Şekil 2
+Pis su alçalma hatları — sekonder havalandırmalı
+DIN 1986-2 · Şekil 3
+Sekonder havalandırmalı hatlar, ana havalandırmalılara oranla yaklaşık %70 daha yüksek oranda pis su akışını kaldırabilir.
+Boru hatlarının asgari eğimi (düşme)
+DIN 1986 · Tablo 2
+Bina içi atık su
+Bina içi yağmur suyu
+Bina dışı karma su
+Bina dışı atık su
+Bina dışı yağmur ve karma su
+Azami 100
+Asgari 200
+1:DN/2
+Dolgu derecesi h/di
+* Temel hatlar için DN 150 ve 0,7'den itibaren. ** Akıntısı olan menfez bağlanan temel hatlar için 1,0'den itibaren.
+Temel boru hattı binayı terk ederken (topoğrafyaya göre 0,80 / 1,00 / 1,20 m) donma derinliği dikkate alınmalıdır.
+Temel ve toplama hatlarında yön değişikliği en fazla 45°'lik hazır dirseklerle yapılır.
+Yağmur alçalma hatları ve bağlantı hatları — kapasite
+DIN 1986 · Şekil 1
+Vr maks (l/s)
+* Ölçüler DIN 18460'a göre; saç yağmur hatlarında huni biçimli süzgeçler için geçerli.
+Toprağa döşenmiş hatların nominal genişliği en az DN 100 olmalıdır.
+Yağmur dağıtıcı değerleri (Almanya şehirleri)
+DIN 1986 · Şekil 2 (Reinhold)
+Yer
+Alzey
+Baden-Baden
+Bitterfeld
+Bonn
+Braunlage
+Bremen
+Bremerhaven
+Bremervörde
+Dieburg
+Dortmund
+Dresden
+Essen
+Flensburg
+Frankfurt/Main
+Garmisch-Partenkirchen
+Gelsenkirchen
+Gießen
+Göttingen
+Grambek/Holst.
+Halle
+Hamburg
+Hannover
+Hannover-Langenhagen
+Homburg (Saarl.)
+Idar-Oberstein
+Ingolstadt
+Jever
+Köln
+Konstanz
+Krefeld
+Lampertheim (Hessen)
+Lingen (Ems)
+Leipzig
+Losheim (Saarl.)
+Lübeck
+Mainz
+Mönchengladbach
+Mühlhausen
+München
+Munster-Lager
+Neumünster
+Oldenburg
+Osnabrück
+Passau
+Rüsselsheim
+Saarland (genel)
+Saarlouis
+Sprendlingen
+Stuttgart
+Torfhaus/Solling
+Trier
+Tübingen
+Ulm (Donau)
+Wetzlar
+Wilhelmshaven
+Wolfsburg
+Değerler l/(s·ha). Türkiye'deki projelerde yerel meteoroloji / belediye yağış şiddeti değerleri kullanılmalıdır.
+Binaların içindeki ve dışındaki yağmur suyu hatları en az 300 l/(s·ha) yağmur dağıtıcı ölçümüyle hesaplanmalıdır.
+Menfez (rögar) ölçüleri
+DIN 1986 · Şekil 3
+Menfez enine kesiti
+Derinlik ≥ 0,8 m
+Daire (çap, m)
+Kare (m)
+Dikdörtgen (m)
+* Menfez tabanından yükseklikleri 2 m üzerinde olan menfezlerin çapları 0,8 m'ye çekilebilir.
+Kaldırma (pompa) tesisatı
+DIN 1986 T31
+Yapı
+Taşıma gücü m³/h @3 m
+A (mm)
+B (mm)
+Z (mm)
+Müstakil ev
+Apartman
+Büyük yapı
+Pompa havuzu en az 300 × 300 mm.
+Elektrik
+Elektrikli aletlerin bağlantı (irtibat) gücü
+DIN 18015 · Şekil 45
+Elektrikli alet
+Tek faz (kW)
+Üç faz (kW)
+Hazır mutfak bloğu
+Mikrodalga fırın
+Izgara
+Tost makinesi / ısıtma aygıtı
+Mikser, limon sıkacağı, blender
+Ekspres pişirici
+Waffle makinesi
+Kahve makinesi
+Fritöz
+Aspiratör
+Su kaynatma makinesi 3–5 l
+Sıcak su deposu 5 / 10 / 15 l
+Sıcak su deposu 15 / 30 l
+Sıcak su deposu 50 – 150 l
+Sürekli su ısıtıcı 30 – 120 l
+Ani su ısıtıcı
+Elektrikli şofben 200 – 1000 l
+Ütü
+Ütü makinesi
+Çamaşır sıkma makinesi
+Çamaşır sıkma kombinasyonu
+Çamaşır kurutma makinesi
+Saç kurutma makinesi
+El kurutma makinesi
+Havlu kurutma makinesi
+Hava nemlendirici
+Kırmızı ışık / ev güneşi
+Solaryum
+Sauna
+Banyo ısıtıcı
+Dondurucu
+Buzdolabı-dondurucu kombinasyonu
+Bulaşık yıkama merkezi
+Elektrikli süpürge merkezi
+Dövme süpürge
+Ayakkabı cilalayıcı
+Cila aygıtı
+Değerler tipik aralıklardır; cihaz etiket değeri esas alınmalıdır.
+Oturma alanına göre aydınlatma ve priz devre sayısı
+DIN 18015-2 · Şekil 46
+Oturma alanı (m²)
+Normal donanım devre adedi
+Yükseltilmiş donanım devre adedi
+125'in üstünde
+100'ün üstünde
+Gaz aletleri — ısı gücü ve gaz hacim akışı
+DVGW / DIN 18017 · Şekil 40
+Gaz aleti
+Isı gücü (kW)
+Gaz hacim akışı (m³/h)
+Dolaşım suyu ısıtıcı
+Sıcak su deposu
+Isıtma fırını / ısıtma kazanı
+Montaj odası en az 1 m³/kW olmalıdır.
+Yanma havası deliği: 50 kW'a kadar 150 cm²; 50 kW'ın üstünde her kW için +2 cm² (ör. 65 kW → 150 + 15×2 = 180 cm²).
+5 m³'e kadar odalara küçük su ısıtıcı kurulmaz; 5–12 m³ arası odalarda atık gaz dışarı verilmeli; 20 m³'ün üstünde atık gaz tesisatı olmadan kurulabilir.
+Isı üreticilerinin büyüklüğü ve gücü
+DIN 18017 · Şekil 5
+Taban yüzeyi (m²)
+2,5 m yükseklikte hacim (m³)
+Tesis edilen güç (kW)
+140 W/m²
+110 W/m²
+80 W/m²
+40 W/m²
+Sağ dört sütun, tesis edilen güç için gereken ısıtılacak alanı (m²) verir.
+Lavabo / küvet / oturmalı küvet
+Mutfak eviyesi / bulaşık mak. / ev tipi çamaşır mak.
+Çamaşır makinesi 6–12 kg
+Sanayi bulaşık makinesi
+Klozet
+Duş teknesi / bide
+Banyo küveti (direkt)
+Elektrikli ocak (3 faz)
+Su ısıtıcı (kettle)
+Elektrikli şofben / ani su ısıtıcı (3 faz)
+Sıcak su deposu 50–150 l (3 faz)
+Klima (orta)
+Aydınlatma (m² başına 10 W hesap)
+Sembol ara: ad, anlam ya da standart (ör. priz, vaviyen, DIN 1986)
+Eşleşen sembol yok.
+sonuç
+sembol · seç, tahtada sürükleyerek boyutlandır
+Kaynak:
+Sembollerde ara…
+Tüm kategoriler
+Drenaj kavramları
+Kaynak: DIN 1986-1 · Yapı bina ve arsa drenaj kavramları
+Kavram
+Formül işareti
+Açıklama
+Pis su debisi ve alçalma hattı çapı
+Drenaj cismi
+Yapı (K)
+Mesken, okul, iş hanı (0,5)
+Hastane, otel, büyük lokanta (0,7)
+Seri yıkama / duş (1,0)
+Laboratuvar (1,2)
+Sürekli su girişi Ve (l/s)
+Havalandırma
+Ana havalandırmalı
+Direkt / endirekt yan havalandırmalı
+Sekonder havalandırmalı
+Yağmur suyu debisi ve alçalma hattı
+Yağış alanı A (m²)
+Yüzey (ψ)
+Yağmur dağıtıcı r (l/(s·ha))
+Boru eğimi
+DIN 1986 · asgari düşme
+Hat
+Hat uzunluğu (m)
+Aydınlatma ve priz devre sayısı
+DIN 18015-2
+Donanım
+Normal
+Yükseltilmiş
+Elektrik bağlantı gücü
+Tipik cihaz güçleri · DIN 18015 Şekil 45
+Cihaz
+kW
+Aydınlatma alanı (m², 10 W/m²)
+Eş zamanlılık katsayısı
+Gaz cihazı: oda hacmi ve yanma havası
+DIN 18017 / DVGW
+Cihaz ısı gücü (kW)
+Hesaplar ön boyutlandırma içindir; uygulama projesinde yürürlükteki yönetmelik ve standartlar esas alınmalıdır.
+· en büyük tekil değer
+klozet (en az DN 100)
+DN 150 yetmiyor, hattı böl
+Pis su akışı
+Önerilen alçalma hattı:
+Drenaj cisimlerinin adetlerini girin.
+DN 200 yetmiyor, birden fazla iniş kullan
+Karma su akışı Vm = Vs + Vr =
+Yağmur suyu akışı
+Önerilen yağmur alçalma hattı:
+DN/2
+Asgari eğim
+düşü
+yükseltilmiş
+Aydınlatma ve priz için en az
+donanım)
+Kurulu güç
+· üç faz
+Talep gücü (×
+· üç fazda ≈
+Montaj odası en az
+m³
+Yanma havası deliği en az
+cm²
+Yaklaşık gaz tüketimi
+m³/h
+(doğal gaz)
+Çizim ölçeği 1:
+· cetvel cm cinsinden gerçek uzunluğu gösterir (tıkla: ölçeği değiştir)
+9.5px Figtree, sans-serif
+gerçek boyut
+Cetveli gizle
+Cetveli göster
+· cetvel gerçek uzunluğu cm olarak gösterir
+Cetvel gösteriliyor
+Cetvel gizlendi
+px Figtree, sans-serif
+tagSrc
+tagSrc2
+Kesişimlerde atlama kapalı
+Sonra çizilen çizgi atlar
+Dikey çizgiler atlar
+Yatay çizgiler atlar
+lnGrp
+shGrp
+Grp
+Pop
+— tıkla veya tahtaya sürükle
+Çizgi çiz (L): bas → çizim açık, tekrar bas → kapalı
+Temel şekiller: dikdörtgen, elips, mekik, silindir…
+Yazı ekle — tıkla veya tahtaya sürükle
+tbGrp
+Tablo ekle: satır × sütun seç, sonra tahtada tıkla veya sürükleyerek boyutlandır
+arGrp
+Mimari
+Mimari kroki: duvar, oda, kapı, pencere, merdiven, kolon, ölçü çizgisi · gerçek ölçekli
+scGrp
+Tüm sembol kütüphaneleri: elektrik tesisat, zayıf akım, elektronik, ölçü, motor-kumanda, sıhhi tesisat, gaz, emniyet, mimari
+libGrp
+Kütüphane
+Visio’dan alınan cihaz çizimleri (.vssx şablonları)
+Kütüphaneyi temizle
+Kütüphanedeki tüm cihaz çizimleri silinir. Tahtalara eklenmiş olanlar etkilenmez.
+addGrp
+Ekle
+Bilgisayardan görsel veya dosya ekle
+Bilgisayardan görsel ekle (JPG, PNG, GIF, WEBP, SVG)
+Dosyadan yazı veya görsel ekle (TXT, Word .docx, PDF)
+QR kod ekle (bağlantı, cihaz bilgisi veya serbest metin)
+Görsel
+Dosya
+Önce döndürmek istediğin öğeye tıkla, sonra Döndür
+(silmek için sağ tık)" aria-label="
+rcDL
+palRc
+bgRc
+Yayını güncelle
+Güncelle
+” sayfası Cloudflare sunucuna yüklenir; QR kodu okutan telefonda açılır. Sonradan Güncelle dersen bağlantı (ve basılı QR) aynı kalır, içerik yenilenir.
+gizli yazı var: sayfada harf sayısı kadar * görünür, PIN girilince açılır. Gerçek yazılar PIN girilene kadar telefona hiç gönderilmez.
+Bu sayfada gizlenmiş yazı yok: QR kodu okutan herkes sayfanın tamamını görür. (Gizlemek için yazıya sağ tık → Yazıyı gizle.)
+pubGo
+pubTest
+pubDel
+Bearer
+Sunucu adresi ve yayın parolası gerekli
+Deneniyor…
+Bağlantı tamam: sunucu çalışıyor, parola doğru.
+Sunucu yanıtı:
+Sunucuya ulaşılamadı. Adresi ve internet bağlantısını kontrol et.
+Gizli yazı var: 4–32 karakterlik bir PIN yaz
+Yükleniyor…
+Sunucu hatası (
+Güncellendi: bağlantı aynı kaldı.
+Yayınlandı. Şimdi QR kodunu tahtaya ekleyebilirsin.
+Kaldırmak için sunucu adresi ve yayın parolası gerekli
+Kaldırılıyor…
+DELETE
+Yayın kaldırıldı: bu bağlantı artık açılmaz.
+Sunucuya ulaşılamadı.
+Bağlantı kopyalandı.
+Bağlantıyı seçip Ctrl+C ile kopyala.
+pubM
+waL
+Sürükle: alanı içindekilerle birlikte taşı · Alt + sürükle: yalnız alanı taşı · Tıkla: ayarlar
+Sürükle: alanı boyutlandır (Shift: oranı koru)
+Alan
+· dışa aktarma
+· sınırlı
+öğe seçildi
+Bu alanın içinde öğe yok
+(1 inç = 96 px)
+· çok büyük alan: dışa aktarırken ölçeği düşük seç
+Etiket sayfasında çalışma alanı kullanılmaz
+Çalışma alanı ayarları
+Yeni çalışma alanı
+waDlg
+Alan silindi (içindeki çizim yerinde kaldı)
+Ölçü geçersiz: en az 20 px, en çok 400 000 px
+Alan güncellendi · içindeki çizim %
+ölçeğiyle yeniden sığdırıldı
+Alan oluşturuldu:
+Alan güncellendi
+Sığdırılacak öğe yok
+Sığdırılacak öğe yok.
+px → hedef
+Boyut değişmez, yalnız taşınır.
+Ölçek %
+Yatay ölçek %
+, boy ölçek %
+(şekil oranı değişir; görsel/QR/semboller oranını korur).
+En küçük yazı ≈
+— okunaksız olabilir, daha büyük alan seç.
+Çizim bu alana sığmıyor; önce “Orantılı sığdır”ı seç.
+Önce bir çalışma alanı oluştur
+wfTg
+wfSc
+wfMd
+wfAl
+wfUp
+wfFs
+wfLw
+wfIn
+wfDlg
+Geçerli bir yüzde yaz
+Alana taşındı
+Ölçeklendi · %
+(alanın
+sol üstüne
+ortasına
+yerleşti)
+Sığdırıldı · ölçek %
+Alana gerildi · %
+· en küçük yazı
+px (küçük)
+dışarıya giden çizginin ara noktaları sıfırlandı
+· çizim alandan taşıyor
+yeni çakışma: panelden bak
+· önceden var olan
+çakışma (Alan → Çakışma kontrolü)
+Etiket sayfasında kullanılmaz
+Kapalı
+Şekiller üst üste (
+Çizgi şeklin içinden geçiyor (
+Alan dışında (
+✓ Çakışma yok
+(alan dışı kontrolü kapalı)
+sorun · satıra tıkla: seç ve göster · şekilleri sürükleyerek ya da “Çakışanları ayır” ile düzelt
+Şekiller ve çizgiler birbirine girmiyor.
+Ayrılacak çakışma yok
+Ayrıldı ·
+çakışma kaldı (elle düzelt ya da alanı büyüt)
+Çakışan şekiller ayrıldı
+Alana çekilecek şekil yok
+şekil alanın içine çekildi
+Henüz dosyaya kaydedilmedi
+Kaydedilmemiş değişiklik
+Projeyi kapat (Ctrl+W)
+Projeyi kapat
+Proje yeni sekmede kopyalandı
+Projeyi çoğalt (yeni sekmede)
+Ctrl+W
+Diğerlerini kapat
+Çalışma alanı olmadan boş, sınırsız bir tahta açılır. Alanı sonradan “Alan” menüsünden de ekleyebilirsin.
+Tahtada
+cm) boyutunda çerçeveli bir alan oluşur; çizimini bunun içine yaparsın.
+Yok (boş, sınırsız tahta)
+ptDlg
+Yeni proje:
+Yeni proje açıldı
+Başka projeden yapıştırıldı: alana sığdırma ayarını seç ya da Vazgeç
+Başka projeden yapıştırıldı
+Byte
+Numeric
+Alphanumeric
+Kanji
+px"
+bad maskPattern:
+bad rs block @ typeNumber:
+GIF87a
+UTF-8
+Cihaz: IP: Konum: Seri no:
+İçerik yaz; önizleme burada görünür.
+İçerik çok uzun. Metni kısalt, logoyu kapat ya da hata düzeltme düzeyini düşür.
+· Logo açıkken hata düzeltme otomatik En yüksek olur.
+· Uyarı: kod rengi zeminden açık; bazı okuyucular ters renkli kodu okuyamaz.
+QR kodu düzenle
+QR kod ekle
+qrTxt
+qrEcc
+qrFg
+qrBg
+qrLogo
+qrClr
+Bu sayfa henüz yayınlanmadı: Dosya → Sayfayı yayınla
+qrM
+QR kod güncellendi
+Sütun genişliği: sürükle (Shift: toplam genişlik değişmesin)
+" title="Sütun genişliği: sürükle (Shift: toplam genişlik değişmesin)">
+Satır yüksekliği: sürükle (Shift: toplam yükseklik değişmesin)
+" title="Satır yüksekliği: sürükle (Shift: toplam yükseklik değişmesin)">
+Tabloda en az bir satır kalmalı
+Tabloda en az bir sütun kalmalı
+Hücreyi düzenle
+Üstüne satır ekle
+Altına satır ekle
+Soluna sütun ekle
+Sağına sütun ekle
+Satırı sil
+. satır
+Sütunu sil
+. sütun
+Başlık satırı
+Başlık rengi…
+Satır yüksekliklerini eşitle
+Sütun genişliklerini eşitle
+Kapsayıcı
+(üstüne konan öğeler birlikte taşınır)
+Satır × sütun seç
+Seçtikten sonra tahtada tıkla ya da sürükleyerek boyutlandır. Hücre kenarlarını sürükleyerek satır/sütun boyutunu değiştirebilirsin.
+(satır × sütun)
+Sola hizalandı
+Yatayda ortalandı
+Sağa hizalandı
+Üste hizalandı
+Dikeyde ortalandı
+Alta hizalandı
+Yatay eşit aralıklandı
+Dikey eşit aralıklandı
+Kilitli öğeler hizalanamaz
+Hizalamak için en az 2 kutu seç
+Eşit aralık için en az 3 kutu seç
+Zaten eşit aralıklı
+Zaten hizalı
+Yatay ortala
+Üste hizala
+Dikey ortala
+Alta hizala
+Yatay eşit aralık
+Dikey eşit aralık
+Çizgileri düzleştir
+hafif eğimli
+Düzleştirilecek hafif eğimli çizgi yok
+çizgi düzleştirildi
+Eşit aralık
+Hizalamak için en az 2 kutu seç (Shift+tık veya sürükleyerek)
+Gruplamak için en az iki öğe seç: Shift+tık veya Shift+sürükle
+öğe gruplandı · Ctrl+Shift+G: grubu çöz
+Seçili bir grup yok
+Grup çözüldü
+Gizlemek için yazısı olan bir öğe seç
+Yazı baskıda, dışa aktarmada ve yayınlanan sayfada * olarak görünecek
+Yazı gizlendi: harf sayısı kadar * görünür · geri getirmek için sağ tık → Yazıyı göster
+Yazı gösteriliyor
+Bu tabloda gizlenmiş yazı yok
+gizlenmiş yazı gösteriliyor
+: tahtada sürükleyerek boyutlandır veya tıkla · Esc: vazgeç
+kilitli öğe silinmedi
+Tablo kilitli: açmak için Ctrl+Shift+L veya sağ alttaki kilit
+Kilitli öğe: seçip Ctrl+L ile kilidi açabilirsin
+öğe kilitlendi
+Kilitlendi: artık taşınamaz, silinemez
+Kilit açıldı
+Çizgi kilitlendi
+Çizginin kilidi açıldı
+Kilitlemek için önce bir kutu veya çizgi seç
+Tablo kilitlendi: hiçbir şey taşınamaz, eklenemez veya silinemez
+Tablonun kilidi açıldı
+Bu tabloda kilitli öğe yok
+Tüm kilitler açıldı
+Çizgi aracı şema tablolarında çalışır
+Çizgi aracı: boş alandan, kutudan veya bir çizginin üstünden sürükle ya da tıkla · Esc: kapat
+Çevrilecek bir şey yok
+Şema yataya çevrildi
+Şema dikeye çevrildi
+Hizalanacak ağaç yok: önce bir kutuya alt kutu ekleyin.
+[WorkDraw kutuları]
+Gerekli bileşen yüklenemedi, internet bağlantını kontrol et
+Dosya okunamadı
+Görsel açılamadı
+Dosyada yazı bulunamadı
+Yazı çok uzun, ilk 30.000 karakteri eklendi
+Bu Word biçimi açılamıyor. Word’de “Farklı kaydet → .docx” yapıp tekrar dene
+PDF nasıl eklensin?
+” dosyasının sayfalarını görsel olarak ya da içindeki yazıyı metin kutusu olarak ekleyebilirsin.
+Yazı olarak
+Sayfa görseli olarak
+PDF okunuyor…
+pdfWorker
+İlk
+Bu dosya türü desteklenmiyor
+Görsel eklendi
+Yazı eklendi
+öğe eklendi
+Files
+Noktalı
+Kareli
+Milimetrik
+Çizgili
+Varsayılan (açık)
+Beyaz
+Kırık beyaz
+Açık gri
+Açık mavi
+Açık yeşil
+Krem
+Koyu gri
+Gece mavisi
+Bulunamadı
+En öne getirildi
+En arkaya gönderildi
+Bir öne getirildi
+Bir arkaya gönderildi
+Bu tablo silinmiş
+Tabloyu sil
+" title="Aç · çift tık: yeniden adlandır · sürükle: yerini değiştir">
+translateX(
+” taşındı
+Tablo silinsin mi?
+” tablosu ve içindeki her şey silinir. Geri al ile dönebilirsin.
+Tablo adı
+Tablo silindi
+Başka tablo yok. Aşağıdan yeni bir tane oluştur.
+Yeni tablo
+” tablosu oluşturuldu
+Geçerli bir web adresi gir
+insertText
+Bu çizgiyi taşımak için uçlarından sürükle
+Hafif eğim düzleştirildi (geri almak için Ctrl+Z)
+Bağlı tablo silinmiş: Bağlantı ver ile yeniden bağla
+Adres açılamadı:
+SELECT
+TEXTAREA
+Delete
+Arrow
+AaĞğŞşİı
+700 17px "Figtree", sans-serif
+Kaydetme iptal edildi
+Önceki kaydetme penceresi hâlâ açık, biraz sonra tekrar deneyin
+Dosya çok büyük: daha düşük çözünürlük seçin
+Bu dosya türü web görünümünde indirilemiyor: masaüstü WorkDraw’dan dışa aktar
+Bu görünümde dosya kaydedilemiyor
+PDF kütüphanesi yüklenemedi, internet bağlantını kontrol et
+Dışa aktarılacak bir şey yok
+PDF hazırlanıyor…
+Bu tabloda dışa aktarılacak bir şey yok
+Dışa aktarma başarısız oldu:
+rId
+Sayfa
+Microsoft Visio
+Rounding
+DEFLATE
+Visio’ya aktarılacak bir şema yok
+Visio dosyası hazırlanıyor…
+Visio dosyası oluşturulamadı:
+Relationship
+Id
+Target
+Type
+Cell
+Section
+Row
+Text
+Bu bir Visio çizimi değil
+Rel
+Master
+Shapes
+Shape
+Name
+Group
+Sayfa bulunamadı
+Page
+Background
+Geometry
+User
+wdShape
+Foreign
+Character
+Ellipse
+Paragraph
+Connects
+Connect
+Dosyada içe aktarılacak şekil bulunamadı
+Line
+Style
+Fill
+U rack cihazı
+— tıkla veya tahtaya sürükle"><img src="
+Kütüphane boş. Üreticinin Visio şablonunu (.vssx) veya cihaz çizimleri olan bir .vsdx dosyasını ekle.
++ Visio şablonu ekle
+Visio şablonu okunuyor…
+Bu dosyada çizim içeren cihaz şekli bulunamadı
+cihaz çizimi kütüphaneye eklendi
+Şablon okunamadı:
+Eski .vsd biçimi açılamıyor: Visio’da “Farklı Kaydet → .vsdx” yapıp tekrar dene
+Visio dosyası okunuyor…
+Visio dosyası açılamadı:
+Visio
+Visio sayfası
+açıldı
+Canare 32MD-ST · mid-size · 1RU
+Canare 32MD-ST-2U · mid-size · 2RU
+Canare 32MCKA · micro · 1RU
+Canare 32MCKA · micro · 1,5RU / 2RU
+Canare 48MC · micro · 1RU
+Canare 26DV · 1RU
+Canare 26DV-2U · 2RU
+Canare 24DV · 1RU
+Canare 24DV-2U · 2RU
+Canare 20DV · 1RU
+Genel mid-size / mini-WECO · 2×32 (0,5″ aralık)
+Genel 1U 16× D-delikli panel (BNC/XLR)
+Özel ölçü (kendi ölçtüğün)
+Panel 1 · üst sıra
+Panel 1 · alt sıra
+100px "
+Jaklar şeride sığmıyor:
+jak ×
+mm, şerit
+mm. Ölçüleri kontrol et.
+tN
+tP
+tW
+tH
+tPt
+tNumStart
+numStart
+tBold
+tUpper
+tVert
+tSep
+tNums
+Kendi ölçülerini gir. Aşağıdaki “Nasıl ölçerim?” adımları yardımcı olur.
+Bu genel bir başlangıç değeri. Panelini ölçüp jak aralığını ve şerit ölçülerini düzelt.
+Ölçüler Canare kataloğundan (jak aralığı ve etiket şeridi boyutu). Yapıştırmadan önce bir deneme baskısını panelin üstünde kontrol et.
+jak · aralık
+mm · şerit
+" aria-label="Şerit adı" data-si="
+Numarala…
+Liste yapıştır…
+Çoğalt
+Şablon
+Başlangıç numarası
+Etiket listesi
+Başlangıç
+Sadece boşlara
+{n} = sayı, {nn} = iki haneli (01, 02…)
+Her satır bir jak (Excel’den bir sütun da yapıştırabilirsin)
+Patch panel etiketleri
+Etiket sayfası eklendi
+tPreset
+· üst sıra
+· alt sıra
+etiket yapıştırıldı
+Şerit temizlensin mi?
+” üzerindeki tüm etiketler silinir. Geri al ile dönebilirsin.
+Şerit silinsin mi?
+Şerit bu kağıda sığmıyor; kenar boşluğunu küçült ya da daha büyük kağıt seç
+700 3.2px "Figtree", sans-serif
+400 2.8px "Figtree", sans-serif
+Ölçek 1:1 · yazdırırken “Gerçek boyut / %100” seçin
+700 2.6px "Figtree", sans-serif
+· parça
+jak ·
+400 2.2px "Figtree", sans-serif
+400 2.6px "Figtree", sans-serif
+Kontrol cetveli: 0–100 arası tam 100 mm olmalı. Farklıysa yazıcıda ölçeklendirme açıktır.
+Kenar boşluğu bu kağıt için çok büyük
+Bu ölçekte
+sayfa gerekiyor; ölçeği küçült
+px "Figtree", sans-serif
+· satır
+, sütun
+700 20px "
+AaĞŞİıüö
+400 20px "
+AaĞŞİ
+Önce yazdırılacak kutuları seç
+Bu tabloda yazdırılacak bir şey yok
+hazırlanıyor…
+Önizlemede ilk
+sayfa gösteriliyor,
+Özel kağıt
+sayfa ·
+mm) · ölçek %
+dpi ·
+hTitle
+hDate
+hPage
+bgPrint
+pOrient
+pColor
+Etiketler 1:1 (gerçek boyut) basılır. Yazıcı penceresinde “Sayfaya sığdır” kapalı, ölçek %100 olmalı. Şerit kağıda sığmazsa jak sınırından bölünür; kırmızı işaretlerden birleştir.
+Bu web görünümünde doğrudan yazdırılamıyor; PDF olarak kaydet.
+Bu web görünümünde doğrudan yazıcıya gönderilemiyor. “PDF olarak kaydet” ile seçtiğin kağıt boyutunda PDF alıp yazdırabilirsin. Masaüstü programında yazıcıyı buradan seçip doğrudan basabilirsin.
+Önizleme hazırlanıyor…
+(varsayılan)
+printM
+PDF oluşturulamadı:
+Tarayıcı yazdırmaya izin vermedi: PDF olarak kaydet
+Baskı hazırlanıyor…
+Yazıcıya gönderiliyor…
+Yazıcıya gönderildi
+Baskı başlatıldı
+Yazdırılamadı:
+Eski dosya yeni biçimde kaydedildi:
+Bu dosya okunamadı: WorkDraw (veya Çak Bi Sistım) ile kaydedilmiş bir .wdf, .cbs veya .json seçin
+Bu dosya zaten açık: sekmesine geçildi
+Proje
+Kaydedilmemiş değişiklikler var. Kapatmadan önce kaydedilsin mi?
+Kaydetmeden kapat
+Kaydet ve kapat
+Bu dosya okunamadı: WorkDraw (veya Çak Bi Sistım) ile kaydedilmiş bir .wdf, .cbs veya .json seç
+içe aktarılan
+Proje dosyası (.
+Bu tabloda kopyalanacak bir şey yok
+Görsel panoya kopyalandı: istediğin yere Ctrl+V ile yapıştır
+Görsel panoya kopyalanamadı: PNG olarak kaydetmeyi dene
+shareM
+Başlangıç ekranı
+Ctrl+N
+Aç…
+Ctrl+O
+Ctrl+S
+Farklı kaydet…
+Ctrl+Shift+S
+İçe aktar
+Görsel…
+JPG, PNG, SVG
+Belge…
+TXT, Word, PDF
+Başka projeden tablolar…
+Visio çizimi / şablonu…
+SVG vektör
+Sayfayı yayınla (QR ile telefondan aç)…
+Paylaş…
+Yazdır ve baskı önizleme…
+Ctrl+P
+Çıkış
+Alt+F4
+Düzen
+Ctrl+Z
+Ctrl+Y
+Kopyala
+Ctrl+C
+Yapıştır
+Ctrl+V
+Ctrl+D
+Şekli değiştir…
+Ctrl+G
+Ctrl+Shift+G
+Sağa döndür (90°)
+Sola döndür (90°)
+Kilitle / kilidi aç
+Ctrl+L
+Tablonun kilidini aç
+Ctrl+Shift+L
+Tüm kilitleri aç
+Bul…
+Ctrl+F
+Yazıyı baskıda gizle
+Yazıyı tamamen gizle
+Gizlenen yazıları göster
+Tümünü seç
+Ctrl+A
+Ctrl+Shift+]
+Ctrl+]
+Ctrl+[
+Ctrl+Shift+[
+Seçili kutuları hizala
+Şemayı yatay ⇄ dikey çevir
+Yazıyı yatay yap
+Yazıyı dikey yap ↓
+Yazıyı dikey yap ↑
+Harfleri alt alta diz
+Katmanlar panelini aç
+Katmanlar panelini kapat
+Yeni katman
+Seçili öğeleri katmana taşı
+Altlık yap
+Tüm katmanları göster
+Etkin katmanı bir alttakiyle birleştir
+Altında birleştirilecek katman yok
+Birleştirildi: “
+Yeni çalışma alanı…
+A0–A6, cm, px…
+Çizimi alana sığdır / ger / taşı…
+Seçili öğeleri alana taşı…
+Alana git
+Alanı düzenle
+Alanın içindekileri seç
+Alan çerçevelerini göster
+Alan çerçevelerini gizle
+Çakışma kontrolü…
+şekil · çizgi · alan dışı
+Çakışan şekilleri ayır
+Elektrik yük tablosu…
+Yük tablosunu Excel’e aktar (.xlsx)
+Çizgi aracı
+QR kod…
+bağlantı, cihaz, metin
+Tablo…
+satır × sütun
+Çalışma alanı…
+A4, A3, cm, px…
+Görsel ekle…
+JPG, PNG…
+Dosyadan ekle…
+Alt kutu
+Kardeş kutu
+Bağlantı ver…
+Görünüm
+Ctrl+tekerlek
+Gerçek boyut (%100)
+Tümünü sığdır
+Arka plan…
+Atlama: sonra çizilen çizgi
+Atlamayı kapat
+Çizim ölçeği…
+Kısayolları göster / gizle
+Tam ekran
+Yardım
+Hakkında
+Sürüm
+· Masaüstü
+· Tarayıcı
+aboutM
+Önce döndürmek istediğin öğeye tıkla
+180° çevrildi
+Sağa döndürüldü (90°)
+Sola döndürüldü (90°)
+şekil değiştirildi
+Şekil:
+Önce bir şekil seç
+öğe
+Şekli değiştir
+Noktayı ve bağlı çizgileri sil
+Yazıyı düzenle
+Sembol bilgisi…
+Katmana taşı
+QR içeriğini düzenle…
+Hizala / eşit aralık
+Yazıyı göster
+Yazıyı gizle
+Baskıda gizle
+ekranda açık
+Tamamen gizle
+* görünür
+Gizlenenleri göster (
+Yazıyı dikey yap
+Alt kutu ekle
+Bağlantıyı değiştir…
+Yatay aynala
+Dikey aynala
+Ok: İleri
+Ok: Geri
+Buradan dal çiz
+Buraya yeni kutu
+Buraya yazı
+Aydınlatma
+Bağlantısız
+Yük tablosu çizim tablolarında çalışır
+lamba / armatür
+hat (çizgi)
+kablo uzunluğu
+kurulu güç
+talep gücü
+ana akım (3 faz)
+Eş zamanlılık
+>Konut: ilk 8 kW %60, kalanı %40
+· uzunluklar gerçek metre
+Çizimde elektrik yükü yok. Elektrik sekmesinden
+Sigorta panosu
+Sigorta şalteri
+ekle, şalterin alt bağlantı noktasından lamba ve prizlere çizgi çek; devreler kendiliğinden bulunur.
+Devre
+Lamba
+Diğer
+Uzunluk m
+Kurulu W
+Akım A
+Öneri
+Kesit mm²
+class="ld-bad" title="Akım sigorta değerini aşıyor"
+class="ld-bad" title="Gerilim düşümü sınırı aşıyor (aydınlatma %1,5 · priz %3)"
+Toplam (bağlantısızlar hariç)
+Talep
+W · tek faz
+A (B
+) · üç faz
+A (
+A)
+Cihaz listesi
+Sembol
+Tür
+Birim W
+Toplam W
+Uzaklık m
+">Göster
+Akım: tek faz I = P / (230·cos φ), üç faz I = P / (√3·400·cos φ). Gerilim düşümü %e = 200·ΣP·L / (56·S·U²) (üç fazda 100·…), bakır iletken. Öneriler ön boyutlandırma içindir; uygulamada İç Tesisler Yönetmeliği ve TS HD 60364 esas alınır.
+Devre kodu
+Yazı / etiket
+Birim güç (W)
+Toplam güç (W)
+Faz
+Panoya uzaklık (m)
+Güç·uzaklık (W·m)
+· çizim ölçeği 1:
+Lamba (adet)
+Priz (adet)
+Cihaz / motor (adet)
+Anahtar (adet)
+Hat sayısı
+Kablo uzunluğu (m)
+Kurulu güç (W)
+Akım (A)
+Önerilen sigorta (A)
+Önerilen kesit (mm²)
+Gerilim düşümü (%)
+SUMIFS(
+,"Aydınlatma")
+SUMIF(
+IF(L
+IF(K
+Toplam
+SUM(
+SUM(J
+SUM(K
+Talep gücü (W) · eş zamanlılık %
+Talep gücü (W) · konut: ilk 8 kW %60, kalanı %40
+IF(E
+Ana akım, tek faz (A) · 230 V
+Ana akım, üç faz (A) · 400 V, cos φ 0,9
+Akım: tek faz I = P/(U·cos φ), üç faz I = P/(√3·U·cos φ). Gerilim düşümü %e = 200·Σ(P·L)/(56·S·U²), üç fazda 100·Σ(P·L)/(56·S·U²); bakır, k = 56. Ön boyutlandırma içindir.
+Malzeme özeti
+SUM(C4:C
+SUM(D4:D
+Hat (çizgi) sayısı
+Toplam kablo uzunluğu (m)
+Yük tablosu
+Özet
+Çizimde elektrik yükü bulunamadı
+Excel dosyası hazırlanıyor…
+Boş çizim
+Sıfırdan başla; her şey elle
+Çalışma şeması
+Sistem ağacı, akış, organizasyon
+Teknik çizim
+Elektrik, tesisat, tek hat, pano
+Yerleşim krokisi
+Oda, daire, ofis; gerçek ölçekli
+Ağ şeması, rack kabin planı
+Patch, BNC, router, sistem şeması
+Etiket ve baskı
+Patch panel isim şeritleri, birebir ölçü
+Örnek proje
+Hazır bir ağaçla programı tanı
+Genişlik (m)
+Uzunluk (m)
+Sistem ağacı
+Tek kökten dallanan kutular. Tab ile alt kutu, Enter ile kardeş kutu ekle.
+hiyerarşi
+Akış şeması
+Başla, işlem, karar ve bitir adımları hazır; oklarla bağlı.
+oklu bağlantı
+Organizasyon şeması
+Yönetici ve ekipler; kutular kendiliğinden dizilir.
+Elektrik tesisat planı
+Oda soluk bir altlık olarak gelir; panodan lamba ve prizlere devre çek, yük tablosunu Excel’e aktar.
+altlık
+gerçek ölçek
+yük tablosu
+Tek hat şeması
+Sayaç, ana şalter ve 6 şalterli pano; her şalterden bir devre. Şalter sayısı değiştirilebilir.
+şalter
+Banyo, sıhhi tesisat planı
+Klozet, lavabo, duş ve pis su hattı; ölçekli oda üzerinde.
+Elektrik şeması (boş)
+Izgaralı tahta; Semboller menüsünde DIN sembolleri ve pano açık.
+Oda krokisi
+Ölçüsünü yaz, duvarlı oda, kapı, pencere ve ölçü çizgileriyle gelsin. Alan m² olarak yazılır.
+kapı, pencere
+Daire planı (2+1)
+Salon, yatak odası, mutfak ve banyo; yeniden boyutlandırılabilir odalar.
+çoklu oda
+Ofis, stüdyo yerleşimi
+Geniş oda, masalar, dolap ve kanepe; ölçekli yerleşim planı için.
+Boş kroki sayfası
+1:50 ölçekli, cetvelli boş sayfa; kendi duvarlarını çiz.
+Ofis ağı şeması
+İnternet, güvenlik duvarı, router, erişim noktası ve istemciler hazır.
+bağlantılı
+IT sembolleri
+IT / network (boş)
+Switch, server, PC, yazıcı ve bulut sembolleriyle kendi şemanı çiz.
+Rack kabin planı
+42U kabin; cihazlar U ölçüsünde raya oturur.
+U ölçüsü
+Broadcast sistem şeması
+Patch panel, BNC, router ve rack sembolleri; kablolar elle çizilir.
+Broadcast rack: patch panel, switch ve server cihazlarıyla.
+Gerçek ölçekli cetvel (cm)
+Sembolden Excel yük tablosu
+Altlık: soluk plan üstüne çizim
+Birebir baskı (rack, patch)
+DIN / TS bilgi tabanı ve hesaplar
+Visio içe / dışa aktarma
+Çevrimdışı çalışır
+">Oluştur
+Eşleşen şablon yok. Boş çizimle başlayıp Semboller menüsünde arayabilirsin.
+← Tüm kategoriler
+” için
+şablon
+şablon ›
+Ne çizmek istiyorsun?
+WorkDraw’ı farklı kılanlar
+Altlık (plan)
+Ana sistem
+Kutuyu seç → Tab: alt kutu · Enter: kardeş kutu · Ağacı hizala: otomatik düzen
+Başla
+Karar?
+Hayır: düzelt
+Bitir
+Kutu seç → Şekil menüsünden karar, kapsül, silindir… sürükleyerek ekle
+Genel Müdür
+Teknik
+Yapım
+İdari
+Yayın
+Sistem
+Çekim
+Kurgu
+Muhasebe
+Kutu ekledikçe Ağacı hizala ile düzeni yenile
+Elektrik şeması
+Üstte Semboller → Elektrik: sigorta, priz, anahtar, lamba, pano
+Ana şalter
+Daire panosu
+Priz 1
+Priz 2
+Mutfak
+Banyo
+Şalter sayısını Biçim çubuğundan değiştir · Yük tablosu: üstteki Yük düğmesi
+Salon
+Priz 3
+Yedek 1
+Yedek 2
+Oda altlık olarak soluk; Yük düğmesiyle devre ve Excel tablosunu al · Katman menüsünden kilidi açabilirsin
+Banyo sıhhi tesisat planı
+Pis su hattını Semboller → Sıhhi tesisat’tan çiz · Yardım → Hesaplar: boru çapı
+Odayı sürükleyerek boyutlandır, alan otomatik güncellenir · Mimari menüsünden kapı, pencere, merdiven ekle
+Daire planı
+Yatak odası
+Odaları sürükle, ölçü yaz, kapı ve pencere ekle · Elektrik çizmeden önce Katman → Altlık yap
+Ofis yerleşimi
+Ofis
+Mobilya: Mimari menüsü ve Semboller → Mimari kroki
+Kroki
+Mimari menüsünden duvar, kapı, pencere ekle · Sağ üstte ölçek: köşedeki düğme
+Ofis ağı
+İnternet
+Semboller → IT, network: switch, server, PC ve daha fazlası
+IT / network şeması
+Üstte Semboller → IT, network
+Core switch
+Server 1
+Server 2
+Cihazları kabine sürükle: en yakın U’ya oturur
+Semboller → Broadcast: sembolleri tahtaya sürükle, kabloları elle çiz
+Şablon oluşturulamadı:
+· otomatik kayıt
+Dosya açılamadı:
+Üstteki “Broadcast” menüsünü açıp sembolleri tahtaya sürükle
+IT network şeması
+Üstteki “IT” menüsünden switch, server ve PC ekle
+Üstteki “Elektrik” menüsünden sigorta, priz, anahtar, UPS ve lamba ekle
+Prodüksiyon Sistemi
+Ön Prodüksiyon
+Post Prodüksiyon
+Senaryo
+Bütçe
+Işık
+Ses
+Ses miksajı
+Müşteri onayı?
+Arşiv
+Kurgu akışı
+Offline kurgu
+Online kurgu
+Versiyon onayı
+Prodüksiyon Sistemi (örnek)
+refM
+loadM
