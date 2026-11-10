@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(500);await p.click('[data-act="blank"]');await p.waitForTimeout(150);
+const E=(f,a)=>p.evaluate(f,a);
+await p.click('#shGrp summary');await p.click('#shPop [data-shape="rect"]');await p.mouse.click(700,350);await p.waitForTimeout(60);await p.mouse.dblclick(700,350);await p.keyboard.type('Gizli');await p.mouse.click(1300,790);await p.waitForTimeout(450);
+await p.mouse.click(700,350);await p.waitForTimeout(80);await p.keyboard.press('Escape');
+await E(()=>{});const id=await E(()=>window.__t.doc.nodes.at(-1).id);
+await p.mouse.click(700,350,{button:'right'});await p.click('#ctx button:has-text("Yazıyı gizle")');await p.click('#ctx button:has-text("Tamamen gizle")');await p.mouse.click(1300,790);await p.waitForTimeout(500);
+const at=await E(()=>{const e=document.elementFromPoint(700,350);return e&&e.outerHTML.slice(0,90)});console.log('hedef',at);
+await p.mouse.dblclick(700,350);await p.waitForTimeout(150);console.log('dbl',await E(()=>window.__t.editing));
+await p.mouse.click(1300,790);await p.waitForTimeout(500);await p.mouse.click(700,350);await p.waitForTimeout(100);await p.mouse.click(700,350);await p.waitForTimeout(150);console.log('iki ayrı tık',await E(()=>window.__t.editing));
+await b.close()})();

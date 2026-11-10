@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());await p.goto('file://'+process.argv[2]);await p.waitForTimeout(600);
+await p.click('[data-cat="blank"]');await p.waitForTimeout(200);
+const ids=await p.evaluate(()=>{const T=window.__t;const mk=(x,y,w,h)=>{T.addShapeAt('rect',[x+w/2,y+h/2]);const n=T.doc.nodes.at(-1);n.x=x;n.y=y;n.w=w;n.mh=n.h=h;return n.id};
+ const r=[mk(100,100,160,50),mk(420,109,160,50)];T.render();return r});
+await p.keyboard.press('Escape');await p.evaluate(ids=>{window.__t.sel=[ids[0]];window.__t.render();window.__t.fit()},ids);await p.waitForTimeout(150);
+const pos=await p.evaluate(ids=>{const T=window.__t;const r=document.querySelector('#vp').getBoundingClientRect(),v=T.view;const A=T.doc.nodes.find(n=>n.id===ids[0]),B=T.doc.nodes.find(n=>n.id===ids[1]);
+ const s=(x,y)=>[r.left+v.x+x*v.z,r.top+v.y+y*v.z];return {pa:s(A.x+A.w,A.y+A.h/2),pb:s(B.x+2,B.y+B.h/2)}},ids);
+console.log(pos);
+const port=await p.$('.port[data-side="right"]');console.log('port',!!port);
+const bb=port&&await port.boundingBox();const from=bb?[bb.x+bb.width/2,bb.y+bb.height/2]:pos.pa;
+await p.mouse.move(from[0],from[1]);await p.mouse.down();await p.mouse.move(pos.pb[0],pos.pb[1],{steps:8});await p.mouse.up();await p.waitForTimeout(150);
+console.log(JSON.stringify(await p.evaluate(ids=>({edges:window.__t.doc.edges.length,By:window.__t.doc.nodes.find(n=>n.id===ids[1]).y,toast:document.querySelector('#toast').textContent}),ids)));
+await p.screenshot({path:'t180/al3.png',clip:{x:200,y:250,width:900,height:300}});
+await p.keyboard.press('Control+z');await p.waitForTimeout(100);
+console.log('undo',JSON.stringify(await p.evaluate(ids=>({edges:window.__t.doc.edges.length,By:window.__t.doc.nodes.find(n=>n.id===ids[1]).y}),ids)));
+console.log(errs);await b.close()})();

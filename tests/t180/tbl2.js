@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());await p.goto('file://'+process.argv[2]);await p.waitForTimeout(600);
+await p.click('[data-cat="blank"]');await p.waitForTimeout(200);
+await p.evaluate(()=>{const T=window.__t;T.addTableAt({r:3,c:3,hd:true,cont:false},[300,200],null);const n=T.doc.nodes.at(-1);n.tb.t[0]=['Ad','Soyad','Yaş'];n.tb.t[1]=['Ali','Veli uzun bir metin burada','5'];n.tb.hf='#ffe9a8';T.render();T.addShapeAt('rect',[100,100])});
+await p.keyboard.press('Escape');await p.evaluate(()=>{window.__t.sel=[];window.__t.fit();window.__t.render()});await p.waitForTimeout(200);
+await p.screenshot({path:'t180/tbl6.png'});
+const svg=await p.evaluate(()=>window.__t.svgString(false));fs.writeFileSync('t180/tbl.svg',svg);
+console.log(errs, await p.evaluate(()=>JSON.stringify(window.__t.doc.nodes.find(n=>n.tb).tb.r)));
+await b.close()})();

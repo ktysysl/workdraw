@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());await p.goto('file://'+process.argv[2]);await p.waitForTimeout(600);
+await p.click('[data-cat="blank"]');await p.waitForTimeout(200);
+const ids=await p.evaluate(()=>{const T=window.__t;const mk=(x,y,w,h)=>{T.addShapeAt('rect',[x+w/2,y+h/2]);const n=T.doc.nodes.at(-1);n.x=x;n.y=y;n.w=w;n.mh=n.h=h;return n.id};
+ const r=[mk(100,100,160,80),mk(620,290,160,50)];T.render();return r});
+await p.keyboard.press('Escape');await p.evaluate(()=>window.__t.fit());await p.waitForTimeout(150);
+const c=await p.evaluate(id=>{const r=window.__t.nodeEls.get(id).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,document.elementFromPoint(r.x+r.width/2,r.y+r.height/2).className,window.__t.editing]},ids[1]);
+console.log(c);
+await p.mouse.move(c[0],c[1]);await p.mouse.down();await p.mouse.move(c[0]-100,c[1]-50,{steps:6});
+console.log(await p.evaluate(id=>({x:window.__t.doc.nodes.find(n=>n.id===id).x,g:!!document.querySelector('#guides')}),ids[1]));
+await p.mouse.up();
+console.log(errs);await b.close()})();

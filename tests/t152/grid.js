@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(500);await p.click('[data-act="elec"]');await p.waitForTimeout(150);
+await p.click('#elGrp summary');await p.waitForTimeout(100);await p.screenshot({path:'t152/g-menu.png',clip:{x:330,y:80,width:600,height:160}});
+await p.click('#elGrp [data-shape="el_grid"]');await p.mouse.move(500,330);await p.mouse.down();await p.mouse.move(800,640,{steps:5});await p.mouse.up();await p.waitForTimeout(150);
+await p.mouse.click(1300,780);await p.waitForTimeout(100);
+const r=await p.evaluate(()=>{const n=window.__t.doc.nodes.at(-1),el=document.querySelector(`.node[data-id="${n.id}"]`).getBoundingClientRect();return [el.x,el.y,el.width,el.height]});
+await p.screenshot({path:'t152/g-board.png',clip:{x:r[0]-20,y:r[1]-20,width:r[2]+40,height:r[3]+40}});
+console.log(JSON.stringify(errs));await b.close()})();

@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:850}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.route('**/*',r=>r.request().url().startsWith('file:')?r.continue():r.abort());await p.goto('file://'+process.argv[2]);await p.waitForTimeout(600);
+await p.click('[data-cat="blank"]');await p.waitForTimeout(200);
+const log=(k,v)=>console.log(k,JSON.stringify(v));
+const id=await p.evaluate(()=>{const T=window.__t;T.addQrAt({t:'merhaba',e:'M',fg:'#000000',bg:'#ffffff'},[300,250],null);const n=T.doc.nodes.at(-1);T.fit();return n.id});
+await p.waitForTimeout(200);
+const g=await p.evaluate(id=>{const e=window.__t.nodeEls.get(id).querySelector('.rz');if(!e)return null;const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,getComputedStyle(e).display]},id);log('rz',g);
+const w0=await p.evaluate(()=>window.__t.doc.nodes.at(-1).w);
+await p.mouse.move(g[0],g[1]);await p.mouse.down();await p.mouse.move(g[0]+60,g[1]+10,{steps:6});await p.mouse.up();await p.waitForTimeout(100);
+log('boyut',await p.evaluate(w0=>{const n=window.__t.doc.nodes.at(-1);return {w0,w:n.w,mh:n.mh,ar:n.ar}},w0));
+await p.screenshot({path:'t180/qr4.png'});
+log('err',errs);await b.close()})();

@@ -26,3 +26,13 @@ npx electron-builder --win nsis --x64
 Çıktı `dist/WorkDraw-Kurulum-<sürüm>.exe` olur. Hazır kurulum dosyaları **Releases** bölümündedir.
 
 © 2026 Kutay Soysal
+
+## Kaynak ve derleme zinciri
+
+`app/index.html` ve `web/workdraw.html` elle düzenlenmez; `src/` içinden üretilir:
+
+- `src/base/sistem-agaci-1.8.0.html` — 1.8.0 sürümünün temel arayüzü (tek dosya)
+- `src/patches/*_patch.py`, `cat_*.js`, `reg.js` — sonraki özellikler (tablo, QR, sayfa yayını, çalışma alanı, proje sekmeleri, marka…) yama modülleri olarak
+- `src/brand/` — logo ve amblem görselleri; `src/wrapper-head.html` — masaüstü sarmalayıcı sayfa
+- `python3 src/build.py` hepsini sırayla uygular; sürüm numarası `package.json`'dan gelir
+- Testler: [tests/README.md](tests/README.md)
