@@ -30,7 +30,7 @@ npm install
 npx electron-builder --win nsis --x64
 ```
 
-The output is `dist/WorkDraw-Setup-<version>.exe` (the installer follows the system language: Turkish or English). Ready-made installers are in **Releases**.
+The output is `dist/WorkDraw-Setup-<version>.exe` (the installer follows the system language: Turkish or English). Ready-made installers are published in the public [downloads repository](https://github.com/ktysysl/workdraw-app/releases); this repository holds the source and is private.
 
 ## Source and build chain
 
@@ -78,7 +78,7 @@ npm install
 npx electron-builder --win nsis --x64
 ```
 
-Çıktı `dist/WorkDraw-Setup-<sürüm>.exe` olur. Hazır kurulum dosyaları **Releases** bölümündedir.
+Çıktı `dist/WorkDraw-Setup-<sürüm>.exe` olur. Hazır kurulum dosyaları herkese açık [indirme deposunda](https://github.com/ktysysl/workdraw-app/releases) yayınlanır; bu depo kaynak kodu tutar ve özeldir.
 
 ## Kaynak ve derleme zinciri
 
