@@ -43,7 +43,9 @@ The output is `dist/WorkDraw-Setup-<version>.exe` (the installer follows the sys
 - `python3 src/build.py` applies everything in order; the version number comes from `package.json`
 - Tests: [tests/README.md](tests/README.md)
 
-© 2026 Kutay Soysal
+## License
+
+WorkDraw is licensed under the [Apache License 2.0](LICENSE). Copyright © 2026 Kutay Soysal. Third-party libraries bundled in `app/` keep their own licenses, listed in [NOTICE](NOTICE). The name “WorkDraw” and its logo are not covered by the license.
 
 ---
 
@@ -88,3 +90,7 @@ npx electron-builder --win nsis --x64
 - `src/brand/` — logo ve amblem görselleri; `src/wrapper-head.html` — masaüstü sarmalayıcı sayfa
 - `python3 src/build.py` hepsini sırayla uygular; sürüm numarası `package.json`'dan gelir
 - Testler: [tests/README.md](tests/README.md)
+
+## Lisans
+
+WorkDraw, [Apache License 2.0](LICENSE) ile lisanslanmıştır. Telif © 2026 Kutay Soysal. `app/` içindeki üçüncü taraf kütüphaneler kendi lisanslarını korur; [NOTICE](NOTICE) dosyasında listelenmiştir. “WorkDraw” adı ve logosu lisans kapsamında değildir.

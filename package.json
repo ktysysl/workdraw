@@ -4,6 +4,7 @@
   "version": "2.6.0",
   "description": "WorkDraw — system tree, diagram and technical drawing board",
   "author": "Kutay Soysal",
+  "license": "Apache-2.0",
   "main": "main.js",
   "private": true,
   "build": {
