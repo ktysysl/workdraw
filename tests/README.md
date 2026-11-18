@@ -12,7 +12,7 @@ node t240/wa1.js $PWD/app.html     # çalışma alanı, sığdırma, çakışma
 node t180/run.js $PWD/app.html     # eski paketler (run2…run5, tbl*, qr*, al*, rc, hop, brand…)
 ```
 
-Dosyalar: `t152/` ve `t170/` ilk büyük paketler (menüler, çizim araçları, dışa aktarma), `t180/` tablo/QR/mimari/şablon testleri, `t240/` çalışma alanı (2.4.0), `t250/` proje sekmeleri (2.5.0).
+Dosyalar: `t152/` ve `t170/` ilk büyük paketler (menüler, çizim araçları, dışa aktarma), `t180/` tablo/QR/mimari/şablon testleri, `t240/` çalışma alanı (2.4.0), `t250/` proje sekmeleri (2.5.0), `t260/` ölçek kalıcılığı (2.6.1).
 
 Ortam değişkenleri: `WD_APP` (uygulama klasörü, varsayılan `../../app`), `WD_OUT` (ekran görüntüsü klasörü, varsayılan `/tmp`).
 Testler cwd = `tests/` iken çalıştırılmalıdır (bazı ekran görüntüsü yolları göreli). Dış ağ isteklerini keser; yalnızca yerel `app/` kütüphanelerini kullanır.

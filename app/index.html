@@ -1451,7 +1451,7 @@ window.addEventListener('wdlang',()=>{
 (()=>{
 const $=s=>document.querySelector(s);
 const vp=$('#vp'), world=$('#world'), nodesL=$('#nodes'), nodesB=$('#nodesBack'), edgesSvg=$('#edges'), over=$('#overlay'), uiL=$('#ui');
-const APP_VERSION='2.6.0';
+const APP_VERSION='2.6.1';
 const LIB={
   mammoth:'https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js',
   pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
@@ -3137,7 +3137,7 @@ function restore(s){tagForce=true;const curId=doc&&doc.id,keep=proj.assets,kpub=
   navStack=navStack.filter(boardById);$('#title').value=proj.title||'';render();renderTabs();persist()}
 const boardById=id=>proj.boards.find(b=>b.id===id);
 function normalizeProj(d){
-  const fixBoard=b=>({id:b.id||uid('b'),name:b.name||'Tablo',view:b.view||null,bg:b.bg||null,kind:b.kind||null,tag:b.tag||null,locked:!!b.locked,layers:Array.isArray(b.layers)&&b.layers.length?b.layers.map(l=>({...l})):undefined,lyA:b.lyA,wa:Array.isArray(b.wa)?b.wa.map(a=>({...a})):undefined,waOff:!!b.waOff||undefined,
+  const fixBoard=b=>({id:b.id||uid('b'),name:b.name||'Tablo',view:b.view||null,bg:b.bg||null,kind:b.kind||null,tag:b.tag||null,locked:!!b.locked,layers:Array.isArray(b.layers)&&b.layers.length?b.layers.map(l=>({...l})):undefined,lyA:b.lyA,wa:Array.isArray(b.wa)?b.wa.map(a=>({...a})):undefined,waOff:!!b.waOff||undefined,scale:+b.scale>0&&+b.scale!==1?+b.scale:undefined,
     nodes:(b.nodes||[]).map(n=>migrateSym(Object.assign(mkNode({}),n))),edges:(b.edges||[]).map(x=>Object.assign(mkEdge(x.a,'auto',x.b,'auto'),x))});
   if(d&&Array.isArray(d.boards)&&d.boards.length){const p={title:d.title||__T('Adsız proje'),boards:d.boards.map(fixBoard),assets:(d.assets&&typeof d.assets==='object')?d.assets:{}};p.active=p.boards.some(b=>b.id===d.active)?d.active:p.boards[0].id;p.opts=(d.opts&&typeof d.opts==='object')?d.opts:{};return p}
   if(d&&Array.isArray(d.nodes)){const b=fixBoard({name:__T('Ana tablo'),nodes:d.nodes,edges:d.edges||[]});return {title:d.title||__T('Adsız proje'),boards:[b],active:b.id,assets:{},opts:{}}}

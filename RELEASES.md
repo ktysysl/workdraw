@@ -2,6 +2,11 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.6.1 (18 Kasım 2026)
+- **Hata düzeltmesi: çizim ölçeği artık dosyayla birlikte açılıyor.** Bir tahtanın ölçeği (cetvele sağ tık → 1:25, 1:50…) `.wdf` dosyasına yazılıyordu ama dosya açılırken okunmuyor, tahta 1:1'e dönüyordu. Ölçeğe bağlı mimari kroki öğeleri (kapı, pencere, duvar kalınlığı, ölçü çizgisi, oda alanı) bu yüzden yanlış boyutta görünüyordu. Artık ölçek kayıtlı kalıyor ve geri yükleniyor.
+- İngilizce modda ızgara/jak hücrelerinin ekran okuyucu etiketi (“Jak 28”) “Jack 28” olarak çevriliyor.
+- Test: `tests/t260/scale.js` (ölçek kaydet → aç → aynı ölçek).
+
 ## 2.6.0 (10 Kasım 2026)
 - **İngilizce arayüz** (Türkçe'nin yanında). *Görünüm → Türkçe / English* menüsü ya da açılış ekranının sağ üstündeki TR / EN düğmeleri tüm uygulamayı anında değiştirir: yeniden başlatma yok, seçim hatırlanır. İlk açılışta sistem diline bakılır (Türkçe → Türkçe, diğerleri → İngilizce). Masaüstü uygulamanın kendi pencereleri (kaydet / aç / dışa aktar, “değişiklikler kaydedilsin mi?”, hata kutuları, pencere başlığı) da aynı dili izler.
   - **Çevrilenler**: menüler, düğmeler, ipuçları, pencereler, bildirimler ve hata iletileri, tüm açılış ekranı şablonları ve örnek projeler, 688 sembolün adı ve açıklaması, sembol sözlüğü, teknik tablolar, hesaplar, QR hazır metinleri, çalışma alanı / çakışma kontrolü metinleri.

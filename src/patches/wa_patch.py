@@ -18,7 +18,7 @@ def patch(s):
     rep("<dt>Cetvel</dt><dd>Sol üst köşeye tıkla: çizim ölçeği (1:50, 1:100…) · Görünüm → Cetvel</dd>",
         "<dt>Cetvel</dt><dd>Sol üst köşeye tıkla: çizim ölçeği (1:50, 1:100…) · Görünüm → Cetvel</dd>\n        <dt>Çalışma alanı</dt><dd>Alan menüsü: A0–A6 ya da cm · px · inç ile alan çiz; çizimi alana sığdır, ger, taşı · başlığından sürükle: içindekilerle taşı (Alt: yalnız alan)</dd>")
     # ---------- veri: tahta alanları kaydedilsin ----------
-    rep("lyA:b.lyA,\n","lyA:b.lyA,wa:Array.isArray(b.wa)?b.wa.map(a=>({...a})):undefined,waOff:!!b.waOff||undefined,\n")
+    rep("lyA:b.lyA,\n","lyA:b.lyA,wa:Array.isArray(b.wa)?b.wa.map(a=>({...a})):undefined,waOff:!!b.waOff||undefined,scale:+b.scale>0&&+b.scale!==1?+b.scale:undefined,\n")
     # ---------- katman: çerçeveler en altta, işaretler çizgilerin üstünde ----------
     rep('    <div id="world">\n      <div id="nodesBack"></div>','    <div id="world">\n      <div id="waL"></div>\n      <div id="nodesBack"></div>')
     rep('      <div id="nodes"></div>\n      <svg id="overlay"></svg>','      <div id="nodes"></div>\n      <svg id="waO"></svg>\n      <svg id="overlay"></svg>')

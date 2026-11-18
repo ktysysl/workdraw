@@ -3,6 +3,11 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.6.1 (18 November 2026)
+- **Bug fix: the drawing scale now survives save and reopen.** A board's scale (right-click the ruler → 1:25, 1:50…) was written to the `.wdf` file but ignored when the file was opened, so the board fell back to 1:1. Scale-dependent architecture items (doors, windows, wall thickness, dimension lines, room areas) therefore looked the wrong size. The scale is now kept and restored.
+- In English mode the screen-reader label of grid / jack cells (“Jak 28”) is now “Jack 28”.
+- Test: `tests/t260/scale.js` (save scale → open → same scale).
+
 ## 2.6.0 (10 November 2026)
 - **English interface** alongside Turkish. *View → Türkçe / English* (or the TR / EN buttons at the top right of the start screen) switches the whole app on the fly: no restart, the choice is remembered. On first launch the system language decides (Turkish → Turkish, anything else → English). The desktop app's own dialogs (save / open / export, “save your changes?”, error boxes, window title) follow the same language.
   - **Translated**: menus, buttons, tooltips, dialogs, notifications and error messages, all start-screen templates and example projects, the names and descriptions of all 688 symbols, the symbol dictionary, technical tables, calculators, QR presets, work-area / overlap-check texts.
