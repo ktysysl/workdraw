@@ -99,8 +99,8 @@ def patch(s):
     rep("function bbox(pad){\n  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;",
         "function bbox(pad){\n  {const XA=EXR?null:waExpArea();if(XA)return {x:XA.x,y:XA.y,w:XA.w,h:XA.h}}\n  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;")
     # ---------- sürüklerken alanla sınırla ----------
-    rep("    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=x+ddx;n.y=y+ddy}}\n    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[p[0]+ddx,p[1]+ddy])}\n    // kabine",
-        "    {const c=waClampMove(drag,ddx,ddy);ddx=c[0];ddy=c[1]}\n    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=x+ddx;n.y=y+ddy}}\n    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[p[0]+ddx,p[1]+ddy])}\n    // kabine")
+    rep("    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=r1(x+ddx);n.y=r1(y+ddy)}}\n    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[r1(p[0]+ddx),r1(p[1]+ddy)])}\n    // kabine",
+        "    {const c=waClampMove(drag,ddx,ddy);ddx=c[0];ddy=c[1]}\n    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=r1(x+ddx);n.y=r1(y+ddy)}}\n    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[r1(p[0]+ddx),r1(p[1]+ddy)])}\n    // kabine")
     # ---------- menüler ----------
     rep("    {l:'Patch panel etiket sayfası',run:addTagBoard},'-',",
         "    {l:'Çalışma alanı…',k:'A4, A3, cm, px…',run:()=>waOpen(null)},\n    {l:'Patch panel etiket sayfası',run:addTagBoard},'-',")

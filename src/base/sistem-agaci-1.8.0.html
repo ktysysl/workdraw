@@ -454,7 +454,7 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
 #symTag,#symTag2{width:180px!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tg.pri-s{color:#0f1420}}
 :root[data-theme="dark"] .tg.pri-s{color:#0f1420}
-@media (max-width:1200px){#gNode .fld>label{display:none}#fTc>span,#fFill>span,#fStroke>span{display:none}#fFont{width:150px}#fShape{width:128px}#fVt{width:128px}#title{width:170px}}
+@media (max-width:1200px){#gNode .fld>label{display:none}#fTc>span,#fFill>span,#fStroke>span,#fHc>span{display:none}#fFont{width:150px}#fShape{width:128px}#fVt{width:128px}#title{width:170px}}
 @media (max-width:900px){#title{width:130px;min-width:0}.top{gap:6px}}
 .ctx.picker{min-width:0;padding:6px}
 .ctx .sp-t{font-weight:700;font-size:13px;padding:4px 8px 2px}
@@ -746,6 +746,10 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
       <button class="tg" id="fFill" title="Dolgu rengi"><span>Dolgu</span><i class="sw"></i></button>
       <button class="tg" id="fStroke" title="Kenar rengi"><span>Kenar</span><i class="sw"></i></button>
       <div class="fld"><label for="fSw">Kenar</label><select id="fSw" title="Kenar kalınlığı"><option value="0">Kenarsız</option><option value="1">İnce</option><option value="2">Orta</option><option value="3">Kalın</option><option value="5">Çok kalın</option></select></div>
+      <div class="fld"><label for="fHt">Tarama</label><select id="fHt" title="Şeklin içine tarama (çizgi/nokta deseni) ekle"><option value="">Yok</option><option value="f">/ Eğik çizgiler</option><option value="b">\ Ters eğik çizgiler</option><option value="x">× Çapraz tarama</option><option value="+">+ Kare ızgara</option><option value="h">― Yatay çizgiler</option><option value="v">| Dikey çizgiler</option><option value="d">· Noktalı</option></select></div>
+      <button class="tg" id="fHc" title="Tarama rengi" hidden><span>Tarama</span><i class="sw"></i></button>
+      <div class="fld" id="fHgF" hidden><label for="fHg">Aralık</label><select id="fHg" title="Tarama aralığı"><option value="4">Çok sık</option><option value="6">Sık</option><option value="8">Orta</option><option value="12">Seyrek</option><option value="18">Çok seyrek</option></select></div>
+      <div class="fld" id="fHwF" hidden><label for="fHw">Çizgi</label><select id="fHw" title="Tarama çizgi kalınlığı"><option value="0.5">Çok ince</option><option value="1">İnce</option><option value="2">Orta</option><option value="3">Kalın</option></select></div>
       </div>
       <div class="cl">
       <div class="seg" id="fZ" role="group" aria-label="Katman" title="Öne / arkaya">
@@ -910,6 +914,7 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
   <div class="bg-cols" id="bgCols"></div>
   <div class="pop-row"><span>Özel renk</span><span class="sp"></span><input type="color" id="bgCustom" aria-label="Özel arka plan rengi"></div>
   <label class="ck bg-all"><input type="checkbox" id="bgAll"> Tüm tablolara uygula</label>
+  <label class="ck bg-all"><input type="checkbox" id="snapG"> Izgaraya yapış (10 px adım)</label>
 </div>
 <div class="pop lp" id="linkPop" hidden>
   <div class="lp-h">Bir tabloya bağla</div>
@@ -1069,7 +1074,33 @@ const nodeEls=new Map();
 const get=id=>doc.nodes.find(n=>n.id===id);
 const getE=id=>doc.edges.find(e=>e.id===id);
 const r1=v=>Math.round(v*10)/10;
-const snap10=v=>Math.round(v/10)*10;
+let SNAPG=false;try{SNAPG=localStorage.getItem('wd-snap')==='1'}catch(_){}
+// varsayılan: ince (0,1 px) hassasiyet; ızgaraya yapış açıksa 10 px adım
+const snap10=v=>SNAPG?Math.round(v/10)*10:Math.round(v*10)/10;
+/* ---------- tarama (hatch) dolgusu ---------- */
+const HATCH=[['','Yok'],['f','/ Eğik çizgiler'],['b','\\ Ters eğik çizgiler'],['x','× Çapraz tarama'],['+','+ Kare ızgara'],['h','― Yatay çizgiler'],['v','| Dikey çizgiler'],['d','· Noktalı']];
+const hatchOn=n=>!!(n&&n.ht&&HATCH.some(h=>h[0]===n.ht)&&!isSym(n)&&n.shape!=='image'&&n.shape!=='pt');
+const hatchCol=n=>n.hc||(n.stroke&&n.stroke!=='none'?n.stroke:'#1c2230');
+// düz (döndürülmeyen) çizgiler tek piksellik kalınlıkta net görünsün diye yarım piksel kaydırılır
+const hatchOff=n=>(n.ht==='h'||n.ht==='v'||n.ht==='+')&&Math.round(hatchW(n))%2===1?.5:0;
+const hatchGap=n=>Math.max(2,Math.min(60,+n.hg||8)),hatchW=n=>Math.max(.3,Math.min(8,+n.hw||1));
+// SVG <pattern>: DOM ve SVG dışa aktarma ortak kullanır
+function hatchDef(id,n){const g=hatchGap(n),w=hatchW(n),c=hatchCol(n),t=n.ht,o=hatchOff(n),h=g/2+o,H=`<path d="M0 ${h}H${g}"/>`,V=`<path d="M${h} 0V${g}"/>`;
+  let body=H,tf='';
+  if(t==='f'){tf=' patternTransform="rotate(-45)"'}else if(t==='b'){tf=' patternTransform="rotate(45)"'}else if(t==='x'){tf=' patternTransform="rotate(45)"';body=H+V}
+  else if(t==='+')body=H+V;else if(t==='v')body=V;else if(t==='d')body=`<circle cx="${g/2}" cy="${g/2}" r="${r1(Math.max(.6,w))}" fill="${c}" stroke="none"/>`;
+  return `<pattern id="${id}" patternUnits="userSpaceOnUse" width="${g}" height="${g}"${tf}><g fill="none" stroke="${c}" stroke-width="${w}">${body}</g></pattern>`}
+// tuval (PNG/yazdırma): şeklin yoluna kırp, çizgileri çiz
+function hatchCanvas(ctx,n,P){const g=hatchGap(n),w=hatchW(n),t=n.ht,o=hatchOff(n),D=Math.hypot(n.w,n.h)+g*2;
+  ctx.save();ctx.clip(P);ctx.strokeStyle=hatchCol(n);ctx.fillStyle=hatchCol(n);ctx.lineWidth=w;ctx.lineCap='butt';
+  const lines=(ang,both)=>{ctx.save();ctx.rotate(ang*Math.PI/180);ctx.beginPath();
+    for(let y=g/2+o-Math.ceil(D/g)*g;y<=D;y+=g){ctx.moveTo(-D,y);ctx.lineTo(D,y)}
+    if(both)for(let x=g/2+o-Math.ceil(D/g)*g;x<=D;x+=g){ctx.moveTo(x,-D);ctx.lineTo(x,D)}
+    ctx.stroke();ctx.restore()};
+  if(t==='f')lines(-45,false);else if(t==='b')lines(45,false);else if(t==='x')lines(45,true);else if(t==='+')lines(0,true);
+  else if(t==='h')lines(0,false);else if(t==='v'){ctx.beginPath();for(let x=g/2+o-Math.ceil(D/g)*g;x<=D;x+=g){ctx.moveTo(x,-D);ctx.lineTo(x,D)}ctx.stroke()}
+  else if(t==='d'){const r=Math.max(.6,w);ctx.beginPath();for(let y=g/2;y<n.h+g;y+=g)for(let x=g/2;x<n.w+g;x+=g){ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2)}ctx.fill()}
+  ctx.restore()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 let plainOK=false; try{const d=document.createElement('div');d.contentEditable='plaintext-only';plainOK=d.contentEditable==='plaintext-only'}catch(e){}
@@ -2391,7 +2422,7 @@ function nodeEl(n){
   let el=nodeEls.get(n.id);
   if(!el){
     el=document.createElement('div');el.dataset.id=n.id;
-    el.innerHTML='<svg class="shp"><path class="f"/><path class="x" fill="none"/><g class="sym"></g></svg><div class="txt"></div><span class="port" data-side="top" title="Sürükleyerek bağla"></span><span class="port" data-side="right" title="Sürükleyerek bağla"></span><span class="port" data-side="bottom" title="Sürükleyerek bağla"></span><span class="port" data-side="left" title="Sürükleyerek bağla"></span><span class="rz" title="Boyutlandır"></span><a class="lnk" hidden></a><img class="pic" alt="" draggable="false" hidden><span class="hidb" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path d="M2.5 13.5 13.5 2.5"/></svg></span><span class="lk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>';
+    el.innerHTML='<svg class="shp"><path class="f"/><path class="x" fill="none"/><g class="sym"></g><defs class="hd"></defs><path class="ht" fill="none" stroke="none"/></svg><div class="txt"></div><span class="port" data-side="top" title="Sürükleyerek bağla"></span><span class="port" data-side="right" title="Sürükleyerek bağla"></span><span class="port" data-side="bottom" title="Sürükleyerek bağla"></span><span class="port" data-side="left" title="Sürükleyerek bağla"></span><span class="rz" title="Boyutlandır"></span><a class="lnk" hidden></a><img class="pic" alt="" draggable="false" hidden><span class="hidb" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 8s2.4-4.5 6.5-4.5S14.5 8 14.5 8s-2.4 4.5-6.5 4.5S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/><path d="M2.5 13.5 13.5 2.5"/></svg></span><span class="lk" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>';
     nodesL.appendChild(el);nodeEls.set(n.id,el);
   }
   return el;
@@ -2439,6 +2470,10 @@ function render(){
     f.setAttribute('stroke',n.sw>0?n.stroke:'none');f.setAttribute('stroke-width',n.sw);f.setAttribute('stroke-linejoin','round');
     x.setAttribute('d',sp.x);x.setAttribute('stroke',n.sw>0?n.stroke:'none');x.setAttribute('stroke-width',n.sw);
     const sg=svg.children[2],sk=isSym(n)?symKey(n):'';if(sg.dataset.k!==sk){sg.dataset.k=sk;sg.innerHTML=sk?symSvg(n):''}
+    {const hd=svg.children[3],hp=svg.children[4],on=hatchOn(n)&&!!sp.d,hk=on?[n.ht,hatchGap(n),hatchW(n),hatchCol(n)].join('|'):'';
+      if(hd.dataset.k!==hk){hd.dataset.k=hk;hd.innerHTML=on?hatchDef('hp'+n.id,n):''}
+      if(on){hp.setAttribute('d',sp.d);hp.setAttribute('fill','url(#hp'+n.id+')');hp.setAttribute('stroke',n.sw>0?n.stroke:'none');hp.setAttribute('stroke-width',n.sw);hp.setAttribute('stroke-linejoin','round')}
+      else{hp.setAttribute('fill','none');hp.setAttribute('stroke','none');hp.removeAttribute('d')}}
     const el=nodeEls.get(n.id),jk=n.shape==='nswitch'?['w',n.w,n.h,n.cols,n.ru,n.lp,n.fx,n.fy,n.rw].join(','):n.shape==='patch'?['p',n.w,n.h,n.rows,n.cols,n.ru].join(','):n.shape==='patchsym'?['k',n.w,n.cols].join(','):BRK.includes(n.shape)?['b',n.w,n.cols,n.mh,n.text,n.bn&&n.bn.join('|')].join(','):'';
     if(el.dataset.jk!==jk){el.dataset.jk=jk;el.querySelectorAll('.jp').forEach(x=>x.remove());
       let hj='';
@@ -2544,6 +2579,9 @@ function updateBar(){
           const o=opts.join('');$('#symTag').innerHTML=o;$('#symTag2').innerHTML=o;
           $('#symTag').value=n.tagSrc?`${n.tagSrc.b}|${n.tagSrc.s||0}`:'';$('#symTag2').value=n.tagSrc2?`${n.tagSrc2.b}|${n.tagSrc2.s||0}`:''}}}
     $('#fShape').closest('.fld').hidden=isSym(n);
+    {const hs=ns.filter(x=>!isSym(x)&&x.shape!=='image'),h0=hs[0];$('#fHt').closest('.fld').hidden=!hs.length;
+      const on=!!(h0&&hatchOn(h0));$('#fHt').value=on?h0.ht:'';$('#fHc').hidden=!on;$('#fHgF').hidden=!on;$('#fHwF').hidden=!on;
+      if(on){setSw($('#fHc'),hatchCol(h0));$('#fHg').value=String([4,6,8,12,18].reduce((a,b)=>Math.abs(b-hatchGap(h0))<Math.abs(a-hatchGap(h0))?b:a));$('#fHw').value=String([.5,1,2,3].reduce((a,b)=>Math.abs(b-hatchW(h0))<Math.abs(a-hatchW(h0))?b:a))}}
     setSw($('#fTc'),n.tc);setSw($('#fFill'),n.fill);setSw($('#fStroke'),n.stroke);$('#fSw').value=String([0,1,2,3,5].reduce((a,b)=>Math.abs(b-n.sw)<Math.abs(a-n.sw)?b:a));
     if(document.activeElement!==$('#fVt'))$('#fVt').value=n.vt||'h';$('#fVt').disabled=n.shape==='image';
     {const gr=selGrouped(),one=gr&&new Set(ns.map(x=>x.grp)).size===1&&ns.every(x=>x.grp);$('#fGroup').hidden=!(ns.length>1||gr);$('#fGroupL').textContent=one?'Grubu çöz':'Grupla';$('#fGroup').setAttribute('aria-pressed',!!one)}
@@ -2849,6 +2887,13 @@ function buildBar(){
   $('#fSw').onchange=e=>setNodes('sw',+e.target.value);
   $('#fTc').onclick=e=>openColor(e.currentTarget,c=>setNodes('tc',c),false);
   $('#fFill').onclick=e=>openColor(e.currentTarget,c=>setNodes('fill',c),true);
+  // tarama: yeni şekillere varsayılan olarak taşınmaz (DEF'e yazılmaz)
+  const setHatch=(k,v)=>{const ns=[...sel].map(get).filter(n=>n&&n.shape!=='pt'&&!isL(n)&&!isSym(n)&&n.shape!=='image');if(!ns.length){const any=[...sel].map(get).some(n=>n&&isL(n));if(any){lockMsg();render()}return}pushHist();
+    for(const n of ns){if(v===''&&k==='ht'){delete n.ht}else n[k]=v;if(k==='ht'&&v&&!n.hg)n.hg=8;if(k==='ht'&&v&&!n.hw)n.hw=1}render()};
+  $('#fHt').onchange=e=>setHatch('ht',e.target.value);
+  $('#fHc').onclick=e=>openColor(e.currentTarget,c=>setHatch('hc',c),false);
+  $('#fHg').onchange=e=>setHatch('hg',+e.target.value);
+  $('#fHw').onchange=e=>setHatch('hw',+e.target.value);
   $('#fStroke').onclick=e=>openColor(e.currentTarget,c=>setNodes('stroke',c),true);
   $('#fDel').onclick=delSel;
   $('#fLock').onclick=toggleLock;$('#eLock').onclick=toggleLock;
@@ -2963,7 +3008,7 @@ $('#rotMenu').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;clos
 $('#pal').onclick=e=>{const b=e.target.closest('button');if(b&&colorCb){colorCb(b.dataset.c);closePops()}};
 $('#noneBtn').onclick=()=>{if(colorCb){colorCb('none');closePops()}};
 $('#customColor').onchange=e=>{if(colorCb){colorCb(e.target.value);closePops()}};
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pop,#fTc,#fFill,#fStroke,#eColor,#bExport,#bRot,#fLink,.linkb,.mbar,#zBg'))closePops();if(editing&&e.target.closest&&e.target.closest('#fmt,.pop')&&!e.target.closest('input,select,textarea'))e.preventDefault()},true);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.pop,#fTc,#fFill,#fStroke,#fHc,#eColor,#bExport,#bRot,#fLink,.linkb,.mbar,#zBg'))closePops();if(editing&&e.target.closest&&e.target.closest('#fmt,.pop')&&!e.target.closest('input,select,textarea'))e.preventDefault()},true);
 
 /* ---------- işlemler ---------- */
 function toWorld(cx,cy){const r=vp.getBoundingClientRect();return [(cx-r.left-view.x)/view.z,(cy-r.top-view.y)/view.z]}
@@ -3374,7 +3419,7 @@ function setBg(patch){
   for(const b of all?proj.boards:[doc]){b.bg={...bgOf(b),...patch}}
   bgKey='';applyBg();syncBgPop();persist();
 }
-function syncBgPop(){const {p,c}=bgOf(doc);
+function syncBgPop(){const {p,c}=bgOf(doc);$('#snapG').checked=SNAPG;
   for(const b of $('#bgPats').children)b.setAttribute('aria-pressed',b.dataset.p===p);
   for(const b of $('#bgCols').children)b.setAttribute('aria-pressed',(b.dataset.c||'')===c);
   $('#bgCustom').value=c||'#ffffff';
@@ -3392,6 +3437,7 @@ function openBg(btn){
 $('#bgPats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBg({p:b.dataset.p})});
 $('#bgCols').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setBg({c:b.dataset.c||''})});
 $('#bgCustom').addEventListener('change',e=>setBg({c:e.target.value}));
+$('#snapG').addEventListener('change',e=>{SNAPG=e.target.checked;try{localStorage.setItem('wd-snap',SNAPG?'1':'0')}catch(_){}toast(SNAPG?'Izgaraya yapışma açık (10 px)':'Serbest hareket: ince hassasiyet')});
 $('#zBg').onclick=e=>{if(!$('#bgPop').hidden){closePops();return}openBg(e.currentTarget)};
 
 
@@ -3729,23 +3775,23 @@ vp.addEventListener('pointermove',e=>{lastPtr=[e.clientX,e.clientY];if(!rulRaf)r
       else drag.info=segPick(ed,toWorld(drag.sx,drag.sy));
       if(!drag.whole&&!drag.info)toast('Bu çizgiyi taşımak için uçlarından sürükle')}
     if(drag.whole){const dx=snap10((e.clientX-drag.sx)/view.z),dy=snap10((e.clientY-drag.sy)/view.z);
-      for(const [id,[x,y]] of drag.whole){const n=get(id);if(n){n.x=x+dx;n.y=y+dy}}
-      if(drag.w0.length)ed.way=drag.w0.map(p=>[p[0]+dx,p[1]+dy]);render();return}
+      for(const [id,[x,y]] of drag.whole){const n=get(id);if(n){n.x=r1(x+dx);n.y=r1(y+dy)}}
+      if(drag.w0.length)ed.way=drag.w0.map(p=>[r1(p[0]+dx),r1(p[1]+dy)]);render();return}
     const I=drag.info;if(!I)return;const q=toWorld(e.clientX,e.clientY);
     if(I.axis==='h'){const y=snap10(q[1]);ed.way[I.k][1]=y;ed.way[I.k+1][1]=y}else{const x=snap10(q[0]);ed.way[I.k][0]=x;ed.way[I.k+1][0]=x}
     render();return}
   if(drag.type==='pan'){const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;if(Math.hypot(dx,dy)>3)drag.moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;applyView();return}
   if(drag.type==='move'&&!drag.start.size){if(!drag.warned&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>6){drag.warned=1;lockMsg()}return}
   if(drag.type==='move'){const dx=(e.clientX-drag.sx)/view.z,dy=(e.clientY-drag.sy)/view.z;
-    if(!drag.moved&&Math.hypot(dx*view.z,dy*view.z)<4)return;drag.moved=true;
+    if(!drag.moved&&Math.hypot(dx*view.z,dy*view.z)<2)return;drag.moved=true;
     const a=drag.start.get(drag.anchorId)||[0,0];const ddx=snap10(a[0]+dx)-a[0],ddy=snap10(a[1]+dy)-a[1];
-    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=x+ddx;n.y=y+ddy}}
-    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[p[0]+ddx,p[1]+ddy])}
+    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=r1(x+ddx);n.y=r1(y+ddy)}}
+    for(const [eid,w] of drag.wstart){const ed=getE(eid);if(ed)ed.way=w.map(p=>[r1(p[0]+ddx),r1(p[1]+ddy)])}
     // kabine mıknatıs: cihaz kabinin üstündeyse hemen yerine oturur
     drag.cab=null;if(!e.altKey)for(const id of drag.start.keys()){const n=get(id);if(n&&(isRackDev(n)||n.shape==='pc')&&!drag.start.has((cabOf(n)||{}).id)){const C=snapRack(n);if(C)drag.cab=C.id}}
     render();return}
   if(drag.type==='rz'){const dx=(e.clientX-drag.sx)/view.z,dy=(e.clientY-drag.sy)/view.z;drag.moved=true;
-    const n=get(drag.id);{const ar_=!!AR[n.shape],sn=ar_?v=>Math.round(v/5)*5:snap10;n.w=Math.max(ar_?10:40,sn(drag.w0+dx));n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy))}render();return}
+    const n=get(drag.id);{const ar_=!!AR[n.shape],sn=ar_?(v=>SNAPG?Math.round(v/5)*5:Math.round(v*10)/10):snap10;n.w=Math.max(ar_?10:40,sn(drag.w0+dx));n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy))}render();return}
   if(drag.type==='conn'||drag.type==='rec'){drag.p=toWorld(e.clientX,e.clientY);
     if(drag.sp&&Math.hypot(e.clientX-drag.sp[0],e.clientY-drag.sp[1])>5)drag.moved=true;
     drag.target=findMagnet(drag.p,drag.fixed);render();return}
@@ -3942,6 +3988,7 @@ function drawScene(ctx){
     if(n.shape==='image'){const im=assetImg(n.imgId);if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,0,0,n.w,n.h)}
     if(isSym(n))drawSym(ctx,n);
     if(sp.d){const P=new Path2D(sp.d);if(n.fill!=='none'){ctx.fillStyle=n.fill;ctx.fill(P)}
+      if(hatchOn(n))hatchCanvas(ctx,n,P);
       if(n.sw>0&&n.stroke!=='none'){ctx.lineWidth=n.sw;ctx.strokeStyle=n.stroke;ctx.lineJoin='round';ctx.stroke(P);if(sp.x)ctx.stroke(new Path2D(sp.x))}}
     if(n.text&&isVt(n))drawVt(ctx,n);
     else if(n.text){const p=pads(n),lines=wrapLines(n),lh=n.fs*1.3;
@@ -3982,6 +4029,7 @@ function svgString_(transparent){
     if(isSym(n))h+=symSvg(n);
     if(n.shape==='image'&&proj.assets[n.imgId])h+=`<image href="${proj.assets[n.imgId]}" x="0" y="0" width="${r1(n.w)}" height="${r1(n.h)}" preserveAspectRatio="none"/>`;
     if(sp.d)h+=`<path d="${sp.d}" fill="${n.fill}" stroke="${n.sw>0?n.stroke:'none'}" stroke-width="${n.sw}" stroke-linejoin="round"/>`;
+    if(sp.d&&hatchOn(n))h+=`<defs>${hatchDef('hp'+n.id,n)}</defs><path d="${sp.d}" fill="url(#hp${n.id})" stroke="none"/>`;
     if(sp.x&&n.sw>0)h+=`<path d="${sp.x}" fill="none" stroke="${n.stroke}" stroke-width="${n.sw}"/>`;
     if(n.text&&isVt(n))h+=svgVt(n);
     else if(n.text){const p=pads(n),lines=wrapLines(n),lh=n.fs*1.3,x=n.al==='left'?p.l:n.al==='right'?n.w-p.r:p.l+(n.w-p.l-p.r)/2,y0=(n.h+p.t-p.b-lines.length*lh)/2+lh/2;
@@ -4851,7 +4899,7 @@ async function preparePlans(){
   if(doc&&doc.kind==='tags'){try{await document.fonts.load(`700 20px "${doc.tag.font}"`,'AaĞŞİıüö');await document.fonts.load(`400 20px "${doc.tag.font}"`,'AaĞŞİ')}catch(_){}return [planTags(doc)]}
   const jobs=printJobs();if(!jobs.length)throw new Error(PO.scope==='sel'?'Önce yazdırılacak kutuları seç':'Bu tabloda yazdırılacak bir şey yok');
   for(const j of jobs){const bw=PO.color==='bw';
-    j.tmp={...j.board,nodes:bw?j.nodes.map(n=>({...n,fill:n.fill==='none'?'none':'#ffffff',stroke:'#000000',tc:'#000000'})):j.nodes,edges:bw?j.edges.map(e=>({...e,color:'#000000'})):j.edges};
+    j.tmp={...j.board,nodes:bw?j.nodes.map(n=>({...n,fill:n.fill==='none'?'none':'#ffffff',stroke:'#000000',tc:'#000000',hc:n.ht?'#000000':n.hc})):j.nodes,edges:bw?j.edges.map(e=>({...e,color:'#000000'})):j.edges};
     await ensureFonts(j.tmp.nodes);await ensureImages(j.tmp.nodes)}
   return jobs.map(planJob);
 }

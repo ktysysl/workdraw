@@ -2,6 +2,11 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.7.0 (18 Kasım 2026)
+- **Şekillerin içine tarama dolgusu.** Şekil seçilince biçim çubuğundaki yeni **Tarama** menüsünden desen seçilir: eğik (/), ters eğik (\), çapraz tarama (×), kare ızgara (+), yatay, dikey ve noktalı. Tarama, dolgu renginin üstüne çizilir (dolgu rengi arka plan olarak kalır). Tarama rengi, aralığı (çok sık → çok seyrek) ve çizgi kalınlığı ayrı ayrı seçilebilir. Ekranda, PNG/PDF/yazdırma ve SVG dışa aktarmada görünür; `.wdf` dosyasında saklanır, geri al / kopyala-yapıştır ile uyumludur. Siyah-beyaz yazdırmada tarama siyah olur. Tarama yeni çizilen şekillere otomatik taşınmaz. Semboller ve görseller için tarama yoktur. (Visio .vsdx dışa aktarmada tarama düz dolgu olarak çıkar.)
+- **İnce hareket: şekiller, çizgiler ve noktalar artık 10 px'lik adımlarla atlamıyor.** Sürükleme, çizgi/bölüm taşıma, boyutlandırma ve yeni öğe yerleştirme fare hassasiyetinde (0,1 px) çalışır; fare 3 px giderse şekil de 3 px gider. Taşıma eşiği 4 px'ten 2 px'e indi. Eski 10 px'lik davranış **Arka plan menüsünde “Izgaraya yapış”** işaretiyle geri açılır (seçim hatırlanır). Akıllı kılavuzlar (diğer öğelere hizalama mıknatısı) aynen duruyor; geçici kapatmak için sürüklerken Alt basılı tutulur.
+- Testler: `tests/t270/hatch.js`, `tests/t270/move.js`.
+
 ## 2.6.1 (18 Kasım 2026)
 - **Hata düzeltmesi: çizim ölçeği artık dosyayla birlikte açılıyor.** Bir tahtanın ölçeği (cetvele sağ tık → 1:25, 1:50…) `.wdf` dosyasına yazılıyordu ama dosya açılırken okunmuyor, tahta 1:1'e dönüyordu. Ölçeğe bağlı mimari kroki öğeleri (kapı, pencere, duvar kalınlığı, ölçü çizgisi, oda alanı) bu yüzden yanlış boyutta görünüyordu. Artık ölçek kayıtlı kalıyor ve geri yükleniyor.
 - İngilizce modda ızgara/jak hücrelerinin ekran okuyucu etiketi (“Jak 28”) “Jack 28” olarak çevriliyor.

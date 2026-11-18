@@ -3,6 +3,11 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.7.0 (18 November 2026)
+- **Hatch fill inside shapes.** With a shape selected, the new **Hatch** menu in the format bar offers: diagonal (/), reverse diagonal (\), cross-hatch (×), square grid (+), horizontal, vertical and dotted. The hatch is drawn over the fill colour (the fill stays as the background). Hatch colour, spacing (very dense → very sparse) and line width are chosen separately. It shows on screen, in PNG/PDF/print and in SVG export, is stored in the `.wdf` file and works with undo and copy-paste. In black-and-white print the hatch turns black. Hatch is not carried over to newly drawn shapes. Symbols and images have no hatch. (In Visio .vsdx export the hatch comes out as a plain fill.)
+- **Fine movement: shapes, lines and points no longer jump in 10 px steps.** Dragging, moving lines/segments, resizing and placing new items work at mouse precision (0.1 px); if the mouse moves 3 px the shape moves 3 px. The drag threshold dropped from 4 px to 2 px. The old 10 px behaviour comes back with the **“Snap to grid”** checkbox in the Background menu (remembered). Smart guides (the alignment magnet to other items) are unchanged; hold Alt while dragging to turn them off temporarily.
+- Tests: `tests/t270/hatch.js`, `tests/t270/move.js`.
+
 ## 2.6.1 (18 November 2026)
 - **Bug fix: the drawing scale now survives save and reopen.** A board's scale (right-click the ruler → 1:25, 1:50…) was written to the `.wdf` file but ignored when the file was opened, so the board fell back to 1:1. Scale-dependent architecture items (doors, windows, wall thickness, dimension lines, room areas) therefore looked the wrong size. The scale is now kept and restored.
 - In English mode the screen-reader label of grid / jack cells (“Jak 28”) is now “Jack 28”.

@@ -37,10 +37,10 @@ def patch(s):
         "      {l:'Hizala / eşit aralık',k:'▸',run:()=>showCtx(e.clientX,e.clientY,alItems()),en:()=>sel.size>1&&!doc.locked},")
 
     # ---- Taşıma: akıllı kılavuz ----
-    rep("    const a=drag.start.get(drag.anchorId)||[0,0];const ddx=snap10(a[0]+dx)-a[0],ddy=snap10(a[1]+dy)-a[1];\n    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=x+ddx;n.y=y+ddy}}",
+    rep("    const a=drag.start.get(drag.anchorId)||[0,0];const ddx=snap10(a[0]+dx)-a[0],ddy=snap10(a[1]+dy)-a[1];\n    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=r1(x+ddx);n.y=r1(y+ddy)}}",
         "    const a=drag.start.get(drag.anchorId)||[0,0];let ddx=snap10(a[0]+dx)-a[0],ddy=snap10(a[1]+dy)-a[1];\n"
         "    if(!e.altKey){const sg=smartSnap(drag,ddx,ddy);ddx=sg.dx;ddy=sg.dy;drawGuides(sg.g)}else drawGuides(null);\n"
-        "    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=x+ddx;n.y=y+ddy}}")
+        "    for(const [id,[x,y]] of drag.start){const n=get(id);if(n){n.x=r1(x+ddx);n.y=r1(y+ddy)}}")
     rep("  if(!drag)return;const d=drag;drag=null;vp.classList.remove('panning');",
         "  if(!drag)return;const d=drag;drag=null;vp.classList.remove('panning');drawGuides(null);")
 

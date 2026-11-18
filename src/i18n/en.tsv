@@ -2814,3 +2814,25 @@ Bu sayfada gizli bilgi yok	This page has no hidden information
 Çok fazla yanlış deneme. 15 dakika sonra tekrar dene.	Too many wrong attempts. Try again in 15 minutes.
 PIN yanlış. Kalan deneme: 	Wrong PIN. Attempts left: 
 Kurulum eksik: PAGES (KV) bağlantısı ve PUBLISH_TOKEN gizli değeri tanımlanmalı.	Setup incomplete: the PAGES (KV) binding and the PUBLISH_TOKEN secret must be defined.
+/ Eğik çizgiler	/ Diagonal lines
+\ Ters eğik çizgiler	\ Reverse diagonal lines
+× Çapraz tarama	× Cross-hatch
++ Kare ızgara	+ Square grid
+― Yatay çizgiler	― Horizontal lines
+| Dikey çizgiler	| Vertical lines
+· Noktalı	· Dotted
+Tarama	Hatch
+Tarama rengi	Hatch color
+Aralık	Spacing
+Çok sık	Very dense
+Sık	Dense
+Seyrek	Sparse
+Çok seyrek	Very sparse
+Çok ince	Extra thin
+Şeklin içine tarama (çizgi/nokta deseni) ekle	Add a hatch (line/dot pattern) inside the shape
+Tarama aralığı	Hatch spacing
+Tarama çizgi kalınlığı	Hatch line width
+Izgaraya yapış (10 px adım)	Snap to grid (10 px steps)
+Izgaraya yapışma açık (10 px)	Snap to grid on (10 px)
+Serbest hareket: ince hassasiyet	Free movement: fine precision
+Kalın	Thick	#fHw
