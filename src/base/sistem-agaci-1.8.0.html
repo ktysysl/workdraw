@@ -300,6 +300,7 @@ button{cursor:pointer}
 #overlay{z-index:3}
 #nodesBack{position:absolute;left:0;top:0;z-index:0}
 #edges{z-index:1}
+.lye{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 #nodes{position:absolute;left:0;top:0;z-index:2}
 #ui{position:absolute;left:0;top:0;z-index:4}
 .edge .hit{fill:none;stroke:transparent;stroke-width:16;pointer-events:stroke;cursor:pointer}
@@ -1871,7 +1872,12 @@ const isFL=n=>!!n&&lyLock(n);   // kilitli katman: tıklanamaz, düzenlenemez
 const lyIdx=n=>LYS().findIndex(l=>l.id===lyId(n));
 const lyOrd=list=>list.map((n,i)=>[n,i]).sort((a,b)=>lyIdx(a[0])-lyIdx(b[0])||a[1]-b[1]).map(x=>x[0]);
 const eLy=e=>{const L=LYS();let l=L.find(x=>x.id===e.ly);if(!l){const A=get(e.a);l=A?lyOf(A):L[0]}return l};
-const eVis=e=>{const A=get(e.a),B=get(e.b);return eLy(e).vis!==false&&(!A||lyVis(A))&&(!B||lyVis(B))};
+const eVis=e=>{const A=get(e.a),B=get(e.b);return eLy(e).vis!==false&&(!A||A.shape==='pt'||lyVis(A))&&(!B||B.shape==='pt'||lyVis(B))};
+// serbest çizgi (uçları pt olan çizgiler ve bunlara bağlı pt'ler): birlikte katman değiştirir
+function freeLineSet(eids){const E=new Set(),P=new Set(),q=[...eids];while(q.length){const e=getE(q.pop());if(!e||E.has(e.id))continue;E.add(e.id);
+  for(const k of [e.a,e.b]){const n=get(k);if(n&&n.shape==='pt'&&!P.has(n.id)){P.add(n.id);for(const o of doc.edges)if((o.a===n.id||o.b===n.id)&&!E.has(o.id))q.push(o.id)}}}return {E,P}}
+// katman sırası: her katman için [o katmanın çizgileri, o katmanın öndeki öğeleri] (alttan üste)
+function lyStrata(front){const L=LYS(),ord=lyOrd(front);return L.map(l=>({l,edges:doc.edges.filter(e=>eVis(e)&&eLy(e).id===l.id),nodes:ord.filter(n=>lyId(n)===l.id)}))}
 const eOp=e=>{const o=eLy(e).op;return o==null?1:o};
 const eLockL=e=>!!eLy(e).lock;
 const lyName=n=>lyOf(n).name;
@@ -1880,11 +1886,16 @@ function lyNew(name,o){const L=lyEnsure(),id=uid('ly');L.push({id,name:name||('K
 function lyAssign(n){if(!doc||!doc.layers||!n)return n;const L=LYS();let id=lyActive();const l=L.find(x=>x.id===id);
   if(l&&(l.lock||l.vis===false)){const alt=[...L].reverse().find(x=>!x.lock&&x.vis!==false);if(alt){id=alt.id;toast('Etkin katman kilitli ya da gizli: öğe “'+alt.name+'” katmanına eklendi')}}
   n.ly=id;return n}
-function lyCount(id){let c=0;for(const n of doc.nodes)if(n.shape!=='pt'&&lyId(n)===id)c++;return c}
-function lyMoveSel(target,quiet){const ids=new Set([...sel]);if(selEdge){const e=getE(selEdge);if(e){pushHist();lyEnsure();e.ly=target;render();return}}
+function lyCount(id){let c=0;for(const n of doc.nodes)if(n.shape!=='pt'&&lyId(n)===id)c++;
+  for(const e of doc.edges){const A=get(e.a),B=get(e.b);if(((A&&A.shape==='pt')||(B&&B.shape==='pt'))&&eLy(e).id===id)c++}return c}
+function lyMoveSel(target,quiet){const ids=new Set([...sel]);
+  if(selEdge&&!ids.size){const e=getE(selEdge);if(e){pushHist();lyEnsure();const f=freeLineSet([e.id]);e.ly=target;for(const id of f.E){const o=getE(id);if(o)o.ly=target}for(const id of f.P){const n=get(id);if(n)n.ly=target}
+    const L=LYS().find(l=>l.id===target);if(L&&(L.lock||L.vis===false))selEdge=null;render();if(!quiet)toast('Çizgi “'+(L?L.name:'')+'” katmanına taşındı');return}}
   if(!ids.size){toast('Önce taşınacak öğeleri seç');return}
-  lyEnsure();pushHist();let k=0;for(const id of ids){const n=get(id);if(n){n.ly=target;k++}}
+  lyEnsure();pushHist();let k=0;for(const id of ids){const n=get(id);if(n){n.ly=target;if(n.shape!=='pt')k++}}
   for(const e of doc.edges)if(ids.has(e.a)&&ids.has(e.b))e.ly=target;
+  {const f=freeLineSet(doc.edges.filter(e=>ids.has(e.a)&&ids.has(e.b)&&(get(e.a)?.shape==='pt'||get(e.b)?.shape==='pt')).map(e=>e.id));
+    for(const id of f.E){const o=getE(id);if(o)o.ly=target}for(const id of f.P){const n=get(id);if(n)n.ly=target}}
   const L=LYS().find(l=>l.id===target);if(L&&(L.lock||L.vis===false))sel.clear();
   render();if(!quiet)toast(k+' öğe “'+(L?L.name:'')+'” katmanına taşındı')}
 function lyMoveItems(){const cur=sel.size===1?lyId(get([...sel][0])):null,L=LYS();
@@ -1905,7 +1916,9 @@ function lyMove(id,d){const L=lyEnsure(),i=L.findIndex(l=>l.id===id),j=i+d;if(i<
 function lySet(id,k,v){const L=lyEnsure(),l=L.find(x=>x.id===id);if(!l)return;pushHist();if(v===undefined)delete l[k];else l[k]=v;
   if(k==='lock'&&v)sel=new Set([...sel].filter(i=>{const n=get(i);return n&&lyId(n)!==id}));render()}
 function lySelect(id){const l=LYS().find(x=>x.id===id);if(!l)return;if(l.vis===false||l.lock){toast('Katman '+(l.lock?'kilitli':'gizli')+'; önce aç');return}
-  sel=new Set(doc.nodes.filter(n=>lyId(n)===id&&n.shape!=='pt').map(n=>n.id));selEdge=null;render()}
+  sel=new Set(doc.nodes.filter(n=>lyId(n)===id).map(n=>n.id));
+  for(const e of doc.edges)if(eLy(e).id===id)for(const k of [e.a,e.b]){const n=get(k);if(n&&n.shape==='pt')sel.add(n.id)}
+  selEdge=null;render()}
 function lyAllShow(){const L=lyEnsure();pushHist();for(const l of L)delete l.vis;render()}
 function lyRename(id,name){const l=lyEnsure().find(x=>x.id===id);if(l&&name.trim()&&name.trim()!==l.name){pushHist();l.name=name.trim().slice(0,40);render()}}
 const IC_EYE='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>',
@@ -1951,13 +1964,15 @@ function initLayers(){const P=$('#lyP');
   let on=false;try{on=localStorage.getItem('wd-ly')==='1'}catch(_){}if(on)openLayers()}
 const mkNodeL=o=>lyAssign(mkNode(o));
 function lyGroups(list){const out=[];for(const n of lyOrd(list)){const l=lyOf(n),op=l.op==null?1:l.op,key=op<1?l.id:'',last=out[out.length-1];if(last&&last.key===key)last.items.push(n);else out.push({key,op,items:[n]})}return out}
-function placeLy(list,cont){const want=[];
-  for(const g of lyGroups(list)){
-    if(g.key===''){for(const n of g.items)want.push(nodeEls.get(n.id))}
-    else{const wid='w-'+g.key;let w=cont.querySelector(':scope>.lyw[data-w="'+wid+'"]');if(!w){w=document.createElement('div');w.className='lyw';w.dataset.w=wid}
-      w.style.opacity=g.op;g.items.forEach((n,i)=>{const el=nodeEls.get(n.id);if(w.children[i]!==el)w.insertBefore(el,w.children[i]||null)});want.push(w)}}
+function placeLy(list,cont,withE){const want=[],L=LYS(),multi=!!withE&&L.length>1,ord=lyOrd(list);
+  for(const l of L){
+    if(multi){let s=cont.querySelector(':scope>svg.lye[data-ly="'+l.id+'"]');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','lye');s.setAttribute('data-ly',l.id)}want.push(s)}
+    const items=ord.filter(n=>lyId(n)===l.id);if(!items.length)continue;const op=l.op==null?1:l.op;
+    if(op>=1){for(const n of items)want.push(nodeEls.get(n.id))}
+    else{const wid='w-'+l.id;let w=cont.querySelector(':scope>.lyw[data-w="'+wid+'"]');if(!w){w=document.createElement('div');w.className='lyw';w.dataset.w=wid}
+      w.style.opacity=op;items.forEach((n,i)=>{const el=nodeEls.get(n.id);if(w.children[i]!==el)w.insertBefore(el,w.children[i]||null)});want.push(w)}}
   want.forEach((el,i)=>{if(cont.children[i]!==el)cont.insertBefore(el,cont.children[i]||null)});
-  for(const w of [...cont.querySelectorAll(':scope>.lyw')])if(!want.includes(w))w.remove()}
+  for(const w of [...cont.querySelectorAll(':scope>.lyw,:scope>svg.lye')])if(!want.includes(w))w.remove()}
 const bgNow=()=>{const c=doc&&doc.bg&&doc.bg.c;return c||(BGX?'#ffffff':'var(--bg)')};let BGX=false;
 
 // ---- 1.8.0: biçim çubuğu alanları (şalter · mimari ölçü · elektrik yükü) ----
@@ -2459,7 +2474,7 @@ function render(){
     }
   });
   const place=(list,cont)=>list.forEach((n,i)=>{const el=nodeEls.get(n.id);if(cont.children[i]!==el)cont.insertBefore(el,cont.children[i]||null)});
-  placeLy(doc.nodes.filter(effBack),nodesB);placeLy(doc.nodes.filter(n=>!effBack(n)),nodesL);
+  placeLy(doc.nodes.filter(effBack),nodesB);placeLy(doc.nodes.filter(n=>!effBack(n)),nodesL,true);
   for(const [id,el] of nodeEls)if(!seen.has(id)){el.remove();nodeEls.delete(id)}
   for(const n of doc.nodes)n.h=nodeEls.get(n.id).offsetHeight||n.mh;
   for(const n of doc.nodes){
@@ -2494,13 +2509,15 @@ function render(){
   syncMode();
 }
 function renderEdges(){
-  let h='';const hm=computeHops();
+  let h='';const hm=computeHops(),multi=LYS().length>1,H={};
   for(const e of doc.edges){
     if(drag&&drag.type==='rec'&&drag.eid===e.id)continue;
     if(!eVis(e))continue;const g=edgeGeom(e,hm);if(!g)continue;
     h+=`<g class="edge${selEdge===e.id?' sel':''}${eLockL(e)?' lyl':''}" data-eid="${e.id}"${eOp(e)<1?` opacity="${eOp(e)}"`:''}><path class="hit" d="${g.d}"/><path class="ln" d="${g.d}" fill="none" stroke="${e.color}" stroke-width="${e.w}" stroke-linejoin="round" stroke-linecap="round"${e.dash?` stroke-dasharray="${e.w*3.5} ${e.w*3}"`:''}/>${g.ad?`<path d="${g.ad}" fill="${e.color}" stroke="${e.color}" stroke-width="1" stroke-linejoin="round"/>`:''}</g>`;
+    if(multi){const k=eLy(e).id;H[k]=(H[k]||'')+h;h=''}
   }
-  edgesSvg.innerHTML=h;
+  edgesSvg.innerHTML=multi?'':h;
+  for(const sv of nodesL.querySelectorAll(':scope>svg.lye'))sv.innerHTML=multi?(H[sv.dataset.ly]||''):'';
 }
 function renderOverlay(){
   let h='';const z=view.z;
@@ -2530,7 +2547,7 @@ function renderUI(){
   let h='';
   if(sel.size===1&&!drag&&!lineMode){const n=get([...sel][0]);if(n&&n.shape!=='pt'&&!isL(n)){const s=1/Math.max(view.z,.35);
     h+=`<button class="linkb${n.link?' on':''}" title="Bağlantı ver: başka tabloya veya web adresine" aria-label="Bağlantı ver" style="left:${vbox(n).x+vbox(n).w+28}px;top:${vbox(n).y+vbox(n).h+28}px;transform:translate(-50%,-50%) scale(${s})"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 9.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2L8 3.8"/><path d="M9.5 6.5a3 3 0 0 0-4.2 0L2.7 9.1a3 3 0 0 0 4.2 4.2L8 12.2"/></svg></button>`}}
-  if(selEdge&&!drag&&!sel.size){const ln=edgesSvg.querySelector('.edge.sel .ln'),e=getE(selEdge);
+  if(selEdge&&!drag&&!sel.size){const ln=world.querySelector('.edge.sel .ln'),e=getE(selEdge);
     if(ln&&e){let p=null;try{const L=ln.getTotalLength();p=ln.getPointAtLength(L/2)}catch(_){}
       if(p&&isEL(e)){if(!doc.locked){const s=1/Math.max(view.z,.35);h+=`<button class="dirb lockb" title="Kilitli çizgi (tıkla: kilidi aç)" aria-label="Çizginin kilidini aç" style="left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%) scale(${s})"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></button>`}p=null}
       if(p){const s=1/Math.max(view.z,.35),d=edir(e);
@@ -3268,9 +3285,10 @@ function paste(dup){if(!clip||boardLocked())return;pushHist();const map=new Map(
   let ox=30,oy=30;const mp=dup?null:ptrW();if(mp&&clip.nodes.length){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of clip.nodes){x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+(n.h||n.mh))}
     ox=snap10(mp[0]-(x0+x1)/2);oy=snap10(mp[1]-(y0+y1)/2)}
   const gmap=new Map();
-  for(const n of clip.nodes){const m={...n,lock:false,id:uid('n'),x:n.x+ox,y:n.y+oy};if(m.grp){if(!gmap.has(m.grp))gmap.set(m.grp,uid('g'));m.grp=gmap.get(m.grp)}map.set(n.id,m.id);doc.nodes.push(m);sel.add(m.id)}
+  for(const n of clip.nodes){const m={...n,lock:false,id:uid('n'),x:n.x+ox,y:n.y+oy};if(doc.layers&&doc.layers.length){const l=doc.layers.find(x=>x.id===m.ly);if(!l||l.lock||l.vis===false)lyAssign(m)}else delete m.ly;if(m.grp){if(!gmap.has(m.grp))gmap.set(m.grp,uid('g'));m.grp=gmap.get(m.grp)}map.set(n.id,m.id);doc.nodes.push(m);sel.add(m.id)}
   for(const n of doc.nodes)if(map.has(n.parent)&&sel.has(n.id))n.parent=map.get(n.parent);else if(sel.has(n.id)&&!map.has(n.parent))n.parent=null;
-  for(const e of clip.edges)doc.edges.push({...e,lock:false,id:uid('e'),a:map.get(e.a),b:map.get(e.b),way:e.way?e.way.map(p=>[p[0]+ox,p[1]+oy]):e.way});
+  for(const e of clip.edges){const ne={...e,lock:false,id:uid('e'),a:map.get(e.a),b:map.get(e.b),way:e.way?e.way.map(p=>[p[0]+ox,p[1]+oy]):e.way};
+    if(ne.ly){const l=(doc.layers||[]).find(x=>x.id===ne.ly);if(!l||l.lock||l.vis===false){const A=get(ne.a);if(A&&A.ly)ne.ly=A.ly;else delete ne.ly}}doc.edges.push(ne)}
   if(!mp){clip.nodes.forEach(n=>{n.x+=30;n.y+=30});clip.edges.forEach(e=>{if(e.way)e.way=e.way.map(p=>[p[0]+30,p[1]+30])})}render()}
 
 
@@ -3535,18 +3553,27 @@ $('#bSearch').onclick=()=>$('#sbar').hidden?openSearch():closeSearch();
 function reorder(mode){
   const ids=[...sel].filter(get);if(!ids.length)return;if(editing)endEdit();pushHist();
   const S=new Set(ids),moving=doc.nodes.filter(n=>S.has(n.id)),rest=doc.nodes.filter(n=>!S.has(n.id));
+  const multi=LYS().length>1;let msg;
   if(mode==='front'){moving.forEach(n=>n.back=false);doc.nodes=[...rest,...moving]}
   else if(mode==='back'){moving.forEach(n=>n.back=true);doc.nodes=[...moving,...rest]}
   else{
-    // bir adım: aynı katmanda bir sıra kaydır, katmanın ucundaysa diğer katmana geç
-    const tier=b=>doc.nodes.filter(n=>!!n.back===b);
-    for(const n of (mode==='up'?[...moving].reverse():moving)){
-      const t=tier(!!n.back),i=t.indexOf(n);
-      if(mode==='up'){if(i<t.length-1){const o=t[i+1];swap(n,o)}else if(n.back){n.back=false;doc.nodes=[...doc.nodes.filter(x=>x!==n)];doc.nodes.splice(firstFrontIdx(),0,n)}}
-      else{if(i>0){const o=t[i-1];swap(n,o)}else if(!n.back){n.back=true;doc.nodes=doc.nodes.filter(x=>x!==n);doc.nodes.splice(lastBackIdx()+1,0,n)}}
+    // bir adım: aynı katman ve aynı düzlemde (kabloların önü/arkası), üst üste binen bir sonraki öğenin önüne/arkasına geç.
+    // Başka katmandaki öğelerle yer değiştirmez (ekranda görünür bir etkisi olmazdı).
+    const up=mode==='up',ov=(a,b)=>{const p=vbox(a),q=vbox(b);return p.x<q.x+q.w&&q.x<p.x+p.w&&p.y<q.y+q.h&&q.y<p.y+p.h};
+    const stack=(n,bk)=>lyOrd(doc.nodes.filter(o=>o.shape!=='pt'&&lyId(o)===lyId(n)&&effBack(o)===bk&&(o===n||!S.has(o.id))));
+    let moved=0,crossed=0;
+    for(const n of (up?[...moving].reverse():moving)){
+      const st=stack(n,effBack(n)),i=st.indexOf(n),nb=up?st.slice(i+1).find(o=>ov(n,o)):st.slice(0,i).reverse().find(o=>ov(n,o));
+      if(nb){const arr=doc.nodes.filter(x=>x!==n),j=arr.indexOf(nb);arr.splice(up?j+1:j,0,n);doc.nodes=arr;moved++;continue}
+      // düzlem değiştir: kendi "arka" bayrağı olan öğe kabloların önüne geçer / tersi (katmanın kendisi arkada değilse)
+      if(up&&n.back){n.back=false;if(!effBack(n)){const fr=stack(n,false).filter(o=>o!==n),arr=doc.nodes.filter(x=>x!==n);arr.splice(fr.length?arr.indexOf(fr[0]):arr.length,0,n);doc.nodes=arr;crossed++}else n.back=true}
+      else if(!up&&!n.back&&!lyOf(n).back){n.back=true;const bk=stack(n,true).filter(o=>o!==n),arr=doc.nodes.filter(x=>x!==n);arr.splice(bk.length?arr.indexOf(bk[bk.length-1])+1:0,0,n);doc.nodes=arr;crossed++}
     }
+    if(!moved&&!crossed)msg=up?'Zaten en önde: üstünde çakışan öğe yok'+(multi?' (bu katmanda)':''):'Zaten en arkada: altında çakışan öğe yok'+(multi?' (bu katmanda)':'');
+    else if(crossed&&!moved)msg=up?'Kabloların önüne alındı':'Kabloların arkasına gönderildi';
   }
-  render();toast({front:'En öne getirildi',back:'En arkaya gönderildi',up:'Bir öne getirildi',down:'Bir arkaya gönderildi'}[mode]);
+  render();
+  toast(msg||({front:'En öne getirildi',back:'En arkaya gönderildi',up:'Bir öne getirildi',down:'Bir arkaya gönderildi'}[mode]+(multi?' (katmanı içinde)':'')));
 }
 function swap(a,b){const i=doc.nodes.indexOf(a),j=doc.nodes.indexOf(b);doc.nodes[i]=b;doc.nodes[j]=a}
 function firstFrontIdx(){const i=doc.nodes.findIndex(n=>!n.back);return i<0?doc.nodes.length:i}
@@ -4002,11 +4029,12 @@ function drawScene(ctx){
     else{const cv=ctx.canvas,oc=document.createElement('canvas');oc.width=cv.width;oc.height=cv.height;const o=oc.getContext('2d');o.setTransform(ctx.getTransform());for(const n of g.items)drawNode(o,n);
       ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=g.op;ctx.drawImage(oc,0,0);ctx.restore()}}};
   layerDraw(doc.nodes.filter(n=>effBack(n)&&lyVis(n)));
-  const hm=computeHops();for(const e of doc.edges){if(!eVis(e))continue;const g=edgeGeom(e,hm);if(!g)continue;
+  const hm=computeHops(),drawE=e=>{const g=edgeGeom(e,hm);if(!g)return;
     ctx.save();ctx.globalAlpha=eOp(e);ctx.strokeStyle=e.color;ctx.lineWidth=e.w;ctx.lineJoin='round';ctx.lineCap='round';
     if(e.dash)ctx.setLineDash([e.w*3.5,e.w*3]);ctx.stroke(new Path2D(g.d));ctx.setLineDash([]);
-    if(g.ad){ctx.fillStyle=e.color;const P=new Path2D(g.ad);ctx.fill(P);ctx.lineWidth=1;ctx.stroke(P)}ctx.restore()}
-  layerDraw(doc.nodes.filter(n=>!effBack(n)&&lyVis(n)));
+    if(g.ad){ctx.fillStyle=e.color;const P=new Path2D(g.ad);ctx.fill(P);ctx.lineWidth=1;ctx.stroke(P)}ctx.restore()};
+  // her katman: önce çizgileri, sonra öğeleri (ekrandaki sırayla aynı)
+  for(const st of lyStrata(doc.nodes.filter(n=>!effBack(n)&&lyVis(n)))){st.edges.forEach(drawE);layerDraw(st.nodes)}
   if(EXR&&EXRbox)drawRulerCtx(ctx,EXRbox);
 }
 async function toCanvas(scale,bg,label,maxPx){
@@ -4038,10 +4066,10 @@ function svgString_(transparent){
     h+='</g>'};
   const svgLayers=list=>{for(const g of lyGroups(list)){if(g.key==='')g.items.forEach(nodeSvg);else{h+=`<g opacity="${g.op}">`;g.items.forEach(nodeSvg);h+='</g>'}}};
   svgLayers(doc.nodes.filter(n=>effBack(n)&&lyVis(n)));
-  const hm=computeHops();for(const e of doc.edges){if(!eVis(e))continue;const g=edgeGeom(e,hm);if(!g)continue;
+  const hm=computeHops(),edgeSvg=e=>{const g=edgeGeom(e,hm);if(!g)return;
     h+=`<path d="${g.d}"${eOp(e)<1?` opacity="${eOp(e)}"`:''} fill="none" stroke="${e.color}" stroke-width="${e.w}" stroke-linejoin="round" stroke-linecap="round"${e.dash?` stroke-dasharray="${e.w*3.5} ${e.w*3}"`:''}/>`;
-    if(g.ad)h+=`<path d="${g.ad}" fill="${e.color}" stroke="${e.color}" stroke-width="1" stroke-linejoin="round"/>`}
-  svgLayers(doc.nodes.filter(n=>!effBack(n)&&lyVis(n)));
+    if(g.ad)h+=`<path d="${g.ad}" fill="${e.color}" stroke="${e.color}" stroke-width="1" stroke-linejoin="round"/>`};
+  for(const st of lyStrata(doc.nodes.filter(n=>!effBack(n)&&lyVis(n)))){st.edges.forEach(edgeSvg);svgLayers(st.nodes)}
   if(EXR&&EXRbox)h+=rulerSvg(EXRbox);
   return h+'</svg>';
 }

@@ -2836,3 +2836,9 @@ Izgaraya yapış (10 px adım)	Snap to grid (10 px steps)
 Izgaraya yapışma açık (10 px)	Snap to grid on (10 px)
 Serbest hareket: ince hassasiyet	Free movement: fine precision
 Kalın	Thick	#fHw
+Zaten en önde: üstünde çakışan öğe yok	Already at the front: nothing overlaps it from above
+Zaten en arkada: altında çakışan öğe yok	Already at the back: nothing overlaps it from below
+(bu katmanda)	(in this layer)
+(katmanı içinde)	(within its layer)
+Kabloların önüne alındı	Moved in front of the cables
+Kabloların arkasına gönderildi	Sent behind the cables

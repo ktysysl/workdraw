@@ -2,6 +2,15 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.7.1 (23 Kasım 2026)
+- **Katman düzeltmeleri.**
+  - **Çizgiler artık katman sırasına uyuyor.** Önceden tüm çizgiler, hangi katmanda olurlarsa olsunlar, tek bir düzlemde çiziliyordu. Bu yüzden üst katmandaki bir çizgi alt katmandaki şekillerin altında kalıyordu. Artık her katman kendi çizgilerini taşıyor: üst katmandaki çizgi alt katmandaki şeklin üstünde, alt katmandaki çizgi üst katmandaki şeklin altında. Aynı katmanın içinde çizgiler yine o katmanın şekillerinin altında kalıyor. Tek katmanlı çizimlerde değişiklik yok. Ekran, PNG/PDF/yazdırma ve SVG çıktısı aynı sırayı kullanıyor.
+  - **Öne getir / arkaya gönder (Ctrl+] / Ctrl+[) tek basışta çalışıyor.** Önceden adım, başka katmandaki öğelerle de yer değiştiriyordu. Bu yüzden ekranda hiçbir şey değişmiyor, birkaç kez basmak gerekiyordu. Artık yalnız aynı katmanda ve üst üste binen öğelerin arasında hareket ediyor. Üstte (ya da altta) çakışan öğe yoksa “Zaten en önde / en arkada” deniyor. Altlık gibi “kabloların arkasında” duran katmanlarda da doğru sırayla çalışıyor.
+  - **Serbest çizgiyi katmana taşımak uç noktalarını da taşıyor.** Önceden yalnız çizgi taşınıyor, uç noktaları eski katmanda kalıyordu. Bu yüzden eski katman gizlenince çizgi de kayboluyordu. Birbirine bağlı çok parçalı serbest çizgiler bütün olarak taşınıyor.
+  - **“Bu katmandakileri seç” serbest çizgileri de seçiyor**, böylece katman içeriği eksiksiz başka katmana taşınabiliyor. Katman panelindeki öğe sayısı serbest çizgileri de sayıyor.
+  - **Yapıştırma / çoğaltma**: kopyalanan öğenin katmanı bu arada gizlendiyse, kilitlendiyse ya da başka projeden geliyorsa yapıştırılan öğe artık görünmez/kilitli katmana değil, etkin katmana gidiyor.
+- Test: `tests/t280/layers.js`.
+
 ## 2.7.0 (18 Kasım 2026)
 - **Şekillerin içine tarama dolgusu.** Şekil seçilince biçim çubuğundaki yeni **Tarama** menüsünden desen seçilir: eğik (/), ters eğik (\), çapraz tarama (×), kare ızgara (+), yatay, dikey ve noktalı. Tarama, dolgu renginin üstüne çizilir (dolgu rengi arka plan olarak kalır). Tarama rengi, aralığı (çok sık → çok seyrek) ve çizgi kalınlığı ayrı ayrı seçilebilir. Ekranda, PNG/PDF/yazdırma ve SVG dışa aktarmada görünür; `.wdf` dosyasında saklanır, geri al / kopyala-yapıştır ile uyumludur. Siyah-beyaz yazdırmada tarama siyah olur. Tarama yeni çizilen şekillere otomatik taşınmaz. Semboller ve görseller için tarama yoktur. (Visio .vsdx dışa aktarmada tarama düz dolgu olarak çıkar.)
 - **İnce hareket: şekiller, çizgiler ve noktalar artık 10 px'lik adımlarla atlamıyor.** Sürükleme, çizgi/bölüm taşıma, boyutlandırma ve yeni öğe yerleştirme fare hassasiyetinde (0,1 px) çalışır; fare 3 px giderse şekil de 3 px gider. Taşıma eşiği 4 px'ten 2 px'e indi. Eski 10 px'lik davranış **Arka plan menüsünde “Izgaraya yapış”** işaretiyle geri açılır (seçim hatırlanır). Akıllı kılavuzlar (diğer öğelere hizalama mıknatısı) aynen duruyor; geçici kapatmak için sürüklerken Alt basılı tutulur.

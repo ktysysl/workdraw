@@ -3,6 +3,15 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.7.1 (23 November 2026)
+- **Layer fixes.**
+  - **Lines now follow the layer order.** Previously every line was drawn on a single plane whatever its layer, so a line on an upper layer was hidden under shapes on lower layers. Each layer now carries its own lines: a line on an upper layer is drawn over shapes on lower layers, and a line on a lower layer stays under shapes on upper layers. Within one layer, lines still sit under that layer's shapes. Single-layer drawings are unchanged. Screen, PNG/PDF/print and SVG export use the same order.
+  - **Bring forward / send backward (Ctrl+] / Ctrl+[) works in one press.** Previously a step could swap places with items on other layers, so nothing changed on screen and several presses were needed. It now moves only among overlapping items on the same layer, and says “Already at the front / back” when nothing overlaps. It also works correctly on “behind the cables” layers such as an underlay.
+  - **Moving a free line to another layer moves its end points too.** Previously only the line moved and its end points stayed on the old layer, so hiding the old layer made the line disappear. Connected multi-segment free lines move as a whole.
+  - **“Select items on this layer” now includes free lines**, so a layer's content can be moved to another layer completely. The item count in the Layers panel counts free lines too.
+  - **Paste / duplicate**: if the copied item's layer has since been hidden or locked, or the item comes from another project, the pasted item now goes to the active layer instead of an invisible or locked one.
+- Test: `tests/t280/layers.js`.
+
 ## 2.7.0 (18 November 2026)
 - **Hatch fill inside shapes.** With a shape selected, the new **Hatch** menu in the format bar offers: diagonal (/), reverse diagonal (\), cross-hatch (×), square grid (+), horizontal, vertical and dotted. The hatch is drawn over the fill colour (the fill stays as the background). Hatch colour, spacing (very dense → very sparse) and line width are chosen separately. It shows on screen, in PNG/PDF/print and in SVG export, is stored in the `.wdf` file and works with undo and copy-paste. In black-and-white print the hatch turns black. Hatch is not carried over to newly drawn shapes. Symbols and images have no hatch. (In Visio .vsdx export the hatch comes out as a plain fill.)
 - **Fine movement: shapes, lines and points no longer jump in 10 px steps.** Dragging, moving lines/segments, resizing and placing new items work at mouse precision (0.1 px); if the mouse moves 3 px the shape moves 3 px. The drag threshold dropped from 4 px to 2 px. The old 10 px behaviour comes back with the **“Snap to grid”** checkbox in the Background menu (remembered). Smart guides (the alignment magnet to other items) are unchanged; hold Alt while dragging to turn them off temporarily.
