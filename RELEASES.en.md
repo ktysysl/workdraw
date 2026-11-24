@@ -3,6 +3,18 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.8.0 (24 November 2026)
+- **Table cells can be formatted one by one.**
+  - **Cell selection**: select the table, then click a cell (as in Word / PowerPoint). **Shift+click** selects a range; arrow keys move the selected cell (Shift+arrow extends the range), Tab moves to the next cell, **Esc** drops the cell selection (the table stays selected). Typing, Enter or F2 edits the selected cell; **Delete** clears only the selected cells' text (not the table).
+  - **The format bar applies to the selected cells**: Fill, Text colour, Bold (B) and **Hatch** (pattern, colour, spacing, line width). With no cell selected it applies to the whole table.
+  - **Image in a cell**: the **Cell image** button in the format bar, or right-click → **Cell → Add image…**. Choose “fit in cell” (whole image visible) or “fill cell (crop)”; the image sits under the text. It is saved in the project file and travels with copy-paste (to other projects too).
+  - Right-click → **Cell** menu: fill colour, text colour, bold, hatch, add / replace / remove image, clear cell formatting, select row / column / all cells.
+  - **The header row colour can now be changed**: select the header cells and use Fill. Filling the whole table (no cells selected) also colours the header row (previously the header was always light blue and could only be changed from a hidden menu item).
+  - Cell formatting moves with its cells when rows / columns are added or deleted. Undo works in one step.
+- **Fix: tables were blank in PNG, PDF and print.** Only the outer frame was drawn; cell lines, text and the header colour were missing. They now export completely, including cell fills, hatch and images. SVG export was already correct and includes cell formatting too. Visio gets cell fill, text colour and bold; hatch and cell images are not exported to Visio.
+- In black-and-white print, cell fills become white and hatch and cell text become black.
+- Test: `tests/t290/cells.js`.
+
 ## 2.7.1 (23 November 2026)
 - **Layer fixes.**
   - **Lines now follow the layer order.** Previously every line was drawn on a single plane whatever its layer, so a line on an upper layer was hidden under shapes on lower layers. Each layer now carries its own lines: a line on an upper layer is drawn over shapes on lower layers, and a line on a lower layer stays under shapes on upper layers. Within one layer, lines still sit under that layer's shapes. Single-layer drawings are unchanged. Screen, PNG/PDF/print and SVG export use the same order.

@@ -73,7 +73,7 @@ body{display:flex;flex-direction:column}
         "else if(cmd==='new')$('#bNew').click();else if(cmd==='closesave')psSaveAll();else if(cmd==='undo')undo();else if(cmd==='redo')redo()});")
     # kopyala / yapıştır: projeler arası
     rep("  try{navigator.clipboard&&navigator.clipboard.writeText(CLIP_MARK).catch(()=>{})}catch(_){}}",
-        "  clip.pid=psCur?psCur.id:null;clip.assets={};for(const n of clip.nodes)if(n.imgId&&proj.assets&&proj.assets[n.imgId])clip.assets[n.imgId]=proj.assets[n.imgId];\n  try{navigator.clipboard&&navigator.clipboard.writeText(CLIP_MARK).catch(()=>{})}catch(_){}}")
+        "  clip.pid=psCur?psCur.id:null;clip.assets={};for(const n of clip.nodes)for(const a of nAssets(n))if(proj.assets&&proj.assets[a])clip.assets[a]=proj.assets[a];\n  try{navigator.clipboard&&navigator.clipboard.writeText(CLIP_MARK).catch(()=>{})}catch(_){}}")
     rep("function paste(dup){if(!clip||boardLocked())return;pushHist();",
         "function paste(dup){if(!clip||boardLocked())return;const xp=!dup&&psXPaste();pushHist();")
     rep("const mp=dup?null:ptrW();", "const mp=dup?null:(xp?psViewCenter():ptrW());")

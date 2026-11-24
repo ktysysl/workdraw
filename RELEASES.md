@@ -2,6 +2,18 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.8.0 (24 Kasım 2026)
+- **Tablo hücreleri tek tek biçimlendirilebiliyor.**
+  - **Hücre seçimi**: tabloyu seç, sonra bir hücreye tıkla (Word / PowerPoint'teki gibi). **Shift+tık** aralık seçer; ok tuşları seçili hücreyi değiştirir (Shift+ok aralığı genişletir), Tab sonraki hücreye geçer, **Esc** hücre seçimini bırakır (tablo seçili kalır). Seçiliyken yazmaya başlamak ya da Enter / F2 o hücreyi düzenler; **Delete** yalnız seçili hücrelerin yazısını siler (tabloyu değil).
+  - **Biçim çubuğu seçili hücrelere uygulanır**: Dolgu, Yazı rengi, Kalın (K) ve **Tarama** (desen, renk, aralık, kalınlık). Hücre seçili değilken tüm tabloya uygulanır.
+  - **Hücreye resim**: biçim çubuğundaki **Hücre resmi** düğmesi ya da sağ tık → **Hücre → Resim ekle…**. “Hücreye sığdır” (tamamı görünür) ya da “Hücreyi doldur (kırp)” seçilir; resim yazının altında durur. Resim proje dosyasına kaydedilir, kopyala-yapıştırla (başka projeye de) taşınır.
+  - Sağ tık → **Hücre** menüsü: dolgu rengi, yazı rengi, kalın, tarama, resim ekle / değiştir / kaldır, hücre biçimini temizle, satırı / sütunu / tüm hücreleri seç.
+  - **Başlık satırı rengi artık değişiyor**: başlık hücrelerini seçip Dolgu ile istediğin rengi ver. Hücre seçmeden tüm tabloya dolgu verirsen başlık satırı da aynı renk olur (eski davranışta başlık hep açık maviydi ve yalnız gizli bir menüden değişiyordu).
+  - Satır / sütun ekleyip silince hücre biçimleri hücreleriyle birlikte kayar. Geri al tek adımda çalışır.
+- **Hata düzeltmesi: tablolar PNG, PDF ve yazdırmada boş çıkıyordu.** Yalnız dış çerçeve çiziliyor, hücre çizgileri, yazılar ve başlık rengi gelmiyordu. Artık hepsi (hücre dolgusu, tarama, resim dahil) çıkıyor. SVG dışa aktarma zaten doğruydu; o da hücre biçimlerini içeriyor. Visio'ya hücre dolgusu, yazı rengi ve kalınlık gider; tarama ve hücre resimleri gitmez.
+- Siyah-beyaz yazdırmada hücre dolguları beyaz, tarama ve hücre yazıları siyah olur.
+- Test: `tests/t290/cells.js`.
+
 ## 2.7.1 (23 Kasım 2026)
 - **Katman düzeltmeleri.**
   - **Çizgiler artık katman sırasına uyuyor.** Önceden tüm çizgiler, hangi katmanda olurlarsa olsunlar, tek bir düzlemde çiziliyordu. Bu yüzden üst katmandaki bir çizgi alt katmandaki şekillerin altında kalıyordu. Artık her katman kendi çizgilerini taşıyor: üst katmandaki çizgi alt katmandaki şeklin üstünde, alt katmandaki çizgi üst katmandaki şeklin altında. Aynı katmanın içinde çizgiler yine o katmanın şekillerinin altında kalıyor. Tek katmanlı çizimlerde değişiklik yok. Ekran, PNG/PDF/yazdırma ve SVG çıktısı aynı sırayı kullanıyor.
