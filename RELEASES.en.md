@@ -3,6 +3,12 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.9.0 (26 November 2026)
+- **Opacity for imported images.** Select an image (JPG, PNG, etc.) and an **Opacity** slider appears in the format bar (5–100 %, in steps of 5). It updates live while dragging and undoes in one step. With several images selected it applies to all of them. It shows on screen, in PNG / PDF / print, SVG export and the published page, and is saved in the `.wdf` file. Images already go to Visio as pictures, so the opacity is baked into the picture.
+- The same slider works for **table cell images**: select cells that have an image and Opacity appears.
+- Locked images keep their opacity (a warning appears and the slider snaps back).
+- Test: `tests/t300/opacity.js`.
+
 ## 2.8.0 (24 November 2026)
 - **Table cells can be formatted one by one.**
   - **Cell selection**: select the table, then click a cell (as in Word / PowerPoint). **Shift+click** selects a range; arrow keys move the selected cell (Shift+arrow extends the range), Tab moves to the next cell, **Esc** drops the cell selection (the table stays selected). Typing, Enter or F2 edits the selected cell; **Delete** clears only the selected cells' text (not the table).

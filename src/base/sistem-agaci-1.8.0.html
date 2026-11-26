@@ -260,6 +260,8 @@ button{cursor:pointer}
 .fmt{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));background:var(--panel-2);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
 .grp{display:flex;align-items:center;gap:12px;flex:none}
 .fld{display:flex;align-items:center;gap:6px;flex:none}
+.fld>input[type=range]{width:96px;accent-color:var(--accent)}
+#fIoV{min-width:34px;text-align:right}
 .fld>label,.fld>.cap{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap}
 .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700;margin-right:2px;white-space:nowrap}
 .fmt select,.fmt input[type=number]{height:36px;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:0 10px;font-size:14px}
@@ -751,6 +753,7 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
       <button class="tg" id="fHc" title="Tarama rengi" hidden><span>Tarama</span><i class="sw"></i></button>
       <div class="fld" id="fHgF" hidden><label for="fHg">Aralık</label><select id="fHg" title="Tarama aralığı"><option value="4">Çok sık</option><option value="6">Sık</option><option value="8">Orta</option><option value="12">Seyrek</option><option value="18">Çok seyrek</option></select></div>
       <div class="fld" id="fHwF" hidden><label for="fHw">Çizgi</label><select id="fHw" title="Tarama çizgi kalınlığı"><option value="0.5">Çok ince</option><option value="1">İnce</option><option value="2">Orta</option><option value="3">Kalın</option></select></div>
+      <div class="fld" id="fIoF" hidden><label for="fIo">Opaklık</label><input type="range" id="fIo" min="5" max="100" step="5" title="Resmin opaklığı (saydamlık)"><span class="cap" id="fIoV">100%</span></div>
       </div>
       <div class="cl">
       <div class="seg" id="fZ" role="group" aria-label="Katman" title="Öne / arkaya">
@@ -1078,6 +1081,8 @@ const r1=v=>Math.round(v*10)/10;
 let SNAPG=false;try{SNAPG=localStorage.getItem('wd-snap')==='1'}catch(_){}
 // varsayılan: ince (0,1 px) hassasiyet; ızgaraya yapış açıksa 10 px adım
 const snap10=v=>SNAPG?Math.round(v/10)*10:Math.round(v*10)/10;
+/* ---------- resim opaklığı ---------- */
+const imgOp=n=>{const v=+(n&&n.io);return v>0&&v<1?v:1};
 /* ---------- tarama (hatch) dolgusu ---------- */
 const HATCH=[['','Yok'],['f','/ Eğik çizgiler'],['b','\\ Ters eğik çizgiler'],['x','× Çapraz tarama'],['+','+ Kare ızgara'],['h','― Yatay çizgiler'],['v','| Dikey çizgiler'],['d','· Noktalı']];
 const hatchOn=n=>!!(n&&n.ht&&HATCH.some(h=>h[0]===n.ht)&&!isSym(n)&&n.shape!=='image'&&n.shape!=='pt');
@@ -2459,7 +2464,7 @@ function render(){
     t.style.visibility=n.hide==='full'&&editing!==n.id?'hidden':'';el.classList.toggle('hid-p',n.hide==='print');el.classList.toggle('hid-f',n.hide==='full');
     el.querySelector('.hidb').title=n.hide==='print'?'Baskıda gizli (** olarak basılır)':n.hide==='full'?'Yazı gizli':'';
     const pic=el.querySelector('.pic');
-    if(n.shape==='image'){const src=proj.assets[n.imgId]||'';pic.hidden=!src;if(pic.dataset.id!==n.imgId||(!pic.src&&src)){pic.dataset.id=n.imgId||'';if(src)pic.src=src}el.classList.toggle('missing',!src)}
+    if(n.shape==='image'){const src=proj.assets[n.imgId]||'';pic.hidden=!src;if(pic.dataset.id!==n.imgId||(!pic.src&&src)){pic.dataset.id=n.imgId||'';if(src)pic.src=src}pic.style.opacity=imgOp(n)<1?imgOp(n):'';el.classList.toggle('missing',!src)}
     else if(!pic.hidden)pic.hidden=true;
     const a=el.querySelector('.lnk'),lt=linkTarget(n);
     a.hidden=!lt;
@@ -2599,6 +2604,7 @@ function updateBar(){
     {const hs=ns.filter(x=>!isSym(x)&&x.shape!=='image'),h0=hs[0];$('#fHt').closest('.fld').hidden=!hs.length;
       const on=!!(h0&&hatchOn(h0));$('#fHt').value=on?h0.ht:'';$('#fHc').hidden=!on;$('#fHgF').hidden=!on;$('#fHwF').hidden=!on;
       if(on){setSw($('#fHc'),hatchCol(h0));$('#fHg').value=String([4,6,8,12,18].reduce((a,b)=>Math.abs(b-hatchGap(h0))<Math.abs(a-hatchGap(h0))?b:a));$('#fHw').value=String([.5,1,2,3].reduce((a,b)=>Math.abs(b-hatchW(h0))<Math.abs(a-hatchW(h0))?b:a))}}
+    imgOpSync(ns);
     setSw($('#fTc'),n.tc);setSw($('#fFill'),n.fill);setSw($('#fStroke'),n.stroke);$('#fSw').value=String([0,1,2,3,5].reduce((a,b)=>Math.abs(b-n.sw)<Math.abs(a-n.sw)?b:a));
     if(document.activeElement!==$('#fVt'))$('#fVt').value=n.vt||'h';$('#fVt').disabled=n.shape==='image';
     {const gr=selGrouped(),one=gr&&new Set(ns.map(x=>x.grp)).size===1&&ns.every(x=>x.grp);$('#fGroup').hidden=!(ns.length>1||gr);$('#fGroupL').textContent=one?'Grubu çöz':'Grupla';$('#fGroup').setAttribute('aria-pressed',!!one)}
@@ -2614,6 +2620,14 @@ function updateBar(){
     $('#eW').value=e.w;setSw($('#eColor'),e.color);
   }
 }
+// opaklık hedefleri: seçili resimler + (tabloda) seçili hücrelerin resimleri
+function imgOpTargets(check){const ns=[...sel].map(get).filter(n=>n&&n.shape==='image'),T=typeof tbTargets==='function'?tbTargets():null,cells=T?T.cells.filter(([r,c])=>(tbCS(T.tb,r,c)||{}).img):[];
+  if(check){if(ns.some(isL)||(T&&cells.length&&isL(T.n))||boardLocked()){lockMsg();render();return null}}
+  return ns.length||cells.length?{all:ns,ns:ns.filter(n=>!isL(n)),T,cells}:null}
+function imgOpSet(v){const t=imgOpTargets();if(!t)return;const io=v>=1?undefined:Math.round(v*100)/100;
+  for(const n of t.ns){if(io)n.io=io;else delete n.io}for(const [r,c] of t.cells)tbCSet(t.T.tb,r,c,'io',io);render()}
+function imgOpSync(ns){const t=imgOpTargets(),F=$('#fIoF');F.hidden=!t;if(!t)return;
+  const v=t.all.length?imgOp(t.all[0]):imgOp(tbCS(t.T.tb,t.cells[0][0],t.cells[0][1]));$('#fIo').value=Math.round(v*100);$('#fIoV').textContent=Math.round(v*100)+'%'}
 function setNodes(k,v){const all=[...sel].map(get).filter(n=>n&&n.shape!=='pt'),ns=all.filter(n=>!isL(n));if(!ns.length){if(all.length){lockMsg();render()}return}pushHist();
   for(const n of ns){if(k==='shape'&&n.shape==='image')continue;n[k]=v;if(k==='shape')n.mh=Math.max(n.mh,minH(v))}
   if(k!=='shape')DEF[k]=v;render()}
@@ -2911,6 +2925,10 @@ function buildBar(){
   $('#fHc').onclick=e=>openColor(e.currentTarget,c=>setHatch('hc',c),false);
   $('#fHg').onchange=e=>setHatch('hg',+e.target.value);
   $('#fHw').onchange=e=>setHatch('hw',+e.target.value);
+  // resim opaklığı: sürüklerken canlı, geri al tek adım
+  {let live=false;const fIo=$('#fIo');
+    fIo.addEventListener('input',()=>{const v=Math.max(5,Math.min(100,+fIo.value))/100;$('#fIoV').textContent=Math.round(v*100)+'%';if(!live){if(!imgOpTargets(true))return;pushHist();live=true}imgOpSet(v)});
+    fIo.addEventListener('change',()=>{live=false});}
   $('#fStroke').onclick=e=>openColor(e.currentTarget,c=>setNodes('stroke',c),true);
   $('#fDel').onclick=delSel;
   $('#fLock').onclick=toggleLock;$('#eLock').onclick=toggleLock;
@@ -4012,7 +4030,7 @@ function drawScene(ctx){
   const drawNode=(ctx,n0)=>{const n=expN(n0);
     if(n.shape==='pt'){const j=jnInfo(n);if(j){ctx.fillStyle=j.c;ctx.beginPath();ctx.arc(n.x+n.w/2,n.y+n.h/2,j.r,0,Math.PI*2);ctx.fill()}return}
     ctx.save();ctx.translate(n.x,n.y);{const r=rotOf(n);if(r){ctx.translate(n.w/2,n.h/2);ctx.rotate(r*Math.PI/180);ctx.translate(-n.w/2,-n.h/2)}}const sp=shapePaths(n.shape,n.w,n.h,n.sw);
-    if(n.shape==='image'){const im=assetImg(n.imgId);if(im&&im.complete&&im.naturalWidth)ctx.drawImage(im,0,0,n.w,n.h)}
+    if(n.shape==='image'){const im=assetImg(n.imgId);if(im&&im.complete&&im.naturalWidth){ctx.save();ctx.globalAlpha*=imgOp(n);ctx.drawImage(im,0,0,n.w,n.h);ctx.restore()}}
     if(isSym(n))drawSym(ctx,n);
     if(sp.d){const P=new Path2D(sp.d);if(n.fill!=='none'){ctx.fillStyle=n.fill;ctx.fill(P)}
       if(hatchOn(n))hatchCanvas(ctx,n,P);
@@ -4055,7 +4073,7 @@ function svgString_(transparent){
   if(!transparent)h+=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${exportBg()}"/>`;
   const nodeSvg=n0=>{const n=expN(n0);if(n.shape==='pt'){const j=jnInfo(n);if(j)h+=`<circle cx="${r1(n.x+n.w/2)}" cy="${r1(n.y+n.h/2)}" r="${j.r}" fill="${j.c}"/>`;return}const sp=shapePaths(n.shape,n.w,n.h,n.sw);h+=`<g transform="translate(${r1(n.x)} ${r1(n.y)})${rotOf(n)?` rotate(${rotOf(n)} ${r1(n.w/2)} ${r1(n.h/2)})`:''}">`;
     if(isSym(n))h+=symSvg(n);
-    if(n.shape==='image'&&proj.assets[n.imgId])h+=`<image href="${proj.assets[n.imgId]}" x="0" y="0" width="${r1(n.w)}" height="${r1(n.h)}" preserveAspectRatio="none"/>`;
+    if(n.shape==='image'&&proj.assets[n.imgId])h+=`<image href="${proj.assets[n.imgId]}" x="0" y="0" width="${r1(n.w)}" height="${r1(n.h)}" preserveAspectRatio="none"${imgOp(n)<1?` opacity="${imgOp(n)}"`:''}/>`;
     if(sp.d)h+=`<path d="${sp.d}" fill="${n.fill}" stroke="${n.sw>0?n.stroke:'none'}" stroke-width="${n.sw}" stroke-linejoin="round"/>`;
     if(sp.d&&hatchOn(n))h+=`<defs>${hatchDef('hp'+n.id,n)}</defs><path d="${sp.d}" fill="url(#hp${n.id})" stroke="none"/>`;
     if(sp.x&&n.sw>0)h+=`<path d="${sp.x}" fill="none" stroke="${n.stroke}" stroke-width="${n.sw}"/>`;

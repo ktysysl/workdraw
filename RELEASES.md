@@ -2,6 +2,12 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.9.0 (26 Kasım 2026)
+- **İçeri alınan resimlere opaklık ayarı.** Bir resim (JPG, PNG vb.) seçince biçim çubuğunda **Opaklık** sürgüsü çıkar (%5–%100, 5'er adım). Sürüklerken canlı görünür; bırakınca tek adımda geri alınır. Birden çok resim seçiliyse hepsine birlikte uygulanır. Ekranda, PNG / PDF / yazdırmada, SVG çıktısında ve yayınlanan sayfada görünür; `.wdf` dosyasına kaydedilir. Visio'ya resim zaten görüntü olarak gittiği için opaklık görüntüye işlenmiş olarak gider.
+- **Tablo hücresi resimleri** için de aynı sürgü çalışır: resimli hücreleri seçince Opaklık çıkar.
+- Kilitli resimlerde opaklık değişmez (uyarı çıkar, sürgü eski değerine döner).
+- Test: `tests/t300/opacity.js`.
+
 ## 2.8.0 (24 Kasım 2026)
 - **Tablo hücreleri tek tek biçimlendirilebiliyor.**
   - **Hücre seçimi**: tabloyu seç, sonra bir hücreye tıkla (Word / PowerPoint'teki gibi). **Shift+tık** aralık seçer; ok tuşları seçili hücreyi değiştirir (Shift+ok aralığı genişletir), Tab sonraki hücreye geçer, **Esc** hücre seçimini bırakır (tablo seçili kalır). Seçiliyken yazmaya başlamak ya da Enter / F2 o hücreyi düzenler; **Delete** yalnız seçili hücrelerin yazısını siler (tabloyu değil).

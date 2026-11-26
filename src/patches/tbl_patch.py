@@ -384,11 +384,11 @@ function tblLayers(n,tb,box){
   const R=tb.r.length,C=tb.c.length;let key='',html='';
   for(let r=0;r<R;r++)for(let c=0;c<C;c++){const f=tbCellFill(tb,r,c),s=tbCS(tb,r,c)||{},ho=tbHatchOn(s),im=s.img&&proj.assets[s.img]?s.img:'';
     if(!f&&!ho&&!im)continue;
-    const H=ho?tbHN(n,s,0,0):null;key+=`${r},${c},${f},${ho?[H.ht,H.hg,H.hw,H.hc].join('/'):''},${im},${s.fit||''};`;
+    const H=ho?tbHN(n,s,0,0):null;key+=`${r},${c},${f},${ho?[H.ht,H.hg,H.hw,H.hc].join('/'):''},${im},${s.fit||''},${s.io||''};`;
     const pid=`th-${n.id}-${r}-${c}`;
     html+=`<div class="tbx" style="grid-row:${r+1}/${r+2};grid-column:${c+1}/${c+2};${f&&f!=='none'?'background:'+f:''}">`
       +(ho?`<svg><defs>${hatchDef(pid,H)}</defs><rect width="100%" height="100%" fill="url(#${pid})"/></svg>`:'')
-      +(im?`<img alt="" draggable="false" src="${proj.assets[im]}" style="object-fit:${s.fit==='cover'?'cover':'contain'}">`:'')+'</div>'}
+      +(im?`<img alt="" draggable="false" src="${proj.assets[im]}" style="object-fit:${s.fit==='cover'?'cover':'contain'}${imgOp(s)<1?';opacity:'+imgOp(s):''}">`:'')+'</div>'}
   const have=box.querySelectorAll(':scope>.tbx');
   if(box.dataset.ok===key&&have.length===(html.match(/class="tbx"/g)||[]).length)return;
   have.forEach(x=>x.remove());box.dataset.ok=key;if(html)box.insertAdjacentHTML('beforeend',html);
@@ -397,7 +397,7 @@ function tblCellSvg(n,tb,r,c,x,y,w,h){
   const f=tbCellFill(tb,r,c),s=tbCS(tb,r,c)||{};let o='';
   if(f&&f!=='none')o+=`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="${f}"/>`;
   if(tbHatchOn(s)){const pid=`th${n.id}-${r}-${c}`;o+=`<defs>${hatchDef(pid,tbHN(n,s,w,h))}</defs><rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" fill="url(#${pid})"/>`}
-  if(s.img&&proj.assets[s.img])o+=`<image href="${proj.assets[s.img]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="xMidYMid ${s.fit==='cover'?'slice':'meet'}"/>`;
+  if(s.img&&proj.assets[s.img])o+=`<image href="${proj.assets[s.img]}" x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" preserveAspectRatio="xMidYMid ${s.fit==='cover'?'slice':'meet'}"${imgOp(s)<1?` opacity="${imgOp(s)}"`:''}/>`;
   return o;
 }
 // PNG / PDF / yazdırma
@@ -407,7 +407,7 @@ function tblCanvas(ctx,n){
       if(f&&f!=='none'){ctx.fillStyle=f;ctx.fillRect(x,y,w,h)}
       if(tbHatchOn(s)){ctx.save();ctx.translate(x,y);const P=new Path2D(`M0 0H${w}V${h}H0Z`);hatchCanvas(ctx,tbHN(n,s,w,h),P);ctx.restore()}
       if(s.img){const im=assetImg(s.img);if(im&&im.complete&&im.naturalWidth){const k=s.fit==='cover'?Math.max(w/im.naturalWidth,h/im.naturalHeight):Math.min(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*k,ih=im.naturalHeight*k;
-        ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);ctx.restore()}}
+        ctx.save();ctx.globalAlpha*=imgOp(s);ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-iw)/2,y+(h-ih)/2,iw,ih);ctx.restore()}}
       x+=w}y+=tb.r[r]}
   if(sw>0&&n.stroke!=='none'){ctx.save();ctx.strokeStyle=n.stroke;ctx.lineWidth=sw;ctx.beginPath();let x=0;for(let c=0;c<C-1;c++){x+=tb.c[c];ctx.moveTo(x,0);ctx.lineTo(x,n.h)}let yy=0;for(let r=0;r<R-1;r++){yy+=tb.r[r];ctx.moveTo(0,yy);ctx.lineTo(n.w,yy)}ctx.stroke();
     ctx.lineJoin='round';ctx.stroke(new Path2D(shapePaths('rect',n.w,n.h,sw).d));ctx.restore()}
