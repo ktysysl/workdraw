@@ -2533,11 +2533,12 @@ function renderOverlay(){
     const F=get(drag.fixed),T=drag.target&&get(drag.target.id);
     const fp=anchor(F,drag.fs);
     const fsw=wsd(F,drag.fs),tsw=T?wsd(T,drag.target.side):null;
-    if(drag.moveEnd==='b'){g=T?geom(fp,fsw,anchor(T,drag.target.side),tsw,st,ar,w):geom(fp,fsw,drag.p,null,'straight',ar,w)}
-    else{g=T?geom(anchor(T,drag.target.side),tsw,fp,fsw,st,ar,w):geom(drag.p,null,fp,fsw,'straight',ar,w)}
+    // önizleme her zaman imleci izler; bağlanacak nokta yalnız halka ile işaretlenir
+    if(drag.moveEnd==='b'){g=geom(fp,fsw,drag.p,null,'straight',ar,w)}
+    else{g=geom(drag.p,null,fp,fsw,'straight',ar,w)}
     h+=`<path d="${g.d}" fill="none" stroke="var(--accent)" stroke-width="${Math.max(w,2)}" stroke-dasharray="${T?'none':'6 5'}"/>`;
     if(g.ad)h+=`<path d="${g.ad}" fill="var(--accent)"/>`;
-    if(T){const p=anchor(T,drag.target.side);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${6/z}" fill="var(--accent)"/>`}
+    if(T){const p=anchor(T,drag.target.side);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${8/z}" fill="none" stroke="var(--accent)" stroke-width="${2/z}"/><circle cx="${p[0]}" cy="${p[1]}" r="${3/z}" fill="var(--accent)"/>`}
   }
   {const gs=new Set();for(const id of sel){const n=get(id);if(n&&n.grp)gs.add(n.grp)}
     for(const g of gs){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const n of doc.nodes)if(n.grp===g){const b=vbox(n);x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h)}
@@ -3218,8 +3219,8 @@ function lineDown(e,t){
   const p=toWorld(e.clientX,e.clientY),snap=snapshot();let id=null,side='auto';
   const port=t.closest('.port');
   if(port&&!port.closest('.sh-pt')){id=port.closest('.node').dataset.id;side=port.dataset.side}
-  else{const tg=findMagnet(p,null),T=tg&&get(tg.id);
-    if(T&&nearNode(T.id,p)&&(t.closest('.node')||T.shape==='pt'||Math.hypot(...anchor(T,tg.side).map((v,i)=>v-p[i]))<14/view.z)){id=T.id;side=T.shape==='pt'?'auto':tg.side}}
+  else{const tg=hitTarget(p,null),T=tg&&get(tg.id);
+    if(T){id=T.id;side=T.shape==='pt'?'auto':tg.side}}
   if(!id){const eg=t.closest('.edge'),hit=eg?{e:getE(eg.dataset.eid)}:edgeAt(p);
     const sp=hit&&hit.e?splitEdgeAt(hit.e,p):null;
     const pt=sp?sp[0]:mkPt([snap10(p[0]),snap10(p[1])]);id=pt.id}
@@ -3507,11 +3508,10 @@ function finishRouteFree(){
 }
 function routeOverlay(){
   if(!route)return '';const A=get(route.from);if(!A)return '';const pa=anchor(A,route.fs),z=view.z;let P;
-  if(route.target){const T=get(route.target.id);P=manualPts(pa,wsd(A,route.fs),route.pts,anchor(T,route.target.side),wsd(T,route.target.side))}
-  else{P=[pa,...route.pts,routeNext(route.cur,route.shift)]}
+  P=[pa,...route.pts,routeNext(route.cur,route.shift)];
   let h=`<path d="${'M'+P.map(p=>r1(p[0])+' '+r1(p[1])).join('L')}" fill="none" stroke="var(--accent)" stroke-width="${2/Math.min(1,z)}" stroke-linejoin="miter"/>`;
   for(const p of route.pts)h+=`<circle cx="${p[0]}" cy="${p[1]}" r="${3/z}" fill="var(--accent)"/>`;
-  if(route.target){const T=get(route.target.id),q=anchor(T,route.target.side);h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${6/z}" fill="var(--accent)"/>`}
+  if(route.target){const T=get(route.target.id),q=anchor(T,route.target.side);h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${8/z}" fill="none" stroke="var(--accent)" stroke-width="${2/z}"/><circle cx="${q[0]}" cy="${q[1]}" r="${3/z}" fill="var(--accent)"/>`}
   return h;
 }
 /* elle çizilmiş çizginin bir parçasını sürükleme */
@@ -3532,7 +3532,7 @@ function segPick(ed,p){
 }
 vp.addEventListener('pointerup',e=>{
   if(!route||!route.down)return;const moved=Math.hypot(e.clientX-route.down[0],e.clientY-route.down[1])>10;route.down=null;
-  if(moved){const p=toWorld(e.clientX,e.clientY),tg=findMagnet(p,route.from);if(tg&&nearNode(tg.id,p))finishRoute(tg)}
+  if(moved){const p=toWorld(e.clientX,e.clientY),tg=hitTarget(p,route.from);if(tg)finishRoute(tg)}
 });
 
 /* ---------- arama ---------- */
@@ -3733,6 +3733,21 @@ L.addEventListener('paste',e=>{if(!editing||plainOK)return;e.preventDefault();do
 }
 
 /* ---------- işaretçi ---------- */
+// çizgi hedefi: yalnız imleç bir noktanın / bağlantı noktasının üstündeyse, şeklin kenarındaysa
+// (en çok 8 ekran pikseli) ya da şeklin içindeyse. Uzaktaki şekillere kendiliğinden yapışmaz.
+function hitTarget(p,exclude){
+  const m=8/view.z,pr=10/view.z;let best=null;
+  for(const n of doc.nodes){if(n.id===exclude||AR[n.shape]||!lyVis(n))continue;const v=vbox(n);
+    if(n.shape==='pt'){const c=[v.x+v.w/2,v.y+v.h/2],d=Math.hypot(c[0]-p[0],c[1]-p[1]);if(d>Math.max(pr,v.w/2+3/view.z))continue;
+      const sc=-1e6+d;if(!best||sc<best.sc)best={id:n.id,side:'auto',sc};continue}
+    if(p[0]<v.x-m||p[0]>v.x+v.w+m||p[1]<v.y-m||p[1]>v.y+v.h+m)continue;
+    let bs=null,bd=1e9;for(const sd of sidesFor(n)){const a=anchor(n,sd),d=Math.hypot(a[0]-p[0],a[1]-p[1]);if(d<bd){bd=d;bs=sd}}
+    if(bs==null)continue;
+    // öncelik: bağlantı noktasının üstü > küçük / öndeki şekil > arkadaki büyük şekil
+    const sc=(bd<=pr?-5e5:0)+(effBack(n)?2e5:0)+v.w*v.h/1e4+bd/1e3;
+    if(!best||sc<best.sc)best={id:n.id,side:bs,sc}}
+  return best?{id:best.id,side:best.side}:null;
+}
 function findMagnet(p,exclude){
   const R=40/view.z;let best=null;
   for(const n of doc.nodes){if(n.id===exclude||AR[n.shape]||!lyVis(n))continue;const v=vbox(n);
@@ -3748,9 +3763,9 @@ vp.addEventListener('pointerdown',e=>{
   const t=e.target;
   if(t.closest('.zoom,.keys,.sbar,.route-hint,.lockchip'))return;
   if(placeT&&!spaceDown){e.preventDefault();if(editing)endEdit();if(doc.locked){setPlace(null);lockMsg(true);return}const p=toWorld(e.clientX,e.clientY);drag={type:'place',p0:p,p1:p,sx:e.clientX,sy:e.clientY};capture(e);return}
-  if(route){e.preventDefault();e.stopPropagation();const p=toWorld(e.clientX,e.clientY),tg=findMagnet(p,route.from);
+  if(route){e.preventDefault();e.stopPropagation();const p=toWorld(e.clientX,e.clientY),tg=hitTarget(p,route.from);
     const now=Date.now(),L=route.last,dbl=L&&now-L.t<380&&Math.hypot(e.clientX-L.x,e.clientY-L.y)<8;route.last={t:now,x:e.clientX,y:e.clientY};
-    if(tg&&nearNode(tg.id,p)){finishRoute(tg);return}
+    if(tg){finishRoute(tg);return}
     if(dbl&&route.pts.length){finishRouteFree();return}
     const eg=t.closest('.edge'),ee=eg&&getE(eg.dataset.eid);
     if(ee&&ee.a!==route.from&&ee.b!==route.from&&ee.style!=='curve'&&!isEL(ee)){if(!route.snap)route.snap=snapshot();
@@ -3808,8 +3823,7 @@ vp.addEventListener('click',e=>{const a=e.target.closest('.lnk');if(a&&a.dataset
 let lastPtr=null;const ptrW=()=>lastPtr?toWorld(lastPtr[0],lastPtr[1]):null;
 let rulRaf=0;
 vp.addEventListener('pointermove',e=>{lastPtr=[e.clientX,e.clientY];if(!rulRaf)rulRaf=requestAnimationFrame(()=>{rulRaf=0;drawRulers()});
-  if(route&&!drag){route.cur=toWorld(e.clientX,e.clientY);route.shift=e.shiftKey;const tg=findMagnet(route.cur,route.from);
-    const nt=tg&&nearNode(tg.id,route.cur)?tg:null,chg=(nt&&nt.id)!==(route.target&&route.target.id);route.target=nt;if(chg)render();else renderOverlay();return}
+  if(route&&!drag){route.cur=toWorld(e.clientX,e.clientY);route.shift=e.shiftKey;const nt=hitTarget(route.cur,route.from),chg=(nt&&nt.id)!==(route.target&&route.target.id);route.target=nt;if(chg)render();else renderOverlay();return}
   if(!drag)return;
   if(drag.type==='place'){drag.p1=toWorld(e.clientX,e.clientY);renderOverlay();return}
   if(drag.type==='seg'){if(!drag.moved&&Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4)return;
@@ -3839,7 +3853,7 @@ vp.addEventListener('pointermove',e=>{lastPtr=[e.clientX,e.clientY];if(!rulRaf)r
     const n=get(drag.id);{const ar_=!!AR[n.shape],sn=ar_?(v=>SNAPG?Math.round(v/5)*5:Math.round(v*10)/10):snap10;n.w=Math.max(ar_?10:40,sn(drag.w0+dx));n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy))}render();return}
   if(drag.type==='conn'||drag.type==='rec'){drag.p=toWorld(e.clientX,e.clientY);
     if(drag.sp&&Math.hypot(e.clientX-drag.sp[0],e.clientY-drag.sp[1])>5)drag.moved=true;
-    drag.target=findMagnet(drag.p,drag.fixed);render();return}
+    drag.target=hitTarget(drag.p,drag.fixed);render();return}
   if(drag.type==='mq'){drag.p1=toWorld(e.clientX,e.clientY);
     const [x0,y0]=drag.p0,[x1,y1]=drag.p1,X0=Math.min(x0,x1),X1=Math.max(x0,x1),Y0=Math.min(y0,y1),Y1=Math.max(y0,y1);
     sel=new Set(drag.base);for(const n0 of doc.nodes){if(!lyVis(n0)||lyLock(n0))continue;const n=vbox(n0);if(n.x<X1&&n.x+n.w>X0&&n.y<Y1&&n.y+n.h>Y0)sel.add(n0.id)}sel=expandGroups(sel);selEdge=null;render()}

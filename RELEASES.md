@@ -2,6 +2,15 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.9.1 (1 Aralık 2026)
+- **Elle çizgi çizerken artık kendiliğinden bağlanmıyor.** Önceden imleç bir kutuya 40 px kadar yaklaşınca çizgi o kutunun bağlantı noktasına “zıplıyor”, tıklayınca da oraya bağlanıyordu. Artık:
+  - Çizginin önizlemesi her zaman imleci izliyor (seçili açı kuralıyla: 90° / 45°, Shift ile değişir).
+  - Bağlanacak bir yerin üstündeyken yalnız küçük bir **halka** o noktayı gösteriyor; çizgi oraya çekilmiyor.
+  - Bağlantı yalnız **tıklayınca** (sürükleyerek çiziyorsan bırakınca) ve imleç bir **noktanın / bağlantı noktasının üstündeyse, şeklin kenarındaysa** (en çok 8 ekran pikseli) ya da **şeklin içindeyse** oluyor. Biraz uzağa tıklamak bağlamak yerine köşe noktası ekliyor.
+  - Çizgiye başlarken de aynı kural geçerli: bir kutunun yakınından (ama kenarından değil) başlayan çizgi o kutudan değil, tıkladığın yerden başlıyor.
+  - Çizgi uçlarını sürükleyip başka kutuya taşırken de aynı kural geçerli.
+- Test: `tests/t310/line.js`.
+
 ## 2.9.0 (26 Kasım 2026)
 - **İçeri alınan resimlere opaklık ayarı.** Bir resim (JPG, PNG vb.) seçince biçim çubuğunda **Opaklık** sürgüsü çıkar (%5–%100, 5'er adım). Sürüklerken canlı görünür; bırakınca tek adımda geri alınır. Birden çok resim seçiliyse hepsine birlikte uygulanır. Ekranda, PNG / PDF / yazdırmada, SVG çıktısında ve yayınlanan sayfada görünür; `.wdf` dosyasına kaydedilir. Visio'ya resim zaten görüntü olarak gittiği için opaklık görüntüye işlenmiş olarak gider.
 - **Tablo hücresi resimleri** için de aynı sürgü çalışır: resimli hücreleri seçince Opaklık çıkar.

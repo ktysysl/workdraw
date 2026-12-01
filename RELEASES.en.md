@@ -3,6 +3,15 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.9.1 (1 December 2026)
+- **Drawing lines by hand no longer connects automatically.** Previously, when the cursor came within about 40 px of a box, the line jumped to that box's connection point and a click connected it there. Now:
+  - The line preview always follows the cursor (with the chosen angle rule: 90° / 45°, Shift switches).
+  - When the cursor is over a place it can connect to, only a small **ring** marks that point; the line is not pulled there.
+  - A connection is made only on **click** (or on release when dragging) and only when the cursor is **on a point / connection point, on the shape's edge** (within 8 screen pixels) or **inside the shape**. Clicking a little further away adds a corner point instead.
+  - The same rule applies when starting a line: a line started near a box (but not on its edge) starts where you clicked, not from the box.
+  - The same rule applies when dragging line ends onto another box.
+- Test: `tests/t310/line.js`.
+
 ## 2.9.0 (26 November 2026)
 - **Opacity for imported images.** Select an image (JPG, PNG, etc.) and an **Opacity** slider appears in the format bar (5–100 %, in steps of 5). It updates live while dragging and undoes in one step. With several images selected it applies to all of them. It shows on screen, in PNG / PDF / print, SVG export and the published page, and is saved in the `.wdf` file. Images already go to Visio as pictures, so the opacity is baked into the picture.
 - The same slider works for **table cell images**: select cells that have an image and Opacity appears.
