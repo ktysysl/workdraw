@@ -35,13 +35,20 @@ const [x2,y2]=await S(260+25/Z,540);await p.mouse.move(x2,y2,{steps:8});await p.
 chk('sürüklerken uzakta halka yok',!(await ring()));
 await p.mouse.up();await p.waitForTimeout(200);
 chk('25 px uzakta bırakınca C ye bağlanmaz',!(await E(()=>__t.doc.edges.some(e=>e.a==='C'||e.b==='C'))));
-// sürükle, D nin içine bırak → bağlanır
+// sürükle, D nin içine bırak → bağlanmaz (şeklin içi hedef değil)
 await p.waitForTimeout(500);
 [x,y]=await S(430,560);await p.mouse.move(x,y);await p.mouse.down();
 const [x3,y3]=await S(680,540);await p.mouse.move(x3,y3,{steps:8});await p.waitForTimeout(80);
-chk('şeklin içinde halka',await ring());
+chk('şeklin ortasında halka yok',!(await ring()));
 await p.mouse.up();await p.waitForTimeout(200);
-chk('içine bırakınca D ye bağlandı',await E(()=>__t.doc.edges.some(e=>e.a==='D'||e.b==='D')));
+chk('içine bırakınca D ye bağlanmaz',!(await E(()=>__t.doc.edges.some(e=>e.a==='D'||e.b==='D'))));
+// D nin üst kenarına bırak → bağlanır
+await p.waitForTimeout(500);
+[x,y]=await S(450,440);await p.mouse.move(x,y);await p.mouse.down();
+const [x7,y7]=await S(650,500+3/Z);await p.mouse.move(x7,y7,{steps:8});await p.waitForTimeout(80);
+chk('kenarda halka',await ring());
+await p.mouse.up();await p.waitForTimeout(200);
+chk('kenara bırakınca D ye bağlandı',await E(()=>__t.doc.edges.some(e=>e.a==='D'||e.b==='D')));
 // 3) başlangıç: A nın 15 px altından başla → A dan değil, serbest noktadan başlar
 await p.waitForTimeout(500);
 const ne=await E(()=>__t.doc.edges.length);
@@ -57,5 +64,17 @@ const pt=await E(()=>{const n=__t.doc.nodes.find(n=>n.shape==='pt');const v=n;re
 [x,y]=await S(1000,300);await p.mouse.click(x,y);await p.waitForTimeout(150);
 const [x6,y6]=await S(pt[0]+3/Z,pt[1]);await p.mouse.move(x6,y6,{steps:6});await p.waitForTimeout(80);await p.mouse.click(x6,y6);await p.waitForTimeout(200);
 chk('noktaya tıklayınca bağlandı',await E(id=>__t.doc.edges.filter(e=>e.a===id||e.b===id).length>=2,pt[2]));
-await p.keyboard.press('Escape');
+await p.keyboard.press('Escape');await p.keyboard.press('Escape');
+// 5) videodaki durum: büyük çerçevenin içinde dirsek koymak çerçeveye bağlamaz
+await E(()=>{const t=__t,d=t.doc;d.nodes.length=0;d.edges.length=0;d.nodes.push(t.mkNode({id:'F',shape:'rect',x:0,y:0,w:1000,mh:700,text:'',sw:3}),t.mkNode({id:'K',shape:'round',x:100,y:560,w:160,mh:80,text:'K'}),t.mkNode({id:'H',shape:'rect',x:600,y:100,w:200,mh:80,text:'H'}));t.sel=[];t.render();t.fit()});await p.waitForTimeout(300);
+await lineOn();const Z2=await z();
+[x,y]=await S(180,560);await p.mouse.click(x,y);await p.waitForTimeout(200);   // K nın üst kenarından başla
+[x,y]=await S(180,300);await p.mouse.move(x,y,{steps:5});await p.waitForTimeout(80);
+chk('çerçevenin içinde halka yok',!(await ring()));
+await p.mouse.click(x,y);await p.waitForTimeout(200);   // dirsek
+chk('dirsek çerçeveye bağlanmadı',await E(()=>__t.doc.edges.length)===0);
+[x,y]=await S(600-3/Z2,300);await p.mouse.move(x,y,{steps:5});await p.waitForTimeout(80);
+[x,y]=await S(600-3/Z2,140);await p.mouse.move(x,y,{steps:5});await p.waitForTimeout(80);
+await p.mouse.click(x,y);await p.waitForTimeout(200);
+chk('H nin kenarına tıklayınca K→H bağlandı',await E(()=>__t.doc.edges.some(e=>(e.a==='K'&&e.b==='H')||(e.a==='H'&&e.b==='K'))),await E(()=>__t.doc.edges.map(e=>e.a+'>'+e.b)));
 console.log('hata',errs);await b.close();process.exit(bad||errs.length?1:0)})();

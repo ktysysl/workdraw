@@ -3733,8 +3733,8 @@ L.addEventListener('paste',e=>{if(!editing||plainOK)return;e.preventDefault();do
 }
 
 /* ---------- işaretçi ---------- */
-// çizgi hedefi: yalnız imleç bir noktanın / bağlantı noktasının üstündeyse, şeklin kenarındaysa
-// (en çok 8 ekran pikseli) ya da şeklin içindeyse. Uzaktaki şekillere kendiliğinden yapışmaz.
+// çizgi hedefi: yalnız imleç bir noktanın / bağlantı noktasının üstündeyse ya da şeklin kenarındaysa
+// (içeride ya da dışarıda en çok 8 ekran pikseli). Şeklin içi ve uzaktaki şekiller hedef olmaz.
 function hitTarget(p,exclude){
   const m=8/view.z,pr=10/view.z;let best=null;
   for(const n of doc.nodes){if(n.id===exclude||AR[n.shape]||!lyVis(n))continue;const v=vbox(n);
@@ -3743,6 +3743,9 @@ function hitTarget(p,exclude){
     if(p[0]<v.x-m||p[0]>v.x+v.w+m||p[1]<v.y-m||p[1]>v.y+v.h+m)continue;
     let bs=null,bd=1e9;for(const sd of sidesFor(n)){const a=anchor(n,sd),d=Math.hypot(a[0]-p[0],a[1]-p[1]);if(d<bd){bd=d;bs=sd}}
     if(bs==null)continue;
+    // şeklin içi sayılmaz (büyük çerçevelerin içinde köşe koyarken yapışmasın): yalnız kenar bandı ya da bağlantı noktası
+    const inside=p[0]>=v.x&&p[0]<=v.x+v.w&&p[1]>=v.y&&p[1]<=v.y+v.h,de=inside?Math.min(p[0]-v.x,v.x+v.w-p[0],p[1]-v.y,v.y+v.h-p[1]):0;
+    if(de>m&&bd>pr)continue;
     // öncelik: bağlantı noktasının üstü > küçük / öndeki şekil > arkadaki büyük şekil
     const sc=(bd<=pr?-5e5:0)+(effBack(n)?2e5:0)+v.w*v.h/1e4+bd/1e3;
     if(!best||sc<best.sc)best={id:n.id,side:bs,sc}}

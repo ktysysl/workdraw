@@ -3,6 +3,10 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.9.2 (1 December 2026)
+- **Placing a bend no longer connects the line to a surrounding frame.** In 2.9.1 a click *inside* a shape also counted as a connection, so clicking inside a large frame (container box) to place a bend connected the line to that frame. A shape's interior is no longer a target: a line connects only when you click a **point / connection point** or the shape's **edge** (within 8 screen pixels, inside or outside). Clicking anywhere else places a bend (corner point).
+- Test: `tests/t310/line.js` (bend-inside-a-frame case added).
+
 ## 2.9.1 (1 December 2026)
 - **Drawing lines by hand no longer connects automatically.** Previously, when the cursor came within about 40 px of a box, the line jumped to that box's connection point and a click connected it there. Now:
   - The line preview always follows the cursor (with the chosen angle rule: 90° / 45°, Shift switches).

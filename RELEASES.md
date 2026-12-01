@@ -2,6 +2,10 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.9.2 (1 Aralık 2026)
+- **Dirsek koyarken çizgi artık çevreleyen çerçeveye bağlanmıyor.** 2.9.1'de şeklin *içine* tıklamak da bağlantı sayılıyordu; büyük bir çerçevenin (kapsayıcı kutunun) içinde dirsek koymak için tıklayınca çizgi o çerçeveye bağlanıyordu. Artık şeklin içi hedef değil: çizgi yalnız bir **noktaya / bağlantı noktasına** ya da şeklin **kenarına** (içeriden ya da dışarıdan en çok 8 ekran pikseli) tıklayınca bağlanıyor. Başka her yere tıklamak dirsek (köşe noktası) koyuyor.
+- Test: `tests/t310/line.js` (çerçeve içinde dirsek senaryosu eklendi).
+
 ## 2.9.1 (1 Aralık 2026)
 - **Elle çizgi çizerken artık kendiliğinden bağlanmıyor.** Önceden imleç bir kutuya 40 px kadar yaklaşınca çizgi o kutunun bağlantı noktasına “zıplıyor”, tıklayınca da oraya bağlanıyordu. Artık:
   - Çizginin önizlemesi her zaman imleci izliyor (seçili açı kuralıyla: 90° / 45°, Shift ile değişir).
