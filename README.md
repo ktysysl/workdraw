@@ -1,6 +1,6 @@
 # WorkDraw
 
-**English** · [Türkçe](#türkçe)
+**English** · [Türkçe](#türkçe) · [**Download / İndir (Windows)**](https://github.com/ktysysl/workdraw/releases/latest)
 
 A diagram, system-tree and technical drawing board. It ships as an Electron app for Windows (`.exe` installer; project files use the `.wdf` extension) and the very same app also runs in a browser as a single HTML file.
 
@@ -30,7 +30,7 @@ npm install
 npx electron-builder --win nsis --x64
 ```
 
-The output is `dist/WorkDraw-Setup-<version>.exe` (the installer follows the system language: Turkish or English). Ready-made installers are published in the public [downloads repository](https://github.com/ktysysl/workdraw-app/releases); this repository holds the source and is private.
+The output is `dist/WorkDraw-Setup-<version>.exe` (the installer follows the system language: Turkish or English). Ready-made installers are on the [Releases page](https://github.com/ktysysl/workdraw/releases/latest).
 
 ## Source and build chain
 
@@ -78,7 +78,7 @@ npm install
 npx electron-builder --win nsis --x64
 ```
 
-Çıktı `dist/WorkDraw-Setup-<sürüm>.exe` olur. Hazır kurulum dosyaları herkese açık [indirme deposunda](https://github.com/ktysysl/workdraw-app/releases) yayınlanır; bu depo kaynak kodu tutar ve özeldir.
+Çıktı `dist/WorkDraw-Setup-<sürüm>.exe` olur. Hazır kurulum dosyaları [Releases sayfasında](https://github.com/ktysysl/workdraw/releases/latest).
 
 ## Kaynak ve derleme zinciri
 
