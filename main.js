@@ -45,7 +45,21 @@ const L = () => STR[lang] || STR.en;
 
 const fileFromArgs = (argv) => argv.slice(1).find((a) => /\.(wdf|cbs|json)$/i.test(a) && fs.existsSync(a));
 
+// Dosyaların bilinen son değişiklik zamanı: otomatik kayıt, başka yerde değişmiş dosyanın üzerine yazmaz
+const MT_FILE = () => path.join(app.getPath('userData'), 'file-times.json');
+let mtimes = null;
+function mtGet() { if (!mtimes) { try { mtimes = JSON.parse(fs.readFileSync(MT_FILE(), 'utf8')) || {}; } catch (_) { mtimes = {}; } } return mtimes; }
+function mtSet(p, t) {
+  try {
+    const m = mtGet(); delete m[p]; m[p] = t || fs.statSync(p).mtimeMs;
+    const k = Object.keys(m); for (const x of k.slice(0, Math.max(0, k.length - 200))) delete m[x];
+    fs.writeFileSync(MT_FILE(), JSON.stringify(m), 'utf8');
+  } catch (_) {}
+}
+
+const readMt = {}; // okunan dosyanın zamanı; program projeyi gerçekten açınca geçerli olur ('file-loaded')
 function readProjectFile(p) {
+  try { readMt[p] = fs.statSync(p).mtimeMs; } catch (_) {}
   return { text: fs.readFileSync(p, 'utf8'), name: path.basename(p), path: p };
 }
 
@@ -166,7 +180,20 @@ ipcMain.on('set-state', (_e, s) => {
   if (closeAfterSave && !anyDirty()) { closeAfterSave = false; forceClose = true; win.close(); }
 });
 
-ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
+ipcMain.handle('save-project', async (_e, { text, path: p, defaultName, quiet }) => {
+  if (quiet) { // otomatik kayıt: pencere açmaz, hata olursa nedenini döndürür
+    if (!p || !/\.wdf$/i.test(p)) return { error: 'err' };
+    const tmp = p + '.auto.tmp';
+    try {
+      if (!fs.existsSync(p)) return { error: 'missing' };
+      const known = mtGet()[p];
+      if (known != null && Math.abs(fs.statSync(p).mtimeMs - known) > 2) return { error: 'changed' };
+      fs.writeFileSync(tmp, text, 'utf8');
+      fs.renameSync(tmp, p);
+      mtSet(p);
+      return { path: p };
+    } catch (e) { try { fs.unlinkSync(tmp); } catch (_) {} return { error: 'err' }; }
+  }
   let target = p;
   if (!target) {
     const r = await dialog.showSaveDialog(win, {
@@ -184,6 +211,7 @@ ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
   try {
     fs.writeFileSync(target + '.tmp', text, 'utf8');
     fs.renameSync(target + '.tmp', target);
+    mtSet(target);
     app.addRecentDocument(target);
     return { path: target, converted };
   } catch (e) {
@@ -192,6 +220,8 @@ ipcMain.handle('save-project', async (_e, { text, path: p, defaultName }) => {
     return null;
   }
 });
+
+ipcMain.on('file-loaded', (_e, p) => { if (readMt[p]) { mtSet(p, readMt[p]); delete readMt[p]; } });
 
 ipcMain.handle('open-project', async () => {
   if (!askDiscard()) return null;

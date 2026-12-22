@@ -2,6 +2,19 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.11.0 (22 Aralık 2026)
+- **Kalabalık projelerde takılma giderildi.** Binlerce öğeli gerçek bir Visio çizimiyle (yaklaşık 6.700 öğe, 2.500 çizgi) ekran kartsız test ortamında ölçüldü:
+  - Kutuya tıklayıp seçmek 9–15 kat, fareyle üzerinde gezinmek 2–6 kat, sürüklemek 2–3,5 kat, kaydırmak 1,5–3,5 kat hızlandı.
+  - **Neden yavaştı:** her kutu, görünmese bile dört bağlantı noktası, boyutlandırma tutamacı ve bağlantı simgesiyle birlikte çiziliyordu; ekran dışındaki kutular da her karede işleniyor, sürüklerken bütün çizim baştan hesaplanıyordu.
+  - Artık 400'den çok öğesi olan tablolarda ekran dışındakiler çizilmiyor, bağlantı noktaları yalnız üzerine gelince çiziliyor, sürüklerken yalnız taşınan öğeler ve onlara değen çizgiler yeniden hesaplanıyor. Görüntü değişmedi.
+- **Shift + fare tekerleği** sayfayı sağa / sola kaydırıyor.
+- **Otomatik kaydetme** (Windows sürümü): dosyası olan projeler, değişiklikten yaklaşık 10 saniye sonra ve pencereden çıkınca kendiliğinden `.wdf` dosyasına kaydediliyor.
+  - Başlangıçta açık; *Dosya → Otomatik kaydet* ile kapatılıyor, seçim hatırlanıyor. Durum sekme şeridinin sağında yazıyor (“Kaydedildi 14:32”).
+  - Hiç kaydedilmemiş projede pencere açmıyor: önce bir kez Ctrl+S gerekiyor. Eski `.cbs` / `.json` projeleri de ilk elle kayıttan sonra kapsama giriyor.
+  - Dosya başka bir yerde değişmişse ya da yerinde yoksa üzerine yazmıyor, durup haber veriyor.
+- Patch panel etiket sayfasındaki değişiklikler de artık “kaydedilmedi” sayılıyor.
+- Test: `tests/t330/perf.js`, `tests/t330/autosave.js`.
+
 ## 2.10.0 (22 Aralık 2026)
 - **Büyük Visio çizimleri artık karışmadan, Visio'daki yerleşimiyle açılıyor.**
   - **Neden karışıyordu:** içe aktarma 20 px'ten küçük her kutuyu 20 px'e büyütüyor, sığmayan yazı da kutuyu uzatıyordu. Sık yerleşimli çizimlerde kutular birbirinin üstüne biniyordu. Artık kutular Visio'daki gerçek boyutunda kalıyor; yazı sığmazsa kutu büyümüyor, yazı biraz küçülüyor.

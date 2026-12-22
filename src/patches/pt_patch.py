@@ -22,12 +22,13 @@ body{display:flex;flex-direction:column}
 #ptNew{flex:none;width:28px;height:28px;margin-bottom:3px;border:0;border-radius:7px;background:none;color:var(--mute);font-size:19px;line-height:1;cursor:pointer}
 #ptNew:hover{background:var(--panel-2);color:var(--ink)}
 .ptd-r{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ptd-r3{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px}
+#asSt{margin-left:auto;align-self:center;flex:none;font-size:12px;color:var(--mute);white-space:nowrap;padding:0 4px}#asSt.w{color:var(--danger);font-weight:600}
 @media print{#ptabs{display:none}}
 """
     rep("#rotMenu{min-width:200px}", "#rotMenu{min-width:200px}" + CSS)
 
     # ---------- HTML ----------
-    STRIP = """<div id="ptabs" role="tablist" aria-label="Açık projeler"><div id="ptList"></div><button id="ptNew" title="Yeni proje" aria-label="Yeni proje">+</button></div>
+    STRIP = """<div id="ptabs" role="tablist" aria-label="Açık projeler"><div id="ptList"></div><button id="ptNew" title="Yeni proje" aria-label="Yeni proje">+</button><span id="asSt" aria-live="off" hidden></span></div>
 """
     rep('<div id="app">', STRIP + '<div id="app">')
     DLG = """<div class="modal" id="ptDlg" hidden><div role="dialog" aria-modal="true" aria-labelledby="ptT" class="wad">
@@ -92,7 +93,7 @@ const psName=s=>((s===psCur?proj:s.proj)||{}).title||'Adsız proje';
 const psAny=()=>PS.some(s=>s===psCur?dirty:s.dirty);
 const psFind=p=>p?PS.find(s=>(s===psCur?filePath:s.filePath)===p)||null:null;
 function psViewCenter(){const r=vp.getBoundingClientRect();return toWorld(r.left+r.width/2,r.top+r.height/2)}
-function psSync(){if(psCur)renderPT();if(host)host.setState({dirty,any:psAny(),filePath,title:proj&&proj.title})}
+function psSync(){if(psCur){renderPT();asNote()}if(host)host.setState({dirty,any:psAny(),filePath,title:proj&&proj.title})}
 function renderPT(){
   const L=$('#ptList');if(!L)return;
   L.innerHTML=PS.map(s=>{const cur=s===psCur,d=cur?dirty:s.dirty,fp=cur?filePath:s.filePath;

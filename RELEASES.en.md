@@ -3,6 +3,19 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.11.0 (22 December 2026)
+- **Crowded projects no longer stutter.** Measured with a real Visio drawing (about 6,700 items, 2,500 lines) in a test environment without a graphics card:
+  - Clicking to select a box is 9–15× faster, hovering 2–6×, dragging 2–3.5×, scrolling 1.5–3.5×.
+  - **Why it was slow:** every box was drawn together with four connection points, a resize handle and a link icon even when none of them was visible; off-screen boxes were processed in every frame, and dragging recalculated the whole drawing.
+  - On boards with more than 400 items, off-screen items are now skipped, connection points are drawn only on hover, and dragging recalculates only the moved items and the lines they touch. The drawing looks the same.
+- **Shift + mouse wheel** scrolls the page left / right.
+- **Autosave** (Windows edition): projects that have a file are saved to their `.wdf` about 10 seconds after a change and when you leave the window.
+  - On by default; turn it off with *File → Autosave*, the choice is remembered. The status is shown at the right end of the tab strip (“Saved 14:32”).
+  - It never opens a dialog for a project that has not been saved yet: press Ctrl+S once first. Old `.cbs` / `.json` projects are covered after their first manual save.
+  - If the file was changed elsewhere or is missing, it does not overwrite it; it stops and tells you.
+- Changes on the patch panel label page now also count as unsaved.
+- Tests: `tests/t330/perf.js`, `tests/t330/autosave.js`.
+
 ## 2.10.0 (22 December 2026)
 - **Large Visio drawings now open with their Visio layout instead of a tangle.**
   - **Why it happened:** the import enlarged every box smaller than 20 px to 20 px, and text that did not fit stretched the box. In dense drawings the boxes ended up on top of each other. Boxes now keep their real Visio size; if text does not fit, the text shrinks slightly instead of the box growing.

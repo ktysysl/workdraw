@@ -2874,3 +2874,15 @@ Seçili hücrelere resim ekle	Add an image to the selected cells
 Opaklık	Opacity
 Resmin opaklığı (saydamlık)	Image opacity (transparency)
 Üst çizgiler	Top lines
+Otomatik kaydet	Autosave
+✓ Otomatik kaydet	✓ Autosave
+Otomatik kayıt kapalı	Autosave off
+Otomatik kayıt durdu	Autosave stopped
+Otomatik kayıt açık	Autosave on
+Dosya WorkDraw dışında değişmiş: otomatik kaydetme bu projede durdu. Ctrl+S üzerine yazar, Farklı kaydet ayrı dosya açar	The file was changed outside WorkDraw: autosave stopped for this project. Ctrl+S overwrites it, Save as creates a separate file
+Dosya yerinde bulunamadı: otomatik kaydetme bu projede durdu. Ctrl+S ile yeniden kaydet	The file is no longer there: autosave stopped for this project. Press Ctrl+S to save it again
+Otomatik kaydedilemedi: dosyaya yazılamıyor. Ctrl+S ile dene veya Farklı kaydet	Autosave failed: the file cannot be written. Try Ctrl+S or Save as
+Otomatik kaydetme açık: dosyası olan projeler değişiklikten birkaç saniye sonra kendiliğinden kaydedilir	Autosave on: projects that have a file are saved a few seconds after each change
+Otomatik kaydetme kapalı	Autosave off
++ tekerlek	+ wheel
+Sayfayı sağa / sola kaydır	Scroll the page left / right

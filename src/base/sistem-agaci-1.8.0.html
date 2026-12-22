@@ -599,6 +599,11 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
 .node.sh-ar_oda .rz{pointer-events:auto}
 .node.ar .lnk{display:none!important}
 .node.tiny::before{content:"";position:absolute;inset:-7px}
+/* 2.11.0: kalabalık tablolar. Görünmeyen parçalar (bağlantı noktaları, ekran dışındaki öğeler) çizime hiç girmez */
+#vp.hv .port{display:none;transition:none}
+#vp.hv .node:hover>.port,#vp.hv .node.sel>.port,#vp.hv .node.magnet>.port,#vp.hv .port.brp{display:block}
+#vp.hv .node.sh-pt:not(.jn):not(.sel):not(:hover)::before{display:none}
+#vp.hv .cull{display:none!important}
 .node.lyl{pointer-events:none!important}
 .node.lyl .port,.node.lyl .rz,.node.lyl .addb{display:none!important}
 .edge.lyl .hit{pointer-events:none}
@@ -821,6 +826,7 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
         <dt>Çizgiye tekrar tıkla</dt><dd>Ok yönü: İleri → Geri → Oksuz (<kbd>R</kbd>)</dd>
         <dt><kbd>L</kbd> / Çizgi</dt><dd>Çizgi aracını aç / kapat: istediğin yerden çiz</dd>
         <dt><kbd>Ctrl</kbd>+<kbd>L</kbd></dt><dd>Seçileni kilitle / kilidi aç</dd>
+        <dt><kbd>Shift</kbd> + tekerlek</dt><dd>Sayfayı sağa / sola kaydır</dd>
         <dt><kbd>Del</kbd></dt><dd>Kutu veya çizgiyi sil</dd>
         <dt><kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>]</kbd></dt><dd>Arkaya gönder / öne getir</dd>
         <dt><kbd>Ctrl</kbd>+<kbd>G</kbd></dt><dd>Seçilenleri grupla (birlikte seçilir ve taşınır) · <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd>: grubu çöz</dd>
@@ -1034,7 +1040,8 @@ kbd{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;border:1p
 
 <script>
 (()=>{
-const $=s=>document.querySelector(s);
+// kimlikle arama binlerce öğeli sayfada pahalı: bulunan öğe saklanır, sayfadan çıkmışsa yeniden aranır
+const idEl=new Map(),$=s=>{const c=idEl.get(s);if(c&&c.isConnected)return c;const e=document.querySelector(s);if(e&&/^#[\w-]+$/.test(s))idEl.set(s,e);return e};
 const vp=$('#vp'), world=$('#world'), nodesL=$('#nodes'), nodesB=$('#nodesBack'), edgesSvg=$('#edges'), over=$('#overlay'), uiL=$('#ui');
 const APP_VERSION='1.8.0';
 const LIB={
@@ -1214,7 +1221,7 @@ const SYM_ICONS={"nswitch": "<svg width=\"40\" height=\"26\" viewBox=\"0 0 40 26
 const BC_SYMS=['bnc','xlr','patch','patchsym','rack','router','monitor','camera'],IT_SYMS=['nswitch','server','pc','rackcab','it_user','it_users','it_laptop','monitor','it_printer','it_phone','it_mobile','it_tablet','it_ap','it_router','it_firewall','it_cloud','it_db','it_nas','it_ipcam','it_modem'];
 const EL_SYMS=['el_grid','el_fuse','el_mcb','el_rcd','el_switch','el_relay','el_panel','el_meter','el_outlet','el_outlet2','el_strip','el_plug','el_lightsw','el_lightsw2','el_bulb','el_lamp','el_spot','el_led','el_fan','el_ups','el_pdu','el_battery','el_gen','el_motor','el_trafo','el_solar','el_jbox','el_ground'];
 const SYMS=[...new Set([...BC_SYMS,...IT_SYMS,...EL_SYMS])];
-const isSym=n=>!!n&&SYMS.includes(n.shape);
+let symSet=null,symSetN=-1;const isSym=n=>{if(!n)return false;if(symSetN!==SYMS.length){symSet=new Set(SYMS);symSetN=SYMS.length}return symSet.has(n.shape)};
 const SYM_L={bnc:'BNC',xlr:'XLR',patch:'Patch panel',patchsym:'Patch noktası',rack:'Rack cihaz',router:'Router',monitor:'Monitör',camera:'Kamera',nswitch:'Network switch',server:'Server',pc:'PC',rackcab:'Rack kabin'};
 const SYMDEF={
   bnc:{w:56,text:'BNC',fill:'none',stroke:'#1c2230',sw:1.4,fs:12},
@@ -1880,7 +1887,7 @@ const lyVis=n=>lyOf(n).vis!==false,lyLock=n=>!!lyOf(n).lock,lyOp=n=>{const o=lyO
 const effBack=n=>!!n.back||!!lyOf(n).back;
 const isFL=n=>!!n&&lyLock(n);   // kilitli katman: tıklanamaz, düzenlenemez
 const lyIdx=n=>LYS().findIndex(l=>l.id===lyId(n));
-const lyOrd=list=>list.map((n,i)=>[n,i]).sort((a,b)=>lyIdx(a[0])-lyIdx(b[0])||a[1]-b[1]).map(x=>x[0]);
+const lyOrd=list=>LYS().length<2?list.slice():list.map((n,i)=>[n,i]).sort((a,b)=>lyIdx(a[0])-lyIdx(b[0])||a[1]-b[1]).map(x=>x[0]);
 const eLy=e=>{const L=LYS();let l=L.find(x=>x.id===e.ly);if(!l){const A=get(e.a);l=A?lyOf(A):L[0]}return l};
 const eVis=e=>{const A=get(e.a),B=get(e.b);return eLy(e).vis!==false&&(!A||A.shape==='pt'||lyVis(A))&&(!B||B.shape==='pt'||lyVis(B))};
 // serbest çizgi (uçları pt olan çizgiler ve bunlara bağlı pt'ler): birlikte katman değiştirir
@@ -1974,15 +1981,15 @@ function initLayers(){const P=$('#lyP');
   let on=false;try{on=localStorage.getItem('wd-ly')==='1'}catch(_){}if(on)openLayers()}
 const mkNodeL=o=>lyAssign(mkNode(o));
 function lyGroups(list){const out=[];for(const n of lyOrd(list)){const l=lyOf(n),op=l.op==null?1:l.op,key=op<1?l.id:'',last=out[out.length-1];if(last&&last.key===key)last.items.push(n);else out.push({key,op,items:[n]})}return out}
-function placeLy(list,cont,withE){const want=[],L=LYS(),multi=!!withE&&L.length>1,ord=lyOrd(list);
+function placeLy(list,cont,withE){const kids=[...cont.children].filter(x=>x.classList.contains('lyw')||x.classList.contains('lye')),want=[],L=LYS(),multi=!!withE&&L.length>1,ord=lyOrd(list),by=new Map();for(const n of ord){const k=lyId(n);by.has(k)?by.get(k).push(n):by.set(k,[n])}
   for(const l of L){
-    if(multi){let s=cont.querySelector(':scope>svg.lye[data-ly="'+l.id+'"]');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','lye');s.setAttribute('data-ly',l.id)}want.push(s)}
-    const items=ord.filter(n=>lyId(n)===l.id);if(!items.length)continue;const op=l.op==null?1:l.op;
+    if(multi){let s=kids.find(x=>x.tagName==='svg'&&x.getAttribute('data-ly')===l.id);if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','lye');s.setAttribute('data-ly',l.id)}want.push(s)}
+    const items=by.get(l.id);if(!items)continue;const op=l.op==null?1:l.op;
     if(op>=1){for(const n of items)want.push(nodeEls.get(n.id))}
-    else{const wid='w-'+l.id;let w=cont.querySelector(':scope>.lyw[data-w="'+wid+'"]');if(!w){w=document.createElement('div');w.className='lyw';w.dataset.w=wid}
+    else{const wid='w-'+l.id;let w=kids.find(x=>x.tagName==='DIV'&&x.dataset.w===wid);if(!w){w=document.createElement('div');w.className='lyw';w.dataset.w=wid}
       w.style.opacity=op;items.forEach((n,i)=>{const el=nodeEls.get(n.id);if(w.children[i]!==el)w.insertBefore(el,w.children[i]||null)});want.push(w)}}
   want.forEach((el,i)=>{if(cont.children[i]!==el)cont.insertBefore(el,cont.children[i]||null)});
-  for(const w of [...cont.querySelectorAll(':scope>.lyw,:scope>svg.lye')])if(!want.includes(w))w.remove()}
+  for(const w of [...cont.children])if((w.classList.contains('lyw')||w.classList.contains('lye'))&&!want.includes(w))w.remove()}
 const bgNow=()=>{const c=doc&&doc.bg&&doc.bg.c;return c||(BGX?'#ffffff':'var(--bg)')};let BGX=false;
 
 // ---- 1.8.0: biçim çubuğu alanları (şalter · mimari ölçü · elektrik yükü) ----
@@ -2403,11 +2410,21 @@ function segX(a,b,c,d){
   const La=Math.hypot(r[0],r[1]),Lc=Math.hypot(q[0],q[1]),ea=4/La,ec=4/Lc;
   if(t<=ea||t>=1-ea||u<=ec||u>=1-ec)return null;return t*La;
 }
-function computeHops(){
-  if(!hopsOn())return null;const rule=hopRule();
-  const G=[];for(const e of doc.edges){const g=edgeGeom(e,null);if(g&&g.pts){const X=g.pts.map(p=>p[0]),Y=g.pts.map(p=>p[1]);G.push({e,P:g.pts,x0:Math.min(...X),x1:Math.max(...X),y0:Math.min(...Y),y1:Math.max(...Y)})}}
-  const map=new Map();
+// son hesap saklanır: çizgi listesi aynıysa yalnız yeri değişen çizgilerle bunlara değenler yeniden hesaplanır
+let hopC=null;
+// sürüklerken: taşınan öğeye bağlı olmayan çizginin biçimi değişmez
+const eStill=(e,only)=>!only.has(e.a)&&!only.has(e.b)&&!(drag&&drag.wstart&&drag.wstart.has(e.id));
+function computeHops(only){
+  if(!hopsOn())return null;const rule=hopRule(),was=only&&hopC&&hopC.doc===doc&&hopC.G.length===doc.edges.length?hopC.G:null;
+  const G=[];for(const [ei,e] of doc.edges.entries()){if(was&&was[ei].id===e.id&&eStill(e,only)){G.push({...was[ei],e});continue}const g=edgeGeom(e,null);if(g&&g.pts){const X=g.pts.map(p=>p[0]),Y=g.pts.map(p=>p[1]);G.push({e,P:g.pts,x0:Math.min(...X),x1:Math.max(...X),y0:Math.min(...Y),y1:Math.max(...Y)})}}
+  const map=new Map();let todo=null;
+  for(const g of G)if(!g.k)g.k=g.P.join(';');
+  if(hopC&&hopC.doc===doc&&hopC.rule===rule&&hopC.G.length===G.length&&hopC.G.every((q,i)=>q.id===G[i].e.id)){
+    const ch=[];G.forEach((g,i)=>{const o=hopC.G[i];if(o.k!==g.k){ch.push(o,g)}});
+    if(ch.length<G.length/3)todo=g=>ch.some(q=>q.x0<=g.x1&&q.x1>=g.x0&&q.y0<=g.y1&&q.y1>=g.y0)}
+  const old=hopC&&hopC.map;hopC={doc,rule,map,G:G.map(g=>({id:g.e.id,P:g.P,k:g.k,x0:g.x0,x1:g.x1,y0:g.y0,y1:g.y1}))};
   for(let i=0;i<G.length;i++){const gi=G[i],P=gi.P,segs=[];let any=false;
+    if(todo&&!todo(gi)){const o=old.get(gi.e.id);if(o)map.set(gi.e.id,o);continue}
     const near=[];for(let j=0;j<G.length;j++){const q=G[j];if(j!==i&&q.x0<=gi.x1&&q.x1>=gi.x0&&q.y0<=gi.y1&&q.y1>=gi.y0)near.push(j)}
     for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],hs=[];
       const hA=Math.abs(a[1]-b[1])<.5,vA=Math.abs(a[0]-b[0])<.5;
@@ -2424,7 +2441,7 @@ function computeHops(){
 const projLite=()=>{const {assets,...rest}=proj;return rest};
 const snapshot=()=>{if(doc)doc.view={...view};return JSON.stringify(projLite())};
 function pushHist(s){past.push(s||snapshot());if(past.length>150)past.shift();future=[];persist();if(!dirty)markDirty(true)}
-let saveT;function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{if(doc)doc.view={...view};localStorage.setItem(KEY,JSON.stringify(projLite()));if(window.cbs)localStorage.setItem(KEY+'-meta',JSON.stringify({filePath,dirty}))}catch(e){}},250)}
+let saveT,chgT=0;function persist(){chgT=Date.now();clearTimeout(saveT);saveT=setTimeout(()=>{try{if(doc)doc.view={...view};localStorage.setItem(KEY,JSON.stringify(projLite()));if(window.cbs)localStorage.setItem(KEY+'-meta',JSON.stringify({filePath,dirty}))}catch(e){}},hvOn()?1200:250)}
 function restore(s){tagForce=true;const curId=doc&&doc.id,keep=proj.assets;proj=JSON.parse(s);proj.assets=keep||{};doc=boardById(curId)||boardById(proj.active)||proj.boards[0];proj.active=doc.id;sel.clear();selEdge=null;editing=null;
   navStack=navStack.filter(boardById);$('#title').value=proj.title||'';render();renderTabs();persist()}
 const boardById=id=>proj.boards.find(b=>b.id===id);
@@ -2457,13 +2474,16 @@ function nodeEl(n){
 }
 function render(){
   const fset=S.hits.length?new Set(S.hits.filter(h=>h.b===doc.id).map(h=>h.n)):null,fcur=S.i>=0&&S.hits[S.i]?S.hits[S.i].n:null;
-  const seen=new Set(),same=new Set(),deg=new Map();for(const e of doc.edges){deg.set(e.a,(deg.get(e.a)||0)+1);deg.set(e.b,(deg.get(e.b)||0)+1)}
+  const hv=hvOn();
+  // sürüklerken yalnız taşınan öğeler ele alınır; ilk karede ve bırakınca tam çizim yapılır
+  const only=hv&&drag&&drag.type==='move'&&drag.moved&&drag.full===doc?new Set([...drag.start.keys(),drag.cab,drag.cab0]):null;if(drag&&drag.type==='move'&&drag.moved){drag.full=doc;drag.cab0=drag.cab}
+  const seen=new Set(),same=new Set(),deg=new Map();if(!only)for(const e of doc.edges){deg.set(e.a,(deg.get(e.a)||0)+1);deg.set(e.b,(deg.get(e.b)||0)+1)}
   doc.nodes.forEach((n,i)=>{
-    seen.add(n.id);const el=nodeEl(n);
+    seen.add(n.id);if(only&&!only.has(n.id)){same.add(n.id);return}const el=nodeEl(n);
     const cls='node sh-'+n.shape+(sel.has(n.id)?' sel':'')+(sel.size===1&&sel.has(n.id)?' solo':'')+(editing===n.id?' editing':'')+((drag&&drag.target&&drag.target.id===n.id)||(route&&route.target&&route.target.id===n.id)?' magnet':'')+(fset&&fset.has(n.id)?' found':'')+(fcur===n.id?' fcur':'')+(drag&&drag.cab===n.id?' magnet':'')+(isL(n)?' locked':'')+(n.lock&&!doc.locked?' lockn':'')+(n.shape==='pt'&&(deg.get(n.id)||0)>=3?' jn':'')+(AR[n.shape]?' ar':'')+(lyLock(n)?' lyl':'')+(n.shape!=='pt'&&(n.w<64||(n.mh||n.h)<36)?' tiny':'');
     // Visio'dan gelen sabit kutular ve serbest uçlar: değişmediyse yeniden çizilmez
-    const kk=(n.fz||n.shape==='pt')&&!n.link&&editing!==n.id&&(deg.get(n.id)||0)<(n.shape==='pt'?3:1e9)?cls+'|'+(lyVis(n)?1:0)+(n.imgId&&proj.assets[n.imgId]?1:0)+'|'+JSON.stringify(n):null;
-    if(kk&&el.__k===kk){same.add(n.id);return}el.__k=kk;el.className=cls;
+    const kk=(n.fz||n.shape==='pt'||(hv&&n.shape!=='table'))&&!n.link&&editing!==n.id&&(deg.get(n.id)||0)<(n.shape==='pt'?3:1e9)?cls+'|'+(lyVis(n)?1:0)+(n.imgId&&proj.assets[n.imgId]?1:0)+'|'+fontEp+'|'+(isSym(n)?symKey(n):'')+JSON.stringify(n):null;
+    if(kk&&el.__k===kk){same.add(n.id);return}el.__k=kk;el.className=cls;el.__c=false;
     el.style.display=lyVis(n)?'':'none';
     if(n.shape==='pt'&&(deg.get(n.id)||0)>=3){const j=jnInfo(n);if(j){el.style.setProperty('--jc',j.c);el.style.setProperty('--jr',j.r+'px')}}
     el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.width=n.w+'px';el.style.minHeight=n.mh+'px';el.style.height=n.fz?n.mh+'px':'';el.classList.toggle('tiny',!!n.fz&&Math.min(n.w,n.mh)<26);{const r=rotOf(n);el.style.transform=r?`rotate(${r}deg)`:'';el.classList.toggle('rot',!!r)}
@@ -2490,7 +2510,7 @@ function render(){
     }
   });
   const place=(list,cont)=>list.forEach((n,i)=>{const el=nodeEls.get(n.id);if(cont.children[i]!==el)cont.insertBefore(el,cont.children[i]||null)});
-  placeLy(doc.nodes.filter(effBack),nodesB);placeLy(doc.nodes.filter(n=>!effBack(n)),nodesL,true);
+  if(!only){placeLy(doc.nodes.filter(effBack),nodesB);placeLy(doc.nodes.filter(n=>!effBack(n)),nodesL,true)}
   for(const [id,el] of nodeEls)if(!seen.has(id)){el.remove();nodeEls.delete(id)}
   for(const n of doc.nodes)n.h=n.fz?n.mh:same.has(n.id)?n.h:nodeEls.get(n.id).offsetHeight||n.mh;
   for(const n of doc.nodes){if(same.has(n.id))continue;
@@ -2517,7 +2537,7 @@ function render(){
     if(el.dataset.xk!==xk){el.dataset.xk=xk;el.querySelectorAll('.xp').forEach(x=>x.remove());
       if(xs.length)el.insertAdjacentHTML('beforeend',xs.map(sd=>{const a=anchorL(n,sd);return `<span class="port xp" data-side="${sd}" style="left:${r1(a[0]-n.x)}px;top:${r1(a[1]-n.y)}px" title="Sürükleyerek bağla"></span>`}).join(''))}
   }
-  renderEdges();renderOverlay();renderUI();updateBar();applyView();renderLayers();
+  renderEdges(only);renderOverlay();renderUI();if(only)return;updateBar();hvCull(true);applyView();renderLayers();
   $('#bUndo').disabled=!past.length;$('#bRedo').disabled=!future.length;
   {const o=orientOf(flipScope(),true);$('#bFlipL').textContent=o==='h'?'Dikeye çevir':'Yataya çevir'}
   vp.classList.toggle('blocked',!!doc.locked);$('#lockChip').hidden=!doc.locked;
@@ -2528,16 +2548,19 @@ function render(){
 function putEdges(sv,arr){const o=sv.__a;sv.__a=arr;if(!o||o.length!==arr.length||sv.children.length!==arr.length){sv.innerHTML=arr.join('');return}
   const ch=[];for(let i=0;i<arr.length;i++)if(o[i]!==arr[i])ch.push(i);if(!ch.length)return;if(ch.length>arr.length/2){sv.innerHTML=arr.join('');return}
   const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.innerHTML=ch.map(i=>arr[i]).join('');const nw=[...t.children],K=ch.map(i=>sv.children[i]);K.forEach((c,k)=>c.replaceWith(nw[k]))}
-function renderEdges(){
-  let h='';const hm=computeHops(),multi=LYS().length>1,H={},one=[];
+let edgeC=new Map();
+function renderEdges(only){
+  let h='';if(!only)edgeC=new Map();const hm=computeHops(only),multi=LYS().length>1,H={},one=[];
   for(const e of doc.edges){
     if(drag&&drag.type==='rec'&&drag.eid===e.id)continue;
+    {const c=only&&edgeC.get(e.id);if(c&&c.hm===(hm&&hm.get(e.id))&&eStill(e,only)){(multi?H[c.k]||(H[c.k]=[]):one).push(c.h);continue}}
     if(!eVis(e))continue;const g=edgeGeom(e,hm);if(!g)continue;
     h+=`<g class="edge${selEdge===e.id?' sel':''}${eLockL(e)?' lyl':''}" data-eid="${e.id}"${eOp(e)<1?` opacity="${eOp(e)}"`:''}><path class="hit" d="${g.d}"/><path class="ln" d="${g.d}" fill="none" stroke="${e.color}" stroke-width="${e.w}" stroke-linejoin="round" stroke-linecap="round"${e.dash?` stroke-dasharray="${e.w*3.5} ${e.w*3}"`:''}/>${g.ad?`<path d="${g.ad}" fill="${e.color}" stroke="${e.color}" stroke-width="1" stroke-linejoin="round"/>`:''}</g>`;
+    edgeC.set(e.id,{h,k:multi?eLy(e).id:'',hm:hm&&hm.get(e.id)});
     if(multi){const k=eLy(e).id;(H[k]||(H[k]=[])).push(h)}else one.push(h);h='';
   }
   putEdges(edgesSvg,one);
-  for(const sv of nodesL.querySelectorAll(':scope>svg.lye'))putEdges(sv,H[sv.dataset.ly]||[]);
+  for(const sv of [...nodesL.children].filter(x=>x.classList.contains('lye')))putEdges(sv,H[sv.dataset.ly]||[]);
 }
 function renderOverlay(){
   let h='';const z=view.z;
@@ -2575,7 +2598,21 @@ function renderUI(){
         h+=`<button class="dirb" data-d="${d}" title="Ok yönü: ${DIR_L[d]} (tıkla: değiştir)" aria-label="Ok yönünü değiştir, şu an ${DIR_L[d]}" style="left:${p.x}px;top:${p.y}px;transform:translate(-50%,-50%) scale(${s})">${DIR_IC[d]}</button>`}}}
   uiL.innerHTML=h;
 }
+/* ---------- 2.11.0: kalabalık tablo ---------- */
+const HV_N=400;let hvRect=null,fontEp=0;
+const hvOn=()=>!!doc&&doc.nodes.length>HV_N;
+// ekranda (geniş bir payla) olmayan öğeleri gizler; pay aşılana kadar yeniden hesaplanmaz
+function hvCull(force){
+  const on=hvOn();if(vp.classList.contains('hv')!==on)vp.classList.toggle('hv',on);if(!on){hvRect=null;return}
+  const z=view.z,W=vp.clientWidth/z,H=vp.clientHeight/z,x0=-view.x/z,y0=-view.y/z,R=hvRect;
+  if(!force&&R&&x0>=R.x0&&y0>=R.y0&&x0+W<=R.x1&&y0+H<=R.y1&&W*4>R.x1-R.x0)return;
+  const Q=hvRect={x0:x0-W*.5,y0:y0-H*.5,x1:x0+W*1.5,y1:y0+H*1.5};
+  for(const n of doc.nodes){const el=nodeEls.get(n.id);if(!el)continue;
+    const b=rotOf(n)?vbox(n):n,h=b.h||n.mh||0,out=!sel.has(n.id)&&editing!==n.id&&(b.x>Q.x1||b.y>Q.y1||b.x+b.w<Q.x0||b.y+h<Q.y0);
+    if(el.__c!==out){el.__c=out;el.classList.toggle('cull',out)}}
+}
 function applyView(){
+  hvCull(false);
   world.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.z})`;
   applyBg();
   $('#zl').textContent=Math.round(view.z*100)+'%';
@@ -3951,7 +3988,8 @@ function startEditAt(id,x,y){
 vp.addEventListener('wheel',e=>{
   e.preventDefault();
   if(e.ctrlKey||e.metaKey){zoomAt(Math.exp(-e.deltaY*.0022),e.clientX,e.clientY)}
-  else{view.x-=e.deltaX;view.y-=e.deltaY;applyView()}
+  else{let dx=e.deltaX,dy=e.deltaY;if(e.shiftKey&&!dx){dx=dy;dy=0} // Shift + tekerlek: yatay kaydırma (bazı sistemler ekseni kendisi çevirir)
+    view.x-=dx;view.y-=dy;applyView()}
 },{passive:false});
 function zoomAt(f,cx,cy){const r=vp.getBoundingClientRect(),px=cx-r.left,py=cy-r.top;
   const z=Math.max(.15,Math.min(16,view.z*f));view.x=px-(px-view.x)*z/view.z;view.y=py-(py-view.y)*z/view.z;view.z=z;renderUI();renderOverlay();applyView()}
@@ -4858,7 +4896,7 @@ function renderTagView(force){
     const x=cv.getContext('2d');x.scale(s*dpr,s*dpr);drawStrip(x,c.strips[si],c,true)});
 }
 function syncMode(){const tm=!!(doc&&doc.kind==='tags');$('#app').classList.toggle('tagmode',tm);$('#tagView').hidden=!tm;if(tm)renderTagView()}
-function tagChanged(){doc.tag.v++;persist();renderTagView(true)}
+function tagChanged(){doc.tag.v++;persist();if(!dirty)markDirty(true);renderTagView(true)}
 function addTagBoard(){if(editing)endEdit();pushHist();const b=newBoard('Patch panel etiketleri');b.kind='tags';b.tag=newTagCfg('c32md1');b.bg=null;goBoard(b.id,'tab');toast('Etiket sayfası eklendi')}
 function initTagView(){
   $('#tPreset').innerHTML=PP_PRESETS.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
@@ -5146,7 +5184,7 @@ async function saveProject(as){
   if(editing)endEdit();
   if(host){const r=await host.saveProject({text:projText(),path:as?null:filePath,defaultName:fname('wdf')});
     if(r&&r.path){if(r.converted)try{localStorage.setItem(RECENT_KEY,JSON.stringify(recentList().filter(x=>x.p!==r.converted)))}catch(_){}
-    filePath=r.path;markDirty(false);addRecent(r.path,proj.title);toast(r.converted?'Eski dosya yeni biçimde kaydedildi: '+r.path.split(/[\\/]/).pop():r.path.split(/[\\/]/).pop()+' kaydedildi')}return}
+    filePath=r.path;if(psCur){psCur.asStop=null;psCur.asAt=asTime()}markDirty(false);addRecent(r.path,proj.title);toast(r.converted?'Eski dosya yeni biçimde kaydedildi: '+r.path.split(/[\\/]/).pop():r.path.split(/[\\/]/).pop()+' kaydedildi')}return}
   await saveFile(fname(PROJ_EXT),new Blob([projText()],{type:'application/json'}));
 }
 function loadProjectText(text,name,path){
@@ -5158,8 +5196,41 @@ function loadProjectText(text,name,path){
   proj=p;for(const [k,v] of Object.entries(p.assets))idbPut(k,v);imgCache.clear();doc=boardById(p.active);navStack=[];sel.clear();selEdge=null;$('#title').value=proj.title;
   filePath=path||null;
   if(doc.view){view={...doc.view};render()}else{render();fit()}
-  renderTabs();persist();markDirty(false);hideStart();if(path)addRecent(path,proj.title);toast((name||'Proje')+' açıldı');return true;
+  renderTabs();persist();markDirty(false);hideStart();if(path){addRecent(path,proj.title);if(host&&host.fileLoaded)host.fileLoaded(path)}toast((name||'Proje')+' açıldı');return true;
 }
+/* ---------- 2.11.0: otomatik kaydetme (yalnız masaüstü; dosyası olan projeler) ---------- */
+const AS_KEY='wd-autosave',asOn=()=>{try{return localStorage.getItem(AS_KEY)!=='0'}catch(_){return true}};
+let asBusy=false;
+const asMsg={changed:'Dosya WorkDraw dışında değişmiş: otomatik kaydetme bu projede durdu. Ctrl+S üzerine yazar, Farklı kaydet ayrı dosya açar',
+  missing:'Dosya yerinde bulunamadı: otomatik kaydetme bu projede durdu. Ctrl+S ile yeniden kaydet',err:'Otomatik kaydedilemedi: dosyaya yazılamıyor. Ctrl+S ile dene veya Farklı kaydet'};
+function asNote(){const b=$('#asSt');if(!b)return;b.hidden=!host||!psCur;if(b.hidden)return;
+  const stop=psCur.asStop&&psCur.asStop===filePath,k=!asOn()?'Otomatik kayıt kapalı':stop?'Otomatik kayıt durdu':!filePath?'Henüz dosyaya kaydedilmedi':psCur.asAt?'Kaydedildi '+psCur.asAt:'Otomatik kayıt açık';
+  b.classList.toggle('w',!!stop&&asOn());if(b.textContent!==k)b.textContent=k}
+const asTime=()=>new Date().toTimeString().slice(0,5);
+// arka plandaki sekmenin projesi de sekmeye geçmeden yazılabilsin
+const projTextOf=P=>{if(P===proj)return projText();const {assets,...lite}=P,used={};
+  for(const b of P.boards)for(const n of b.nodes)for(const a of nAssets(n))if(assets&&assets[a])used[a]=assets[a];
+  return JSON.stringify({app:'cak-bi-sistim',v:2,...lite,assets:used},null,1)};
+async function autoSave(now){
+  if(!host||!asOn()||asBusy||editing||tbEd||drag||route||!psCur)return;
+  for(const s of PS.slice()){const cur=s===psCur,fp=cur?filePath:s.filePath,d=cur?dirty:s.dirty,P=cur?proj:s.proj;
+    if(!d){s.asT=0;continue}if(!fp||!/\.wdf$/i.test(fp)||s.asStop===fp||!P)continue;
+    if(!s.asT)s.asT=Date.now();
+    const age=Date.now()-s.asT,idle=Date.now()-chgT;if(!now&&!(age>=8000&&(idle>=3000||age>=60000)))continue;
+    // resimleri henüz yüklenmemiş proje yazılmaz (dosyadaki resimler kaybolmasın)
+    if(P.boards.some(b=>b.nodes.some(n=>nAssets(n).some(a=>a&&!(P.assets||{})[a]))))continue;
+    asBusy=true;let r=null;
+    try{const w=host.saveProject({text:projTextOf(P),path:fp,quiet:true});
+      // yazma sürerken yapılan yeni değişiklik "kaydedilmedi" olarak kalır
+      s.asT=0;if(cur)markDirty(false);else{s.dirty=false;psSync()}r=await w}catch(_){}
+    asBusy=false;
+    if(r&&r.path){s.asAt=asTime();asNote();persist()}
+    else{s.asStop=fp;if(s===psCur)markDirty(true);else{s.dirty=true;psSync()}toast(asMsg[r&&r.error]||asMsg.err)}
+    if(editing||tbEd||drag||route)return}
+}
+function asToggle(){const on=!asOn();try{localStorage.setItem(AS_KEY,on?'1':'0')}catch(_){}for(const s of PS)s.asStop=null;asNote();
+  toast(on?'Otomatik kaydetme açık: dosyası olan projeler değişiklikten birkaç saniye sonra kendiliğinden kaydedilir':'Otomatik kaydetme kapalı')}
+if(host){setInterval(()=>autoSave(false),2000);addEventListener('blur',()=>autoSave(true))}
 $('#bSave').onclick=()=>saveProject(false);
 $('#bOpen').onclick=async()=>{
   if(host){const r=await host.openProject();if(r&&r.text!=null)loadProjectText(r.text,r.name,r.path);return}
@@ -5246,7 +5317,7 @@ const MENUS=[
     {l:'Aç…',k:'Ctrl+O',run:()=>$('#bOpen').click()},
     {l:'Kapat',k:'Ctrl+W',run:closeProject},'-',
     {l:'Kaydet',k:'Ctrl+S',run:()=>saveProject(false)},
-    {l:'Farklı kaydet…',k:'Ctrl+Shift+S',run:()=>saveProject(true)},'-',
+    {l:'Farklı kaydet…',k:'Ctrl+Shift+S',run:()=>saveProject(true)},...(host?[{l:()=>(asOn()?'✓ ':'')+'Otomatik kaydet',run:asToggle}]:[]),'-',
     {h:'İçe aktar'},
     {l:'Görsel…',k:'JPG, PNG, SVG',run:()=>pickFiles('img')},
     {l:'Belge…',k:'TXT, Word, PDF',run:()=>pickFiles('doc')},
@@ -5917,8 +5988,8 @@ function boot(){
   if(host){let m=null;try{m=JSON.parse(localStorage.getItem(KEY+'-meta')||'null')}catch(e){}
     if(loaded&&m){filePath=m.filePath||null;markDirty(!!m.dirty)}else markDirty(false)}
   else $('#fileIn').accept='.wdf,.cbs,.json,application/json';
-  if(document.fonts){document.fonts.ready.then(()=>render());document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{if(!drag)render()})}
-  addEventListener('resize',()=>{renderUI()});
+  if(document.fonts){document.fonts.ready.then(()=>render());document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>{fontEp++;if(!drag)render()})}
+  addEventListener('resize',()=>{renderUI();hvCull(false)});
   showStart();libLoad();
   if(host&&host.ready)host.ready();
 }

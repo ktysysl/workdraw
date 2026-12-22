@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('cbs', {
   saveAs: (o) => ipcRenderer.invoke('save-as', o),
   saveProject: (o) => ipcRenderer.invoke('save-project', o),
+  fileLoaded: (p) => ipcRenderer.send('file-loaded', p),
   openProject: () => ipcRenderer.invoke('open-project'),
   setState: (s) => ipcRenderer.send('set-state', s),
   ready: () => ipcRenderer.send('ready'),
