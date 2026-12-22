@@ -3,6 +3,18 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.10.0 (22 December 2026)
+- **Large Visio drawings now open with their Visio layout instead of a tangle.**
+  - **Why it happened:** the import enlarged every box smaller than 20 px to 20 px, and text that did not fit stretched the box. In dense drawings the boxes ended up on top of each other. Boxes now keep their real Visio size; if text does not fit, the text shrinks slightly instead of the box growing.
+  - **Line ends stay in place.** They used to be pulled to the middle of the nearest box side. Ends that touch a box edge are attached to that box and move with it.
+  - **Text inside groups is imported.** Groups that contain text open as editable, grouped parts. Drawings without text stay a single image.
+  - Rotated text, images that come from masters (such as camera icons), dot line ends, line labels, Visio's numbered colours and line/fill settings inherited from styles are imported too. Guides and hidden layers are skipped.
+  - Lines that pass over shapes and lines with dot ends go to a “Top lines” layer.
+- **Speed in large drawings**: redrawing is about 10 times faster with thousands of items.
+- Calibri added to the font list (used if installed on the computer).
+- Known limits: projects imported earlier are not repaired automatically; import the .vsdx file again. Visio gradients and semi-transparent pattern fills are simplified.
+- Test: `tests/t320/visio.js`.
+
 ## 2.9.2 (1 December 2026)
 - **Placing a bend no longer connects the line to a surrounding frame.** In 2.9.1 a click *inside* a shape also counted as a connection, so clicking inside a large frame (container box) to place a bend connected the line to that frame. A shape's interior is no longer a target: a line connects only when you click a **point / connection point** or the shape's **edge** (within 8 screen pixels, inside or outside). Clicking anywhere else places a bend (corner point).
 - Test: `tests/t310/line.js` (bend-inside-a-frame case added).

@@ -2,6 +2,18 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.10.0 (22 Aralık 2026)
+- **Büyük Visio çizimleri artık karışmadan, Visio'daki yerleşimiyle açılıyor.**
+  - **Neden karışıyordu:** içe aktarma 20 px'ten küçük her kutuyu 20 px'e büyütüyor, sığmayan yazı da kutuyu uzatıyordu. Sık yerleşimli çizimlerde kutular birbirinin üstüne biniyordu. Artık kutular Visio'daki gerçek boyutunda kalıyor; yazı sığmazsa kutu büyümüyor, yazı biraz küçülüyor.
+  - **Çizgi uçları yerinde kalıyor.** Önceden en yakın kutunun kenar ortasına çekiliyordu. Kutunun kenarına değen uçlar kutuya bağlanıyor ve kutuyla birlikte taşınıyor.
+  - **Grupların içindeki yazılar geliyor.** Yazı içeren gruplar düzenlenebilir parçalar olarak, gruplu açılıyor. Yazısız çizimler tek resim olarak kalıyor.
+  - Döndürülmüş yazılar, ana şekilden gelen resimler (ör. kamera simgeleri), nokta biçimli çizgi uçları, çizgi yazıları, Visio'nun numaralı renkleri ve stilden gelen çizgi/dolgu ayarları da geliyor. Kılavuz çizgileri ve gizli katmanlar alınmıyor.
+  - Şekillerin üstünden geçen çizgiler ve nokta uçlu çizgiler “Üst çizgiler” katmanına konuyor.
+- **Büyük çizimlerde hız**: binlerce öğeli çizimde ekran yenilemesi yaklaşık 10 kat hızlandı.
+- Yazı tiplerine Calibri eklendi (bilgisayarda yüklüyse kullanılır).
+- Bilinen sınırlar: önceden içe aktarılmış projeler kendiliğinden düzelmez, .vsdx dosyasını yeniden içe aktarmak gerekir. Visio'nun degrade ve yarı saydam desen dolguları sadeleştirilir.
+- Test: `tests/t320/visio.js`.
+
 ## 2.9.2 (1 Aralık 2026)
 - **Dirsek koyarken çizgi artık çevreleyen çerçeveye bağlanmıyor.** 2.9.1'de şeklin *içine* tıklamak da bağlantı sayılıyordu; büyük bir çerçevenin (kapsayıcı kutunun) içinde dirsek koymak için tıklayınca çizgi o çerçeveye bağlanıyordu. Artık şeklin içi hedef değil: çizgi yalnız bir **noktaya / bağlantı noktasına** ya da şeklin **kenarına** (içeriden ya da dışarıdan en çok 8 ekran pikseli) tıklayınca bağlanıyor. Başka her yere tıklamak dirsek (köşe noktası) koyuyor.
 - Test: `tests/t310/line.js` (çerçeve içinde dirsek senaryosu eklendi).
