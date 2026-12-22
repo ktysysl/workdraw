@@ -2886,3 +2886,190 @@ Otomatik kaydetme açık: dosyası olan projeler değişiklikten birkaç saniye 
 Otomatik kaydetme kapalı	Autosave off
 + tekerlek	+ wheel
 Sayfayı sağa / sola kaydır	Scroll the page left / right
+Jimmy jib (kamera vinci)	Jimmy jib (camera crane)
+Uzun kollu, uzaktan kumandalı kamera vinci	Long-arm, remotely controlled camera crane
+Stüdyo kamerası (ayaklı)	Studio camera (pedestal)
+Vizörlü, pedestal üstünde stüdyo kamerası	Studio camera with viewfinder on a pedestal
+PTZ kamera	PTZ camera
+Uzaktan yönlendirilen (pan, tilt, zoom) kamera	Remotely controlled (pan, tilt, zoom) camera
+Sunucu metnini yansıtan ekran	Screen that shows the presenter's script
+Stüdyo ışığı (softlight)	Studio light (softlight)
+Tavandan asılı stüdyo aydınlatması	Ceiling-mounted studio lighting
+LED ekran / videowall	LED screen / videowall
+Modüllerden oluşan LED duvar veya videowall	LED wall or videowall made of modules
+Dörtlü ekran (quad split)	Quad split screen
+Dört kaynağı tek ekranda gösterir	Shows four sources on one screen
+Dalga formu monitörü (WFM)	Waveform monitor (WFM)
+Parlaklık seviyesi (waveform) ölçümü	Luminance level (waveform) measurement
+Vektörskop	Vectorscope
+Renk doygunluğu ve ton ölçümü	Colour saturation and hue measurement
+Ses seviyesi göstergesi (VU / PPM)	Audio level meter (VU / PPM)
+Çok kanallı ses seviyesi göstergesi	Multichannel audio level meter
+Hibrit fiber konektör (SMPTE 304M)	Hybrid fiber connector (SMPTE 304M)
+Kamera ile CCU arasındaki fiber + enerji konektörü	Fiber + power connector between camera and CCU
+AES / EBU dijital ses	AES / EBU digital audio
+Dijital ses bağlantısı	Digital audio connection
+SDI giriş / çıkış kartı	SDI input / output card
+Bilgisayara takılan SDI görüntü kartı	SDI video card fitted in a computer
+Bonding verici (mobil canlı yayın)	Bonding transmitter (mobile live)
+Birden çok 4G / 5G hattını birleştiren canlı yayın çantası	Live backpack that combines several 4G / 5G links
+Uydu anteni (çanak)	Satellite dish
+Uydu alıcı veya verici anteni	Satellite receive or transmit antenna
+Dağıtıcı (DA)	Distribution amplifier (DA)
+Bir sinyali birden çok çıkışa dağıtır	Distributes one signal to several outputs
+Sinyal etiketi (gelen)	Signal tag (incoming)
+Başka yerden gelen sinyalin adı	Name of a signal coming from elsewhere
+Sinyal etiketi (giden)	Signal tag (outgoing)
+Başka yere giden sinyalin adı	Name of a signal going elsewhere
+Sinyal oku	Signal arrow
+Sinyalin yönü	Signal direction
+İş istasyonu (ekran, klavye, fare)	Workstation (screen, keyboard, mouse)
+Ekranı, klavyesi ve faresiyle iş istasyonu	Workstation with screen, keyboard and mouse
+Klavye	Keyboard
+Fare	Mouse
+İşlemci (CPU)	Processor (CPU)
+İşlemci	Processor
+Bellek (RAM)	Memory (RAM)
+Bellek modülü	Memory module
+SSD disk	SSD drive
+Yarı iletken disk	Solid-state drive
+Sabit disk (HDD)	Hard disk (HDD)
+Sabit disk	Hard disk
+Ekran kartı (GPU)	Graphics card (GPU)
+Ekran kartı	Graphics card
+DisplayPort bağlantısı	DisplayPort connection
+HDMI bağlantısı	HDMI connection
+Ethernet portu (RJ45)	Ethernet port (RJ45)
+Ağ portu	Network port
+USB portu	USB port
+USB-A portu	USB-A port
+SFP modülü (fiber)	SFP module (fiber)
+Fiber veya bakır SFP / SFP+ modülü	Fiber or copper SFP / SFP+ module
+Ağ bağlantısı	Network connection
+Yerel ağ bağlantısı	Local network connection
+Gecikme	Delay
+Akış şemasında bekleme / gecikme adımı	Wait / delay step in a flowchart
+Belge	Document
+Belge veya rapor	Document or report
+Elle giriş	Manual input
+Elle girilen veri	Data entered by hand
+Hazırlık	Preparation
+Hazırlık adımı	Preparation step
+Alt süreç	Subprocess
+Başka yerde ayrıntılanan süreç	Process detailed elsewhere
+Sayfa içi bağlantı	On-page connector
+Aynı sayfadaki devam noktası	Continues on the same page
+Sayfa dışı bağlantı	Off-page connector
+Başka sayfadaki devam noktası	Continues on another page
+Çarpı işareti (iptal / arıza)	Cross mark (cancelled / failed)
+İptal, arıza veya kullanılmıyor	Cancelled, failed or not in use
+Onay işareti	Check mark
+Tamam / onaylandı	Done / approved
+Soru işareti	Question mark
+Belirsiz veya sorulacak nokta	Unclear point or open question
+Dikkat işareti	Warning sign
+Dikkat	Caution
+Eksen çizgisi	Centre line
+Simetri veya bölüm ekseni	Symmetry or section axis
+Çift dallı ağaç	Two-branch tree
+Bir hattı iki dala ayırır	Splits a line into two branches
+Çok dallı ağaç	Multi-branch tree
+Bir hattı dört dala ayırır	Splits a line into four branches
+Çift yönlü ok	Two-way arrow
+İki yönlü sinyal veya akış	Two-way signal or flow
+Dama taralı bölge	Checkered area
+Test deseni veya taralı alan	Test pattern or hatched area
+Kamera kontrol ünitesi (CCU)	Camera control unit (CCU)
+Kameranın ana ünitesi: dönüş, prompter ve referans girişleri · çift tıkla: adı ve portları düzenle	Camera base station with return, prompter and reference inputs · double-click to edit the name and ports
+Kamera (bağlantılı)	Camera (with ports)
+Bağlantı noktalı kamera bloğu · çift tıkla: adı ve portları düzenle	Camera block with connection points · double-click to edit the name and ports
+Playout sunucusu	Playout server
+Tek kanallı yayın sunucusu · çift tıkla: adı ve portları düzenle	Single-channel playout server · double-click to edit the name and ports
+Playout sunucusu (2 kanal)	Playout server (2 channels)
+İki kanallı yayın sunucusu · çift tıkla: adı ve portları düzenle	Two-channel playout server · double-click to edit the name and ports
+Karakter jeneratörü (CG)	Character generator (CG)
+Altyazı, KJ ve logo üretir (fill + key) · çift tıkla: adı ve portları düzenle	Generates captions, lower thirds and logos (fill + key) · double-click to edit the name and ports
+Karakter jeneratörü (2 kanal)	Character generator (2 channels)
+İki kanallı karakter jeneratörü · çift tıkla: adı ve portları düzenle	Two-channel character generator · double-click to edit the name and ports
+Görüntü mikseri (switcher)	Vision mixer (switcher)
+Reji görüntü mikseri; giriş ve çıkış sayısı değiştirilebilir · çift tıkla: adı ve portları düzenle	Production switcher; the number of inputs and outputs can be changed · double-click to edit the name and ports
+Ana kumanda mikseri (MCR)	Master control switcher (MCR)
+Yayın çıkışını yöneten ana kumanda mikseri · çift tıkla: adı ve portları düzenle	Master control switcher for the on-air output · double-click to edit the name and ports
+SDI matris anahtar · çift tıkla: adı ve portları düzenle	SDI matrix switcher · double-click to edit the name and ports
+Büyük SDI matris anahtar · çift tıkla: adı ve portları düzenle	Large SDI matrix switcher · double-click to edit the name and ports
+Küçük temiz geçişli SDI matris · çift tıkla: adı ve portları düzenle	Small clean-switching SDI matrix · double-click to edit the name and ports
+Video patch panel (blok)	Video patch panel (block)
+Arkadan giriş (A), önden çıkış (B) patch bloğu · çift tıkla: adı ve portları düzenle	Patch block with rear inputs (A) and front outputs (B) · double-click to edit the name and ports
+Multiviewer (16 giriş)	Multiviewer (16 inputs)
+Birçok kaynağı tek ekranda gösterir · çift tıkla: adı ve portları düzenle	Shows many sources on one screen · double-click to edit the name and ports
+Dörtlü multiviewer	Quad multiviewer
+Dört kaynağı tek ekranda gösterir · çift tıkla: adı ve portları düzenle	Shows four sources on a single screen · double-click to edit the name and ports
+Frame senkronizör	Frame synchronizer
+Dış sinyali yayın referansına kilitler; ses gömme / ayırma · çift tıkla: adı ve portları düzenle	Locks an outside signal to the station reference; audio embedding / de-embedding · double-click to edit the name and ports
+Çözünürlük ve kare hızı dönüştürür · çift tıkla: adı ve portları düzenle	Converts resolution and frame rate · double-click to edit the name and ports
+HDMI → SDI dönüştürücü	HDMI → SDI converter
+HDMI görüntüyü SDI yapar · çift tıkla: adı ve portları düzenle	Converts HDMI video to SDI · double-click to edit the name and ports
+SDI → HDMI dönüştürücü	SDI → HDMI converter
+SDI görüntüyü HDMI yapar · çift tıkla: adı ve portları düzenle	Converts SDI video to HDMI · double-click to edit the name and ports
+Bilgisayar ekranını yayın sinyaline çevirir · çift tıkla: adı ve portları düzenle	Turns a computer screen into a broadcast signal · double-click to edit the name and ports
+SDI ses ayırıcı (SDI → audio)	SDI audio extractor (SDI → audio)
+SDI içindeki sesi ayırır · çift tıkla: adı ve portları düzenle	Extracts the audio from SDI · double-click to edit the name and ports
+Ses gömücü (embedder / MUX)	Audio embedder (MUX)
+Sesi SDI sinyaline gömer · çift tıkla: adı ve portları düzenle	Embeds audio in the SDI signal · double-click to edit the name and ports
+Ses ayırıcı kart (de-embedder / DEMUX)	Audio de-embedder card (DEMUX)
+SDI sinyalindeki sesi AES çıkışlarına ayırır · çift tıkla: adı ve portları düzenle	Splits the audio in SDI to AES outputs · double-click to edit the name and ports
+SDI dağıtıcı (1 → 8)	SDI distribution amplifier (1 → 8)
+Bir SDI sinyalini sekiz çıkışa dağıtır · çift tıkla: adı ve portları düzenle	Distributes one SDI signal to eight outputs · double-click to edit the name and ports
+SDI dağıtıcı kart (3 × 1 → 4)	SDI distribution card (3 × 1 → 4)
+Üç ayrı girişli modüler dağıtıcı kart · çift tıkla: adı ve portları düzenle	Modular distribution card with three separate inputs · double-click to edit the name and ports
+Modüler kart kasası	Modular card frame
+Modüler yayın kartlarının takıldığı kasa · çift tıkla: adı ve portları düzenle	Frame that holds modular broadcast cards · double-click to edit the name and ports
+Görüntüyü sıkıştırıp ağa verir · çift tıkla: adı ve portları düzenle	Compresses video and sends it to the network · double-click to edit the name and ports
+Ağdan gelen yayını SDI yapar · çift tıkla: adı ve portları düzenle	Turns a network stream into SDI · double-click to edit the name and ports
+Uydu alıcısı (IRD)	Satellite receiver (IRD)
+Uydu yayınını çözer · çift tıkla: adı ve portları düzenle	Decodes satellite transmissions · double-click to edit the name and ports
+IP yayınını (SRT, RTMP, NDI…) SDI yapar · çift tıkla: adı ve portları düzenle	Turns an IP stream (SRT, RTMP, NDI…) into SDI · double-click to edit the name and ports
+Bonding alıcısı (canlı yayın sunucusu)	Bonding receiver (live server)
+Sahadaki bonding vericilerin yayınını alır · çift tıkla: adı ve portları düzenle	Receives the feeds of bonding transmitters in the field · double-click to edit the name and ports
+Yazılım mikseri (PC)	Software mixer (PC)
+Bilgisayarda çalışan görüntü mikseri / yayın yazılımı · çift tıkla: adı ve portları düzenle	Vision mixer / streaming software running on a computer · double-click to edit the name and ports
+Ingest iş istasyonu	Ingest workstation
+Gelen görüntüyü kaydeden iş istasyonu · çift tıkla: adı ve portları düzenle	Workstation that records incoming video · double-click to edit the name and ports
+Videowall / grafik sunucusu	Videowall / graphics server
+Videowall görüntüsünü üreten sunucu · çift tıkla: adı ve portları düzenle	Server that generates the videowall picture · double-click to edit the name and ports
+LED ekran işlemcisi	LED screen processor
+Görüntüyü LED modüllerine dağıtır · çift tıkla: adı ve portları düzenle	Distributes video to the LED modules · double-click to edit the name and ports
+LED medya oynatıcı	LED media player
+LED ekranda dosya oynatır · çift tıkla: adı ve portları düzenle	Plays files on the LED screen · double-click to edit the name and ports
+Dalga formu monitörü (bağlantılı)	Waveform monitor (with ports)
+Bağlantı noktalı ölçüm monitörü · çift tıkla: adı ve portları düzenle	Measurement monitor with connection points · double-click to edit the name and ports
+Ses monitörü (bağlantılı)	Audio monitor (with ports)
+SDI içindeki sesi dinletir ve gösterir · çift tıkla: adı ve portları düzenle	Plays and shows the audio in SDI · double-click to edit the name and ports
+Ses mikseri	Audio mixer
+Reji ses mikseri · çift tıkla: adı ve portları düzenle	Control room audio mixer · double-click to edit the name and ports
+Senkron üreteci (SPG)	Sync generator (SPG)
+Bütün tesisin referans (black burst) kaynağı · çift tıkla: adı ve portları düzenle	Source of the reference (black burst) for the whole facility · double-click to edit the name and ports
+Genel cihaz (portları ayarlanabilir)	Generic device (editable ports)
+Adını, markasını ve portlarını kendin yazdığın cihaz bloğu · çift tıkla: adı ve portları düzenle	Device block where you enter the name, brand and ports yourself · double-click to edit the name and ports
+Akış şeması, işaret	Flowchart, marks
+Stüdyo	Studio
+Görüntüleme	Display
+Ölçüm	Measurement
+Konektör	Connector
+Canlı yayın	Live
+Sinyal	Signal
+Bilgisayar	Computer
+Ağ	Network
+İşaret	Mark
+Cihaz bloğu	Device block
+Cihazı düzenle	Edit device
+Cihazı düzenle (ad, portlar)…	Edit device (name, ports)…
+Marka / konum	Brand / location
+Girişler (sol)	Inputs (left)
+Çıkışlar (sağ)	Outputs (right)
+Port sayısı	Number of ports
+Giriş sayısı	Number of inputs
+Çıkış sayısı	Number of outputs
+Her satır bir porttur. Boş satır aralık bırakır; # ile başlayan satır yeni bölüm açar.	Each line is a port. An empty line leaves a gap; a line starting with # opens a new section.
+Alt yazı (IP adresi, not)	Footer (IP address, note)
+Cihaz güncellendi	Device updated

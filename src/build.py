@@ -33,7 +33,7 @@ n4="const c=Q[t],d=Q[t+1],x=segX(a,b,c,d,[ma[0],ma[1],t===0?4:1.5,t===Q.length-2
 for o,n in [(o1,n1),(o2,n2),(o3,n3),(o4,n4)]:
     assert s.count(o)==1,o
     s=s.replace(o,n)
-import sys;sys.path.insert(0,SRC+'/patches');import rc_patch,al_patch,tbl_patch,qr_patch,pub_patch,wa_patch,pt_patch,brand_patch,i18n_patch;s=rc_patch.patch(s);s=al_patch.patch(s);s=tbl_patch.patch(s);s=qr_patch.patch(s,S);s=pub_patch.patch(s);s=wa_patch.patch(s);s=pt_patch.patch(s);s=brand_patch.patch(s,S);s=i18n_patch.patch(s,SRC)
+import sys;sys.path.insert(0,SRC+'/patches');import rc_patch,al_patch,tbl_patch,qr_patch,pub_patch,dev_patch,wa_patch,pt_patch,brand_patch,i18n_patch;s=rc_patch.patch(s);s=al_patch.patch(s);s=tbl_patch.patch(s);s=qr_patch.patch(s,S);s=pub_patch.patch(s);s=dev_patch.patch(s,S);s=wa_patch.patch(s);s=pt_patch.patch(s);s=brand_patch.patch(s,S);s=i18n_patch.patch(s,SRC)
 assert "const APP_VERSION='1.8.0'" in s
 s=s.replace("const APP_VERSION='1.8.0'","const APP_VERSION='"+PK['version']+"'")
 os.makedirs(ROOT+'/web',exist_ok=True)

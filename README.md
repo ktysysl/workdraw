@@ -6,7 +6,7 @@ A diagram, system-tree and technical drawing board. It ships as an Electron app 
 
 **Languages:** the interface is available in **English** and **Turkish**. Switch at any time from *View → Türkçe / English* (or the TR / EN buttons at the top right of the start screen); no restart needed. On first launch the system language is used (Turkish → Turkish, anything else → English). What you draw (box text, board / layer / project / area names) is never translated.
 
-Features in short: shape and connector board, tables, QR codes, architectural sketching, 688 symbols (electrical, IT, broadcast, automation…), layers, Visio (`.vsdx`) import / export, PNG / SVG / PDF output, **work areas** (A0–A6, custom sizes; fit / stretch / move, overlap check), **project tabs**, and publishing a page that opens on a phone via QR code.
+Features in short: shape and connector board, tables, QR codes, architectural sketching, 770+ symbols (electrical, IT, broadcast, automation…), layers, Visio (`.vsdx`) import / export, PNG / SVG / PDF output, **work areas** (A0–A6, custom sizes; fit / stretch / move, overlap check), **project tabs**, and publishing a page that opens on a phone via QR code.
 
 Release notes: [RELEASES.en.md](RELEASES.en.md) (English) · [RELEASES.md](RELEASES.md) (Türkçe)
 
@@ -55,7 +55,7 @@ WorkDraw is licensed under the [Apache License 2.0](LICENSE). Copyright © 2026 
 
 Sistem ağacı, şema ve teknik çizim tahtası. Windows için Electron uygulaması (`.exe` kurulum dosyası); proje dosyaları `.wdf` uzantılıdır. Aynı uygulama tek bir HTML dosyası olarak tarayıcıda da çalışır.
 
-Özellikler (kısaca): şekil/bağlantı tahtası, tablo, QR kod, mimari kroki, 688 sembol (elektrik, IT, broadcast, otomasyon…), katmanlar, Visio (.vsdx) içe/dışa aktarma, PNG/SVG/PDF çıktı, **çalışma alanları** (A0–A6, özel ölçü; sığdır/ger/taşı, çakışma kontrolü), **proje sekmeleri**, sayfayı QR ile telefondan açma.
+Özellikler (kısaca): şekil/bağlantı tahtası, tablo, QR kod, mimari kroki, 770+ sembol (elektrik, IT, broadcast, otomasyon…), katmanlar, Visio (.vsdx) içe/dışa aktarma, PNG/SVG/PDF çıktı, **çalışma alanları** (A0–A6, özel ölçü; sığdır/ger/taşı, çakışma kontrolü), **proje sekmeleri**, sayfayı QR ile telefondan açma.
 
 Arayüz **Türkçe** ve **English**: *Görünüm → Türkçe / English* menüsünden ya da açılış ekranının sağ üstündeki TR / EN düğmelerinden, yeniden başlatmadan değişir. İlk açılışta sistem dili kullanılır. Çizdiklerin (kutu yazıları, tablo / katman / proje / alan adları) hiçbir zaman çevrilmez.
 

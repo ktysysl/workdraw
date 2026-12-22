@@ -2,6 +2,15 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.12.0 (22 Aralık 2026)
+- **89 yeni sembol.** Gerçek bir yayın tesisi Visio çiziminde geçip WorkDraw'da olmayan cihaz, parça ve işaretler, tamamlayıcılarıyla birlikte eklendi (hepsi kendi çizimimiz, marka adı yok).
+  - **Broadcast (8 → 67):** 40 cihaz bloğu (CCU, kamera, playout, CG, görüntü mikseri, ana kumanda, SDI router 12 / 32 / 96, video patch, multiviewer, frame senkronizör, up/down/cross ve HDMI / SDI dönüştürücüler, scan converter, ses gömücü / ayırıcı, dağıtıcılar, modüler kasa, encoder, decoder, IRD, IP decoder, bonding alıcısı, yazılım mikseri, ingest, videowall sunucusu, LED işlemcisi, WFM, ses monitörü, ses mikseri, senkron üreteci, genel cihaz) ve 19 küçük sembol (Jimmy jib, stüdyo ve PTZ kamera, prompter, LED duvar, SMPTE fiber, sinyal etiketleri…).
+  - **IT (20 → 34):** iş istasyonu, klavye, fare, CPU, RAM, SSD, HDD, ekran kartı, DisplayPort, HDMI, RJ45, USB, SFP, ağ bağlantısı.
+  - **Yeni kategori: Akış şeması, işaret (16):** gecikme, belge, elle giriş, sayfa dışı bağlantı, çarpı, onay, soru, dikkat, eksen çizgisi, ağaç dalları, dama tarama…
+- **Cihaz bloklarının her girişi ve çıkışı gerçek bir bağlantı noktası.** Bloğa **çift tıklayınca** (ya da sağ tık → *Cihazı düzenle*) ad, marka / konum, IP / not ve port adları değişiyor; port sayısı 200'e kadar ayarlanıyor. Portlar değişince bağlı kablolar kendi portunda kalıyor.
+  - Blok kenarından büyütülüp küçültülüyor, *Dolgu* gövde rengini değiştiriyor. PNG, PDF ve SVG çıktısında aynen çıkıyor; Visio'ya resim olarak gidiyor, WorkDraw'a geri alınınca yine düzenlenebiliyor.
+- Test: `tests/t340/device.js`.
+
 ## 2.11.0 (22 Aralık 2026)
 - **Kalabalık projelerde takılma giderildi.** Binlerce öğeli gerçek bir Visio çizimiyle (yaklaşık 6.700 öğe, 2.500 çizgi) ekran kartsız test ortamında ölçüldü:
   - Kutuya tıklayıp seçmek 9–15 kat, fareyle üzerinde gezinmek 2–6 kat, sürüklemek 2–3,5 kat, kaydırmak 1,5–3,5 kat hızlandı.

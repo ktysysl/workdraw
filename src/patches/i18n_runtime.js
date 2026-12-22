@@ -16,6 +16,7 @@ const isW=c=>c!==undefined&&ISW.test(c);
 
 /* ---- kurallar: standart kodları ve numaralı varsayılan adlar ---- */
 const RULES=[
+  [/^(\d+) kablonun portu silindi: en yakın porta alındı$/,'The port of $1 cable(s) was removed: moved to the nearest port'],
   [/^Kaydedildi (?=\d\d:\d\d$)/,'Saved '],
   [/\bMEB Tablo\b/g,'MEB Table'],
   [/\b(Sigortalar|Anahtarlar|Prizler|Sayaçlar|Transformatörler|Emniyet)-(?=\d)/g,(m,a)=>({Sigortalar:'Fuses',Anahtarlar:'Switches',Prizler:'Sockets','Sayaçlar':'Meters','Transformatörler':'Transformers',Emniyet:'Safety'})[a]+'-'],

@@ -3,6 +3,15 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.12.0 (22 December 2026)
+- **89 new symbols.** Devices, parts and marks that appear in a real broadcast facility Visio drawing but were missing in WorkDraw, plus matching ones (all our own drawings, no brand names).
+  - **Broadcast (8 → 67):** 40 device blocks (CCU, camera, playout, CG, vision mixer, master control, SDI router 12 / 32 / 96, video patch, multiviewers, frame synchronizer, up/down/cross and HDMI / SDI converters, scan converter, audio embedder / de-embedder, distribution amplifiers, modular frame, encoder, decoder, IRD, IP decoder, bonding receiver, software mixer, ingest, videowall server, LED processor, WFM, audio monitor, audio mixer, sync generator, generic device) and 19 small symbols (jimmy jib, studio and PTZ camera, prompter, LED wall, SMPTE fiber, signal tags…).
+  - **IT (20 → 34):** workstation, keyboard, mouse, CPU, RAM, SSD, HDD, graphics card, DisplayPort, HDMI, RJ45, USB, SFP, network connection.
+  - **New category: Flowchart, marks (16):** delay, document, manual input, off-page connector, cross, check, question, warning, centre line, tree branches, checkered area…
+- **Every input and output of a device block is a real connection point.** **Double-click** the block (or right-click → *Edit device*) to change its name, brand / location, IP / note and port names; up to 200 ports per side. When the ports change, connected cables stay on their own port.
+  - Resize the block from its corner; *Fill* changes the body colour. It comes out the same in PNG, PDF and SVG; it goes to Visio as a picture and stays editable when brought back into WorkDraw.
+- Test: `tests/t340/device.js`.
+
 ## 2.11.0 (22 December 2026)
 - **Crowded projects no longer stutter.** Measured with a real Visio drawing (about 6,700 items, 2,500 lines) in a test environment without a graphics card:
   - Clicking to select a box is 9–15× faster, hovering 2–6×, dragging 2–3.5×, scrolling 1.5–3.5×.
