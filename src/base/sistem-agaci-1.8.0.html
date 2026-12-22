@@ -327,6 +327,7 @@ button{cursor:pointer}
 .node:hover .port,.node.sel .port{opacity:1}
 .port.jp{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-width:1.5px}
 .port:hover{background:var(--accent);transform:scale(1.25)}
+.node.tiny .port{width:4px!important;height:4px!important;margin:-2px 0 0 -2px!important;border-width:.8px!important}
 .node.editing .port{opacity:0;pointer-events:none}
 .rz{position:absolute;right:-9px;bottom:-9px;width:12px;height:12px;background:var(--accent);border:2px solid var(--panel);border-radius:3px;cursor:nwse-resize;display:none;z-index:2}
 .node.sel.solo .rz{display:block}
@@ -1043,7 +1044,7 @@ const LIB={
   jszip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'};
 const KEY='sistem-agaci-tahtasi-v2', KEY_OLD='sistem-agaci-tahtasi-v1'; // eski kayıt okunur, asla silinmez
 const GOOGLE=['Figtree','IBM Plex Sans','Roboto','Montserrat','Poppins','Nunito','Lora','Playfair Display','JetBrains Mono','Caveat'];
-const FONTS=[...GOOGLE,'Arial','Georgia','Times New Roman','Courier New','Verdana'];
+const FONTS=[...GOOGLE,'Arial','Calibri','Georgia','Times New Roman','Courier New','Verdana'];
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Caveat:wght@400;700&display=swap';
 const SHAPES=[['rect','Dikdörtgen'],['round','Yuvarlak köşeli dikdörtgen'],['pill','Kapsül'],['ellipse','Elips'],['diamond','Mekik'],['hexagon','Altıgen'],['para','Paralel­kenar'],['cyl','Silindir'],['text','Yazı']];
 const PALETTE=['#1c2230','#5b6475','#a3abba','#ffffff','#f2f4f8','#22324f','#2b59c3','#dbe5fb','#1f8a70','#d6f0e7','#c2410c','#fde4d3','#b42318','#fde2e1','#a16207','#fdf1c7','#6d3fc0','#ece4fb','#0e7490','#d5f1f6','#be185d','#fbe1ee','#000000','#fff8e6'];
@@ -1056,7 +1057,8 @@ const DIR_IC={
   start:'<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6H3M8 1.5 3 6l5 4.5"/></svg>',
   none:'<svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 6h18"/></svg>'};
 const NRM={top:[0,-1],bottom:[0,1],left:[-1,0],right:[1,0]};
-const baseSide=s=>typeof s==='string'&&(s.startsWith('s:')||s.startsWith('r:'))?s.split(':')[1]:s;
+const qSide=s=>{const [,x,y]=s.split(':').map(Number),d=[y,1-x,1-y,x];return SIDE_ORD[d.indexOf(Math.min(...d))]};
+const baseSide=s=>typeof s==='string'&&s.startsWith('q:')?qSide(s):typeof s==='string'&&(s.startsWith('s:')||s.startsWith('r:'))?s.split(':')[1]:s;
 // döndürme (1.5.0): n.rot = 0/90/180/270, merkez etrafında saat yönünde; uç tarafları yerel saklanır
 const rotOf=n=>n&&n.shape!=='pt'?((((n.rot||0)%360)+360)%360):0;
 function rotPt(n,p){const r=rotOf(n);if(!r)return p;const cx=n.x+n.w/2,cy=n.y+(n.h||n.mh)/2,dx=p[0]-cx,dy=p[1]-cy;
@@ -1075,7 +1077,10 @@ let idc=1; const uid=p=>p+Date.now().toString(36)+(idc++).toString(36);
 let proj, navStack=[], doc, view={x:0,y:0,z:1}, sel=new Set(), selEdge=null, editing=null, editSnap=null, editOrig='';
 let past=[], future=[], drag=null, spaceDown=false, clip=null, lastEmpty=null, lastNodeClick=null, navT=null;
 const nodeEls=new Map();
-const get=id=>doc.nodes.find(n=>n.id===id);
+// büyük çizimlerde hızlı arama: sıra önbelleği her seferinde doğrulanır
+let getM=new Map();
+const get=id=>{const A=doc.nodes,i=getM.get(id);if(i!==undefined){const n=A[i];if(n&&n.id===id)return n}
+  const k=A.findIndex(n=>n.id===id);if(k<0)return undefined;if(A.length>200){getM=new Map();for(let j=A.length-1;j>=0;j--)getM.set(A[j].id,j)}return A[k]};
 const getE=id=>doc.edges.find(e=>e.id===id);
 const r1=v=>Math.round(v*10)/10;
 let SNAPG=false;try{SNAPG=localStorage.getItem('wd-snap')==='1'}catch(_){}
@@ -2251,6 +2256,7 @@ const symKey=n=>JSON.stringify([n.shape,n.w,n.h,n.mh,n.fill,n.stroke,n.sw,n.rows
 /* ---------- bağlantı geometrisi ---------- */
 function anchor(n,side){side=uw(side);const p=anchorL(n,side);return rotOf(n)?rotPt(n,p):p}
 function anchorL(n,side){
+  if(typeof side==='string'&&side.startsWith('q:')&&n.shape!=='pt'){const [,x,y]=side.split(':').map(Number);return [n.x+x*n.w,n.y+y*(n.h||n.mh)]}
   if(n.shape==='pt')return [n.x+n.w/2,n.y+n.h/2]; // serbest uç / birleşim noktası
   if(typeof side==='string'&&side.startsWith('b:')&&BRK.includes(n.shape)){const [,bt,bi]=side.split(':').map(Number),g=brkGeo(n);return [n.x+g.cx(Math.max(0,Math.min(g.c-1,bi))),n.y+(bt?symH(n):0)]}
   if(typeof side==='string'&&side.startsWith('w:')&&n.shape==='nswitch'){const a=swAnchor(n,+side.split(':')[2]);return [a[0],a[1]]}
@@ -2376,15 +2382,16 @@ function edgeGeom(e,hm){
   const A=get(e.a),B=get(e.b);if(!A||!B)return null;
   const [sa,sb]=sidesOf(e,A,B),dr=edir(e),pa=anchor(A,sa),pb=anchor(B,sb);
   if(e.style==='curve'){if(dr==='start'){const g=geom(pb,sb,pa,sa,'curve',true,e.w);return {...g,p1:g.p2,p2:g.p1}}return geom(pa,sa,pb,sb,'curve',dr==='end',e.w)}
-  let pts=e.style==='manual'&&e.way&&e.way.length?manualPts(pa,sa,e.way,pb,sb):e.style==='straight'?[pa,pb]:clean(elbow(pa,nrm(sa),pb,nrm(sb)));
+  let pts=e.style==='manual'&&e.way&&e.way.length?(e.ex?[pa,...e.way.map(q=>[q[0],q[1]]),pb]:manualPts(pa,sa,e.way,pb,sb)):e.style==='straight'?[pa,pb]:clean(elbow(pa,nrm(sa),pb,nrm(sb)));
   if(pts.length<2)pts=[pa,pb];
   if(dr==='start')pts=pts.slice().reverse();
-  const w=e.w,L=9+w*1.6,W=L*.5,arrow=dr!=='none',cut=arrow?L*.75:0;
+  const w=e.w,L=e.al>0?+e.al:9+w*1.6,W=L*.5,arrow=dr!=='none',dot=e.ak==='dot',cut=arrow&&!dot?L*.75:0;
   const end=pts[pts.length-1],prev=pts[pts.length-2];let dir=unit(end[0]-prev[0],end[1]-prev[1]);if(!isFinite(dir[0]))dir=[0,1];
   const draw=pts.map(p=>[p[0],p[1]]);draw[draw.length-1]=[end[0]-dir[0]*cut,end[1]-dir[1]*cut];
   const d=pathFrom(draw,hm&&hm.get(e.id),e.style==='elbow'?10:0,4+w*.9);
   let ad=null;
-  if(arrow){const b=[end[0]-dir[0]*L,end[1]-dir[1]*L],pp=[-dir[1],dir[0]];
+  if(arrow&&dot){const r=r1(L/2);ad=`M${r1(end[0]-r)} ${r1(end[1])}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`}
+  else if(arrow){const b=[end[0]-dir[0]*L,end[1]-dir[1]*L],pp=[-dir[1],dir[0]];
     ad=`M${r1(end[0])} ${r1(end[1])}L${r1(b[0]+pp[0]*W)} ${r1(b[1]+pp[1]*W)}L${r1(b[0]-pp[0]*W)} ${r1(b[1]-pp[1]*W)}Z`}
   return {d,ad,p1:dr==='start'?end:pts[0],p2:dr==='start'?pts[0]:end,pts:draw};
 }
@@ -2398,12 +2405,13 @@ function segX(a,b,c,d){
 }
 function computeHops(){
   if(!hopsOn())return null;const rule=hopRule();
-  const G=[];for(const e of doc.edges){const g=edgeGeom(e,null);if(g&&g.pts)G.push({e,P:g.pts})}
+  const G=[];for(const e of doc.edges){const g=edgeGeom(e,null);if(g&&g.pts){const X=g.pts.map(p=>p[0]),Y=g.pts.map(p=>p[1]);G.push({e,P:g.pts,x0:Math.min(...X),x1:Math.max(...X),y0:Math.min(...Y),y1:Math.max(...Y)})}}
   const map=new Map();
-  for(let i=0;i<G.length;i++){const P=G[i].P,segs=[];let any=false;
+  for(let i=0;i<G.length;i++){const gi=G[i],P=gi.P,segs=[];let any=false;
+    const near=[];for(let j=0;j<G.length;j++){const q=G[j];if(j!==i&&q.x0<=gi.x1&&q.x1>=gi.x0&&q.y0<=gi.y1&&q.y1>=gi.y0)near.push(j)}
     for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],hs=[];
       const hA=Math.abs(a[1]-b[1])<.5,vA=Math.abs(a[0]-b[0])<.5;
-      for(let j=0;j<G.length;j++){if(j===i)continue;const Q=G[j].P;
+      for(const j of near){const Q=G[j].P;
         for(let t=0;t<Q.length-1;t++){const c=Q[t],d=Q[t+1],x=segX(a,b,c,d);if(x==null)continue;
           const hB=Math.abs(c[1]-d[1])<.5,vB=Math.abs(c[0]-d[0])<.5;
           const mine=rule==='h'?(hA&&vB?true:vA&&hB?false:i>j):rule==='v'?(vA&&hB?true:hA&&vB?false:i>j):i>j;if(mine)hs.push(x)}}
@@ -2449,13 +2457,16 @@ function nodeEl(n){
 }
 function render(){
   const fset=S.hits.length?new Set(S.hits.filter(h=>h.b===doc.id).map(h=>h.n)):null,fcur=S.i>=0&&S.hits[S.i]?S.hits[S.i].n:null;
-  const seen=new Set(),deg=new Map();for(const e of doc.edges){deg.set(e.a,(deg.get(e.a)||0)+1);deg.set(e.b,(deg.get(e.b)||0)+1)}
+  const seen=new Set(),same=new Set(),deg=new Map();for(const e of doc.edges){deg.set(e.a,(deg.get(e.a)||0)+1);deg.set(e.b,(deg.get(e.b)||0)+1)}
   doc.nodes.forEach((n,i)=>{
     seen.add(n.id);const el=nodeEl(n);
-    el.className='node sh-'+n.shape+(sel.has(n.id)?' sel':'')+(sel.size===1&&sel.has(n.id)?' solo':'')+(editing===n.id?' editing':'')+((drag&&drag.target&&drag.target.id===n.id)||(route&&route.target&&route.target.id===n.id)?' magnet':'')+(fset&&fset.has(n.id)?' found':'')+(fcur===n.id?' fcur':'')+(drag&&drag.cab===n.id?' magnet':'')+(isL(n)?' locked':'')+(n.lock&&!doc.locked?' lockn':'')+(n.shape==='pt'&&(deg.get(n.id)||0)>=3?' jn':'')+(AR[n.shape]?' ar':'')+(lyLock(n)?' lyl':'')+(n.shape!=='pt'&&(n.w<64||(n.mh||n.h)<36)?' tiny':'');
+    const cls='node sh-'+n.shape+(sel.has(n.id)?' sel':'')+(sel.size===1&&sel.has(n.id)?' solo':'')+(editing===n.id?' editing':'')+((drag&&drag.target&&drag.target.id===n.id)||(route&&route.target&&route.target.id===n.id)?' magnet':'')+(fset&&fset.has(n.id)?' found':'')+(fcur===n.id?' fcur':'')+(drag&&drag.cab===n.id?' magnet':'')+(isL(n)?' locked':'')+(n.lock&&!doc.locked?' lockn':'')+(n.shape==='pt'&&(deg.get(n.id)||0)>=3?' jn':'')+(AR[n.shape]?' ar':'')+(lyLock(n)?' lyl':'')+(n.shape!=='pt'&&(n.w<64||(n.mh||n.h)<36)?' tiny':'');
+    // Visio'dan gelen sabit kutular ve serbest uçlar: değişmediyse yeniden çizilmez
+    const kk=(n.fz||n.shape==='pt')&&!n.link&&editing!==n.id&&(deg.get(n.id)||0)<(n.shape==='pt'?3:1e9)?cls+'|'+(lyVis(n)?1:0)+(n.imgId&&proj.assets[n.imgId]?1:0)+'|'+JSON.stringify(n):null;
+    if(kk&&el.__k===kk){same.add(n.id);return}el.__k=kk;el.className=cls;
     el.style.display=lyVis(n)?'':'none';
-    if(n.shape==='pt'){const j=jnInfo(n);if(j){el.style.setProperty('--jc',j.c);el.style.setProperty('--jr',j.r+'px')}}
-    el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.width=n.w+'px';el.style.minHeight=n.mh+'px';{const r=rotOf(n);el.style.transform=r?`rotate(${r}deg)`:'';el.classList.toggle('rot',!!r)}
+    if(n.shape==='pt'&&(deg.get(n.id)||0)>=3){const j=jnInfo(n);if(j){el.style.setProperty('--jc',j.c);el.style.setProperty('--jr',j.r+'px')}}
+    el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.width=n.w+'px';el.style.minHeight=n.mh+'px';el.style.height=n.fz?n.mh+'px':'';el.classList.toggle('tiny',!!n.fz&&Math.min(n.w,n.mh)<26);{const r=rotOf(n);el.style.transform=r?`rotate(${r}deg)`:'';el.classList.toggle('rot',!!r)}
     const t=el.children[1],p=pads(n);
     const vt=isVt(n);el.classList.toggle('vt',vt);
     if(vt){const q=vpads(n);t.style.cssText=`font:${fontCss(n)};line-height:1.3;color:${n.tc};text-align:${n.al};writing-mode:vertical-rl;height:${n.mh}px;width:auto;max-width:none;padding:${q.t}px ${q.r}px ${q.b}px ${q.l}px`+(n.vt==='up'?';transform:rotate(180deg)':'')+(n.vt==='stack'?';text-orientation:upright;overflow-wrap:break-word':'')}
@@ -2481,8 +2492,8 @@ function render(){
   const place=(list,cont)=>list.forEach((n,i)=>{const el=nodeEls.get(n.id);if(cont.children[i]!==el)cont.insertBefore(el,cont.children[i]||null)});
   placeLy(doc.nodes.filter(effBack),nodesB);placeLy(doc.nodes.filter(n=>!effBack(n)),nodesL,true);
   for(const [id,el] of nodeEls)if(!seen.has(id)){el.remove();nodeEls.delete(id)}
-  for(const n of doc.nodes)n.h=nodeEls.get(n.id).offsetHeight||n.mh;
-  for(const n of doc.nodes){
+  for(const n of doc.nodes)n.h=n.fz?n.mh:same.has(n.id)?n.h:nodeEls.get(n.id).offsetHeight||n.mh;
+  for(const n of doc.nodes){if(same.has(n.id))continue;
     const svg=nodeEls.get(n.id).firstChild,sp=shapePaths(n.shape,n.w,n.h,n.sw);
     svg.setAttribute('width',n.w);svg.setAttribute('height',n.h);
     const f=svg.firstChild,x=svg.children[1];
@@ -2513,16 +2524,20 @@ function render(){
   {const z=$('#zLock');z.classList.toggle('on',!!doc.locked);z.title=doc.locked?'Tablonun kilidini aç (Ctrl+Shift+L)':'Tabloyu kilitle (Ctrl+Shift+L)';z.setAttribute('aria-pressed',!!doc.locked)}
   syncMode();
 }
+// yalnız değişen çizgiler yeniden çizilir (binlerce çizgide sürükleme akıcı kalsın)
+function putEdges(sv,arr){const o=sv.__a;sv.__a=arr;if(!o||o.length!==arr.length||sv.children.length!==arr.length){sv.innerHTML=arr.join('');return}
+  const ch=[];for(let i=0;i<arr.length;i++)if(o[i]!==arr[i])ch.push(i);if(!ch.length)return;if(ch.length>arr.length/2){sv.innerHTML=arr.join('');return}
+  const t=document.createElementNS('http://www.w3.org/2000/svg','svg');t.innerHTML=ch.map(i=>arr[i]).join('');const nw=[...t.children],K=ch.map(i=>sv.children[i]);K.forEach((c,k)=>c.replaceWith(nw[k]))}
 function renderEdges(){
-  let h='';const hm=computeHops(),multi=LYS().length>1,H={};
+  let h='';const hm=computeHops(),multi=LYS().length>1,H={},one=[];
   for(const e of doc.edges){
     if(drag&&drag.type==='rec'&&drag.eid===e.id)continue;
     if(!eVis(e))continue;const g=edgeGeom(e,hm);if(!g)continue;
     h+=`<g class="edge${selEdge===e.id?' sel':''}${eLockL(e)?' lyl':''}" data-eid="${e.id}"${eOp(e)<1?` opacity="${eOp(e)}"`:''}><path class="hit" d="${g.d}"/><path class="ln" d="${g.d}" fill="none" stroke="${e.color}" stroke-width="${e.w}" stroke-linejoin="round" stroke-linecap="round"${e.dash?` stroke-dasharray="${e.w*3.5} ${e.w*3}"`:''}/>${g.ad?`<path d="${g.ad}" fill="${e.color}" stroke="${e.color}" stroke-width="1" stroke-linejoin="round"/>`:''}</g>`;
-    if(multi){const k=eLy(e).id;H[k]=(H[k]||'')+h;h=''}
+    if(multi){const k=eLy(e).id;(H[k]||(H[k]=[])).push(h)}else one.push(h);h='';
   }
-  edgesSvg.innerHTML=multi?'':h;
-  for(const sv of nodesL.querySelectorAll(':scope>svg.lye'))sv.innerHTML=multi?(H[sv.dataset.ly]||''):'';
+  putEdges(edgesSvg,one);
+  for(const sv of nodesL.querySelectorAll(':scope>svg.lye'))putEdges(sv,H[sv.dataset.ly]||[]);
 }
 function renderOverlay(){
   let h='';const z=view.z;
@@ -3853,7 +3868,7 @@ vp.addEventListener('pointermove',e=>{lastPtr=[e.clientX,e.clientY];if(!rulRaf)r
     drag.cab=null;if(!e.altKey)for(const id of drag.start.keys()){const n=get(id);if(n&&(isRackDev(n)||n.shape==='pc')&&!drag.start.has((cabOf(n)||{}).id)){const C=snapRack(n);if(C)drag.cab=C.id}}
     render();return}
   if(drag.type==='rz'){const dx=(e.clientX-drag.sx)/view.z,dy=(e.clientY-drag.sy)/view.z;drag.moved=true;
-    const n=get(drag.id);{const ar_=!!AR[n.shape],sn=ar_?(v=>SNAPG?Math.round(v/5)*5:Math.round(v*10)/10):snap10;n.w=Math.max(ar_?10:40,sn(drag.w0+dx));n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy))}render();return}
+    const n=get(drag.id);{const ar_=!!AR[n.shape],sn=ar_?(v=>SNAPG?Math.round(v/5)*5:Math.round(v*10)/10):snap10;n.w=Math.max(n.fz?3:ar_?10:40,sn(drag.w0+dx));n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:n.fz?3:24,sn(drag.h0+dy))}render();return}
   if(drag.type==='conn'||drag.type==='rec'){drag.p=toWorld(e.clientX,e.clientY);
     if(drag.sp&&Math.hypot(e.clientX-drag.sp[0],e.clientY-drag.sp[1])>5)drag.moved=true;
     drag.target=hitTarget(drag.p,drag.fixed);render();return}
@@ -4342,116 +4357,161 @@ async function readVsdx(file,opt){opt=opt||{};
     const ps=kid(pg,'PageSheet');let PW=8.5,PH=11;if(ps)for(const c of kids(ps,'Cell')){if(c.getAttribute('N')==='PageWidth')PW=num(c.getAttribute('V'),PW);if(c.getAttribute('N')==='PageHeight')PH=num(c.getAttribute('V'),PH)}
     const pd=new DOMParser().parseFromString(xml,'application/xml');partOf.set(pd,{path,rels:prs});
     const B={id:uid('b'),name:pg.getAttribute('NameU')||pg.getAttribute('Name')||('Sayfa '+(boards.length+1)),nodes:[],edges:[],view:null,bg:null};
-    const idMap={},lines=[];
-    const walk=async(shapesEl,tf,parentMaster)=>{
-      for(const sh of kids(shapesEl,'Shape')){
-        const mid=sh.getAttribute('Master'),M=mid?masters[mid]:parentMaster;
-        const mshape=M?(sh.getAttribute('MasterShape')?M.byId[sh.getAttribute('MasterShape')]:(mid?M.top:null)):null;
-        const S=vShape(sh,mshape),c=S.cells;
-        const w=num(c.Width,0),h=num(c.Height,0),pinX=num(c.PinX,0),pinY=num(c.PinY,0),lx=num(c.LocPinX,w/2),ly=num(c.LocPinY,h/2),ang=num(c.Angle,0);
-        const ca=Math.cos(ang),sa=Math.sin(ang);
-        const toPage=(x,y)=>{const dx=x-lx,dy=y-ly;return tf(pinX+dx*ca-dy*sa,pinY+dx*sa+dy*ca)};
-        const type=sh.getAttribute('Type')||'Shape';
-        const geos=Object.entries(S.secs).filter(([k])=>k.startsWith('Geometry'));
-        let oneD=type!=='Group'&&is1D(c);
+    // Visio'daki yerleşim birebir korunur: boyutlar yuvarlanıp büyütülmez, çizgi uçları yerinden oynatılmaz
+    const idMap={},lines=[],hidLy=new Set(),r2=v=>Math.round(v*100)/100;let zc=0;const zOf=new Map();
+    if(ps)for(const sec of kids(ps,'Section'))if(sec.getAttribute('N')==='Layer')for(const r of kids(sec,'Row'))if(kids(r,'Cell').some(c=>c.getAttribute('N')==='Visible'&&c.getAttribute('V')==='0'))hidLy.add(r.getAttribute('IX'));
+    const put=(n,z)=>{zOf.set(n.id,z==null?++zc:z);B.nodes.push(n);return n};
+    const styOf=(sh,mshape,c)=>(name,kind)=>{if(c[name]!=null&&c[name]!=='Themed')return c[name];const sid=sh.getAttribute(kind+'Style')??(mshape&&mshape.getAttribute(kind+'Style'));return styleCell(ctx.styles,sid,name,kind)};
+    const mix=(hex,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(hex.slice(k,k+2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join('');
+    const chOf=S=>{const C=S.secs['Character'],P=S.secs['Paragraph'],ch=C&&(C.rows['0']||Object.values(C.rows)[0]),pa=P&&(P.rows['0']||Object.values(P.rows)[0]);
+      const st=ch?num(ch.c.Style,0):0,f=ch&&ch.c.Font||'',ff=FONTS.find(x=>x.toLowerCase()===f.toLowerCase())||(/^themed$|^\d*$/i.test(f)?'Calibri':/times|serif|roman|cambria/i.test(f)?'Times New Roman':/courier|consol|mono/i.test(f)?'Courier New':'Arial');
+      return {fs:ch&&ch.c.Size?Math.max(2,r2(num(ch.c.Size,.1111)*PXI)):10.67,b:!!(st&1),i:!!(st&2),ff,al:pa&&pa.c.HorzAlign==='0'?'left':pa&&pa.c.HorzAlign==='2'?'right':'center',tc:vColor(ch&&ch.c.Color)||'#000000'}};
+    // yazı kutuya sığmıyorsa (yazı tipi farkı) biraz küçültülür; kutu büyümez
+    const fitFs=(n,W,H)=>{const f0=n.fs;for(let k=0;k<14;k++){const L=wrapLines(n,W),whole=L.join('').replace(/\s/g,'').length===n.text.replace(/\s/g,'').length&&n.text.split(/\s+/).every(w=>L.some(l=>l.includes(w)));
+      if((whole&&(L.length<=n.text.split('\n').length||L.length*n.fs*1.2<=H+1))||n.fs<=f0*.55)return;n.fs=r2(n.fs*.95)}};
+    const q90=a=>{const d=((-a*180/Math.PI)%360+360)%360,q=Math.round(d/90)*90;return {rot:q%360,off:Math.abs(d-q)}};
+    // serbest yazı: merkezi (px) ve genişliği verilen, zeminsiz metin
+    const textAt=(S,cx,cy,W,H,ang,z,grp)=>{const t=chOf(S),n=mkNode({shape:'text',text:S.text,...t,fill:'none',sw:0,fz:1}),q=q90(ang);
+      const one=Math.max(...S.text.split('\n').map(l=>wrapLines({...n,text:l},1e6).length?txtW(n,l):0))+4;
+      let w=W,x0=0;if(W<one){const lines=wrapLines(n,Math.max(4,W-2)),broken=S.text.split(/\s+/).some(wd=>!lines.some(l=>l.includes(wd)));if(broken||W<8||lines.length*n.fs*1.2>H+1){w=one;x0=n.al==='left'?(one-W)/2:n.al==='right'?(W-one)/2:0}}
+      n.w=r2(Math.max(4,w));const nl=wrapLines(n,Math.max(4,n.w-2)).length;n.mh=r2(Math.max(4,nl*n.fs*1.3));const rd=q.rot*Math.PI/180;cx+=x0*Math.cos(rd);cy+=x0*Math.sin(rd);
+      n.h=n.mh;n.x=r2(cx-n.w/2);n.y=r2(cy-n.mh/2);if(q.rot)n.rot=q.rot;if(grp)n.grp=grp;return put(n,z)};
+    const txtW=(n,l)=>{const cv=ctx.cv||(ctx.cv=document.createElement('canvas').getContext('2d'));cv.font=fontCss(n);return cv.measureText(l).width};
+    const walk=async(list,tf,pMaster,pAng,grp)=>{
+      for(const [sh,cm0] of list){
+        if(sh.getAttribute('Type')==='Guide'||sh.getAttribute('Del')==='1')continue;
+        const mid=sh.getAttribute('Master'),M=mid?masters[mid]:pMaster;
+        const mshape=cm0||(M?(sh.getAttribute('MasterShape')?M.byId[sh.getAttribute('MasterShape')]:(mid?M.top:null)):null);
+        const S=vShape(sh,mshape),c=S.cells,id=sh.getAttribute('ID');
+        if(c.LayerMember&&hidLy.size&&c.LayerMember.split(';').every(l=>hidLy.has(l)))continue;
+        if(c.HideText==='1')S.text='';if(!S.text.trim())S.text='';
+        const w=num(c.Width,0),h=num(c.Height,0),mat=localM(c),toPage=(x,y)=>tf(...MP(mat,x,y)),px=(x,y)=>{const q=toPage(x,y);return [q[0]*PXI,(PH-q[1])*PXI]};
+        const ang=pAng+num(c.Angle,0);
+        const type=sh.getAttribute('Type')||'Shape',isGroup=type==='Group',sty=styOf(sh,mshape,c);
+        const geos=Object.entries(S.secs).filter(([k])=>k.startsWith('Geometry')),vis=geos.filter(([,g])=>g.cells.NoShow!=='1');
+        const tw=num(c.TxtWidth,w),th=num(c.TxtHeight,h),tpx=num(c.TxtPinX,w/2),tpy=num(c.TxtPinY,h/2),tlx=num(c.TxtLocPinX,tw/2),tly=num(c.TxtLocPinY,th/2),ta=num(c.TxtAngle,0);
+        const tcx=tpx+(tw/2-tlx)*Math.cos(ta)-(th/2-tly)*Math.sin(ta),tcy=tpy+(tw/2-tlx)*Math.sin(ta)+(th/2-tly)*Math.cos(ta);
+        const addText=z=>{const va=c.VerticalAlign??styleCell(ctx.styles,sh.getAttribute('TextStyle'),'VerticalAlign','Text'),t=chOf(S);let ox=0,oy=0;
+          if(va==='0'||va==='2'){const nl=S.text.split('\n').length,d=(th*PXI-nl*t.fs*1.3)/2/PXI;if(d>0){const s=va==='0'?1:-1;ox=-Math.sin(ta)*d*s;oy=Math.cos(ta)*d*s}}
+          const p=px(tcx+ox,tcy+oy);return textAt(S,p[0],p[1],tw*PXI,th*PXI,ang+ta,z,grp)};
+        let oneD=!isGroup&&type!=='Foreign'&&is1D(c);
         // 2 boyutlu ama açık, dolgusuz tek bir çoklu çizgi de çizgidir (ör. WorkDraw'dan çıkan çizgiler)
-        if(!oneD&&type==='Shape'&&geos.length===1&&geos[0][1].cells.NoFill==='1'&&!S.text){const rows=Object.values(geos[0][1].rows).filter(r=>!r.del);
-          if(rows.length>=2&&rows.every(r=>/^(Rel)?(MoveTo|LineTo)$/.test(r.T||''))){const f=rows[0].c,l=rows[rows.length-1].c;if(Math.abs(num(f.X,0)-num(l.X,0))>1e-4||Math.abs(num(f.Y,0)-num(l.Y,0))>1e-4)oneD=true}}
+        if(!oneD&&type==='Shape'&&vis.length===1&&!S.text&&!(S.secs['User']&&S.secs['User'].rows['wdShape'])){const rows=Object.values(vis[0][1].rows).filter(r=>!r.del);
+          if(rows.length>=2&&rows.every(r=>/^(Rel)?(MoveTo|LineTo)$/.test(r.T||''))){const f=rows[0].c,l=rows[rows.length-1].c,open=Math.abs(num(f.X,0)-num(l.X,0))>1e-4||Math.abs(num(f.Y,0)-num(l.Y,0))>1e-4;
+            if((open&&(vis[0][1].cells.NoFill==='1'||rows.length===2))||w<.011||h<.011)oneD=true}}
         if(oneD){ // çizgi / bağlayıcı
-          let pts=[];
-          for(const [,g] of geos){if(g.cells.NoShow==='1')continue;for(const [,r] of Object.entries(g.rows).sort((a,b)=>num(a[0],0)-num(b[0],0))){if(r.del)continue;
-            let x=num(r.c.X,NaN),y=num(r.c.Y,NaN);if(/^Rel/.test(r.T||'')){x*=w;y*=h}if(isFinite(x)&&isFinite(y))pts.push(toPage(x,y))}break}
-          if(pts.length<2)pts=[tf(num(c.BeginX,0),num(c.BeginY,0)),tf(num(c.EndX,0),num(c.EndY,0))];
-          lines.push({id:sh.getAttribute('ID'),pts,c,text:S.text});continue}
-        const isGroup=type==='Group';
+          if(num(sty('LinePattern','Line'),1)!==0)for(const [,g] of vis){const curved=Object.values(g.rows).some(r=>/NURBS|Spline|Bez|Polyline/.test(r.T||''));let pts=[];
+            if(curved){const sb=geomPaths(g,w,h)[0];if(sb)pts=sb.map(q=>px(q[0],q[1]))}
+            else for(const [,r] of Object.entries(g.rows).sort((a,b)=>num(a[0],0)-num(b[0],0))){if(r.del)continue;let x=num(r.c.X,NaN),y=num(r.c.Y,NaN);if(/^Rel/.test(r.T||'')){x*=w;y*=h}if(!isFinite(x)||!isFinite(y))continue;if(/MoveTo/.test(r.T||'')&&pts.length)break;pts.push(px(x,y))}
+            if(pts.length<2)continue;lines.push({id,pts,c,sty,grp,z:++zc});break}
+          else ++zc;
+          if(!vis.length&&!geos.length&&c.BeginX!=null){const f=(x,y)=>{const q=tf(x,y);return [q[0]*PXI,(PH-q[1])*PXI]};lines.push({id,pts:[f(num(c.BeginX,0),num(c.BeginY,0)),f(num(c.EndX,0),num(c.EndY,0))],c,sty,grp,z:++zc})}
+          if(S.text)addText();continue}
         const nm=(M&&M.name||sh.getAttribute('NameU')||'').toLowerCase();
-        const corners=[toPage(0,0),toPage(w,0),toPage(w,h),toPage(0,h)];
-        const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1]);
-        const box={x:Math.min(...xs)*PXI,y:(PH-Math.max(...ys))*PXI,w:(Math.max(...xs)-Math.min(...xs))*PXI,h:(Math.max(...ys)-Math.min(...ys))*PXI};
-        // alt şekilleri sade kutu/çizgi olan gruplar açılır; diğer gruplar (cihaz çizimleri) tek parça çizim olur
-        const childList=el=>{const inner=kid(el,'Shapes');return inner?kids(inner,'Shape').map(ch=>[ch,M&&ch.getAttribute('MasterShape')?M.byId[ch.getAttribute('MasterShape')]:null])
-          :(mshape&&kid(mshape,'Shapes')?kids(kid(mshape,'Shapes'),'Shape').map(ch=>[ch,null]):[])};
-        const simpleChild=([ch,cm])=>{const cs=vShape(ch,cm);return is1D(cs.cells)||(!kid(ch,'Shapes')&&(ch.getAttribute('Type')||'Shape')==='Shape'&&!ch.getAttribute('Master')&&isSimpleV(cs))};
-        const kidsL=isGroup?childList(sh):[];
-        const flat=isGroup&&!mid&&kid(sh,'Shapes')&&kidsL.length>0&&kidsL.every(simpleChild)&&kidsL.some(([ch,cm])=>!!vShape(ch,cm).text);
-        if(flat){const inner=kid(sh,'Shapes');await walk(inner,(x,y)=>{const dx=x-lx,dy=y-ly;return tf(pinX+dx*ca-dy*sa,pinY+dx*sa+dy*ca)},M);if(!S.text)continue}
-        if(box.w<1&&box.h<1&&!isGroup)continue;
-        let n;
+        const cs=[px(0,0),px(w,0),px(w,h),px(0,h)],xs=cs.map(p=>p[0]),ys=cs.map(p=>p[1]);
+        const box={x:Math.min(...xs),y:Math.min(...ys)};box.w=Math.max(...xs)-box.x;box.h=Math.max(...ys)-box.y;
+        const inner=kid(sh,'Shapes'),kidsL=!isGroup?[]:inner?kids(inner,'Shape').map(ch=>[ch,M&&ch.getAttribute('MasterShape')?M.byId[ch.getAttribute('MasterShape')]:null])
+          :(mshape&&kid(mshape,'Shapes')?kids(kid(mshape,'Shapes'),'Shape').map(ch=>[ch,null]):[]);
         const wdU=S.secs['User']&&S.secs['User'].rows['wdShape'];
         const boxLike=isGroup&&!!mid&&kidsL.length<=2&&kidsL.every(([ch,cm])=>!kid(ch,'Shapes')&&isSimpleV(vShape(ch,cm)));
-        if(!flat&&type!=='Foreign'&&!wdU&&!boxLike&&(isGroup||!isSimpleV(S))){
-          let res=null;try{res=await shapeSvg(sh,mshape,M,ctx)}catch(_){res=null}
+        // içinde yazı olan gruplar parçalarına açılır (yazılar düzenlenebilir kalır, parçalar gruplu gelir); yazısız çizimler tek resim olur
+        const hasTxt=(el,mel)=>{const t=kid(el,'Text')||(mel&&kid(mel,'Text'));if(t&&t.textContent.trim())return true;const a=kid(el,'Shapes')||(mel&&kid(mel,'Shapes'));return a?[...a.getElementsByTagName('Text')].some(x=>x.textContent.trim()):false};
+        const open=isGroup&&!wdU&&!boxLike&&kidsL.length>0&&kidsL.some(([ch,cm])=>hasTxt(ch,cm));
+        if(box.w<.5&&box.h<.5&&!isGroup){if(S.text)addText();continue}
+        const g0=open?(grp||uid('g')):grp,fin=n=>{if(g0)n.grp=g0;put(n);if(id)idMap[id]=n.id;return n};
+        const finish=async()=>{if(!open)return;const k0=B.nodes.length;await walk(kidsL,(x,y)=>toPage(x,y),M,ang,g0);
+          if(!idMap[id]){let best=null;for(const n of B.nodes.slice(k0))if(n.shape!=='text'&&(!best||n.w*n.mh>best.w*best.mh))best=n;if(best)idMap[id]=best.id}
+          if(isGroup&&S.text&&!vis.length)addText()};
+        if(open&&!vis.length){await finish();continue}
+        const straight=q90(ang).off<.6;
+        // bilinen IT şekilleri: yalnız çizimdeki boyutu bizim sembolümüze yakınsa sembole dönüşür (yoksa komşularının üstüne taşar)
+        const it=wdU||open?null:/switch|hub/.test(nm)?'nswitch':/server|sunucu/.test(nm)?'server':/\bpc\b|workstation|desktop|computer|bilgisayar|laptop/.test(nm)?'pc':null;
+        const simple=isSimpleV(S)&&straight&&(!isGroup||boxLike||open);
+        if(type!=='Foreign'&&!wdU&&!simple){
+          let res=null;try{res=await shapeSvg(sh,mshape,M,ctx,open)}catch(_){res=null}
           if(res){const aid=uid('a');assets[aid]=svgUrl(res.svg);
-            const cs=[toPage(res.bx0,res.by0),toPage(res.bx1,res.by0),toPage(res.bx1,res.by1),toPage(res.bx0,res.by1)],cx=cs.map(p=>p[0]),cy=cs.map(p=>p[1]);
-            box.x=Math.min(...cx)*PXI;box.y=(PH-Math.max(...cy))*PXI;box.w=(Math.max(...cx)-Math.min(...cx))*PXI;box.h=(Math.max(...cy)-Math.min(...cy))*PXI;
-            n=mkNode({shape:'image',imgId:aid,ar:box.h/Math.max(1,box.w),w:Math.max(4,Math.round(box.w)),mh:Math.max(4,Math.round(box.h)),fill:'none',sw:0,text:''});n.x=Math.round(box.x);n.y=Math.round(box.y);
-            const g=rackGuess(res.wIn,res.hIn);if(g){n.rdev=1;n.ru=g.ru;n.rw=g.rw}
-            B.nodes.push(n);idMap[sh.getAttribute('ID')]=n.id;
-            if(S.text){const ch=S.secs['Character']&&(S.secs['Character'].rows['0']||Object.values(S.secs['Character'].rows)[0]);
-              const fs=ch&&ch.c.Size?Math.max(8,Math.round(num(ch.c.Size,.1667)*PXI)):13,tpy=num(c.TxtPinY,h/2);
-              const t=mkNode({shape:'text',text:S.text,fs,fill:'none',sw:0,w:Math.max(80,Math.round(box.w)),mh:Math.round(fs*1.6)});
-              t.x=Math.round(box.x+box.w/2-t.w/2);t.y=Math.round(tpy<0?box.y+box.h+4:tpy>h?box.y-t.mh-4:box.y+box.h/2-t.mh/2);B.nodes.push(t)}
-            continue}}
-        // bilinen IT şekilleri kendi sembolümüze dönüşür
-        const it=wdU?null:/switch|hub/.test(nm)?'nswitch':/server|sunucu/.test(nm)?'server':/\bpc\b|workstation|desktop|computer|bilgisayar|laptop/.test(nm)?'pc':/\brack\b|cabinet|kabin/.test(nm)?'rackcab':null;
-        if(it&&it!=='rackcab'){const def=SYMDEF[it];n=mkNode({...def,shape:it,fill:'none',text:S.text||def.text});n.w=it==='pc'?Math.max(40,Math.min(90,Math.round(box.w))):Math.max(300,Math.round(box.w));n.mh=symMinH(n);n.x=box.x;n.y=box.y;
-          if(it==='pc'&&box.h>n.mh)n.y=box.y+box.h-n.mh}
-        else if(type==='Foreign'){const fd=kid(sh,'ForeignData'),r=fd&&kid(fd,'Rel'),rid=r&&(r.getAttributeNS(RNS,'id')||r.getAttribute('r:id')),mt=rid&&prs[rid];
+            const q=[px(res.bx0,res.by0),px(res.bx1,res.by0),px(res.bx1,res.by1),px(res.bx0,res.by1)],qx=q.map(p=>p[0]),qy=q.map(p=>p[1]),x0=Math.min(...qx),y0=Math.min(...qy);
+            const sw=(res.bx1-res.bx0)*PXI,shh=(res.by1-res.by0)*PXI,qa=q90(ang),n=mkNode({shape:'image',imgId:aid,ar:shh/Math.max(.01,sw),w:r2(Math.max(1,sw)),mh:r2(Math.max(1,shh)),fill:'none',sw:0,text:'',fz:1});
+            // çizim kendi yönünde saklanır; sayfadaki dönüş/ayna resmin içine işlenir
+            const X1=Math.max(...qx),Y1=Math.max(...qy),flip=c.FlipX==='1'||c.FlipY==='1'||pAng!==0;
+            if(qa.off>.6||flip||qa.rot){const vb=/viewBox="([^"]+)"/.exec(res.svg)[1].split(' ').map(Number),A=px(res.bx0,res.by1),Bx=px(res.bx1,res.by1),C=px(res.bx0,res.by0);
+              const a=(Bx[0]-A[0])/vb[2],b=(Bx[1]-A[1])/vb[2],cc=(C[0]-A[0])/vb[3],d=(C[1]-A[1])/vb[3],W2=X1-x0,H2=Y1-y0,bdy=res.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+              assets[aid]=svgUrl(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${r2(W2)} ${r2(H2)}" width="${Math.max(1,Math.round(W2))}" height="${Math.max(1,Math.round(H2))}"><g transform="matrix(${[a,b,cc,d,A[0]-x0-(a*vb[0]+cc*vb[1]),A[1]-y0-(b*vb[0]+d*vb[1])].map(v=>Math.round(v*1e5)/1e5).join(' ')})">${bdy}</g></svg>`);
+              n.w=r2(Math.max(1,W2));n.mh=r2(Math.max(1,H2));n.ar=n.mh/n.w}
+            n.h=n.mh;n.x=r2(x0);n.y=r2(y0);const g=rackGuess(res.wIn,res.hIn);if(g&&!open){n.rdev=1;n.ru=g.ru;n.rw=g.rw}
+            fin(n);if(isGroup&&!open)for(const x of sh.getElementsByTagName('Shape'))idMap[x.getAttribute('ID')]=n.id;
+            await finish();if(S.text&&vis.length)addText();else if(S.text&&!isGroup)addText();else if(S.text&&!open)addText();continue}
+          if(isGroup||!vis.length||!straight){await finish();if(S.text)addText();continue}}
+        let n;const IW={nswitch:300,server:300,pc:40};
+        if(it&&box.w>=IW[it]*.85&&(it!=='pc'||box.w<=130)&&box.h>=symMinH({...SYMDEF[it],shape:it,w:box.w,mh:1})*.7){const def=SYMDEF[it];n=mkNode({...def,shape:it,fill:'none',text:S.text||def.text});n.w=it==='pc'?Math.max(40,Math.min(90,Math.round(box.w))):Math.max(300,Math.round(box.w));n.mh=symMinH(n);n.x=box.x;n.y=box.y;
+          if(it==='pc'&&box.h>n.mh)n.y=box.y+box.h-n.mh;n.x=r2(n.x);n.y=r2(n.y);fin(n);continue}
+        if(type==='Foreign'){
           let made=false;
           // WorkDraw'dan çıkmış sembol: aslına döner
-          const u=S.secs['User']&&S.secs['User'].rows['wdShape'];
-          if(u&&u.c.Value){try{const o=JSON.parse(u.c.Value);if(SYMDEF[o.shape]){n=mkNode({...SYMDEF[o.shape],...Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null)),fill:'none'});n.w=Math.round(box.w);n.mh=symFixed(n)?symMinH(n):Math.round(box.h);n.x=box.x;n.y=box.y;if(n.shape==='rackcab')n.back=true;made=true}}catch(_){}}
-          if(!made&&mt){const p2=pathJoin(path,mt.t),f=z.file(p2);if(f&&/\.(png|jpe?g|gif|bmp|svg)$/i.test(p2)){
-            const b64=await f.async('base64'),ext=p2.split('.').pop().toLowerCase(),mime=ext==='jpg'?'jpeg':ext==='svg'?'svg+xml':ext;
-            const aid=uid('a');assets[aid]='data:image/'+mime+';base64,'+b64;
-            n=mkNode({shape:'image',imgId:aid,ar:box.h/Math.max(1,box.w),w:Math.round(box.w),mh:Math.round(box.h),fill:'none',sw:0,text:''});n.x=box.x;n.y=box.y;made=true}}
-          if(!made)continue}
-        else{
-          let shape='rect',hasLine=false,G=geos,c=S.cells;
-          // ana şekilden gelen gruplar: çerçeve alt şekildedir
-          if(isGroup&&!geos.some(([,g])=>g.cells.NoShow!=='1')){
-            const inner=kid(sh,'Shapes'),list=inner?kids(inner,'Shape').map(ch=>vShape(ch,M&&ch.getAttribute('MasterShape')?M.byId[ch.getAttribute('MasterShape')]:null))
-              :(mshape&&kid(mshape,'Shapes')?kids(kid(mshape,'Shapes'),'Shape').map(ch=>vShape(ch,null)):[]);
-            const sub=list.find(x=>Object.entries(x.secs).some(([k,g])=>k.startsWith('Geometry')&&g.cells.NoShow!=='1'));
-            if(sub){G=Object.entries(sub.secs).filter(([k])=>k.startsWith('Geometry'));c={...sub.cells};
-              for(const k of ['FillForegnd','FillPattern','LineColor','LinePattern','LineWeight','Rounding'])if(S.cells[k]!=null)c[k]=S.cells[k];
-              if(!S.secs['Character']&&sub.secs['Character'])S.secs['Character']=sub.secs['Character']}}
-          for(const [,g] of G){if(g.cells.NoShow==='1')continue;const rows=Object.values(g.rows).filter(r=>!r.del);
-            if(rows.some(r=>r.T==='Ellipse'))shape='ellipse';
-            else if(rows.length===5||rows.length===6){const P=rows.filter(r=>/LineTo|MoveTo/.test(r.T||'')).map(r=>{let x=num(r.c.X,0),y=num(r.c.Y,0);if(/^Rel/.test(r.T||'')){x*=w;y*=h}return [x/(w||1),y/(h||1)]});
-              const near=(a,b)=>P.some(p=>Math.abs(p[0]-a)<.08&&Math.abs(p[1]-b)<.08);
-              if(near(.5,0)&&near(1,.5)&&near(.5,1)&&near(0,.5))shape='diamond'}
-            if(g.cells.NoLine!=='1')hasLine=true;break}
-          if(!G.length||G.every(([,g])=>g.cells.NoShow==='1'))shape=S.text?'text':'rect';
-          if(shape==='rect'&&num(c.Rounding,0)>0)shape=num(c.Rounding,0)*PXI>=Math.min(box.w,box.h)/2-1?'pill':'round';
-          if(/ellipse|circle|daire|elips/.test(nm))shape='ellipse';else if(/diamond|decision|karar|karo|mekik/.test(nm))shape='diamond';
-          const ch=S.secs['Character']&&(S.secs['Character'].rows['0']||Object.values(S.secs['Character'].rows)[0]),pa=S.secs['Paragraph']&&(S.secs['Paragraph'].rows['0']||Object.values(S.secs['Paragraph'].rows)[0]);
-          const fs=ch&&ch.c.Size?Math.max(6,Math.round(num(ch.c.Size,.1667)*PXI)):14,st=ch?num(ch.c.Style,0):0;
-          const fp=num(c.FillPattern,1),lp=num(c.LinePattern,1);
-          const col=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v.toLowerCase():null;
-          n=mkNode({shape,text:S.text,w:Math.max(20,Math.round(box.w)),mh:Math.max(shape==='text'?16:20,Math.round(box.h)),fs,b:!!(st&1),i:!!(st&2),
-            al:pa&&pa.c.HorzAlign==='0'?'left':pa&&pa.c.HorzAlign==='2'?'right':'center',tc:col(ch&&ch.c.Color)||'#1c2230',
-            fill:shape==='text'||fp===0?'none':(col(c.FillForegnd)||'#ffffff'),stroke:col(c.LineColor)||'#1c2230',
-            sw:shape==='text'||lp===0||!hasLine?0:Math.max(1,Math.round(num(c.LineWeight,.01)*PXI*10)/10)});
-          n.x=box.x;n.y=box.y}
-        n.x=Math.round(n.x);n.y=Math.round(n.y);B.nodes.push(n);idMap[sh.getAttribute('ID')]=n.id}
+          if(wdU&&wdU.c.Value){try{const o=JSON.parse(wdU.c.Value);if(SYMDEF[o.shape]){n=mkNode({...SYMDEF[o.shape],...Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null)),fill:'none'});n.w=Math.round(box.w);n.mh=symFixed(n)?symMinH(n):Math.round(box.h);n.x=box.x;n.y=box.y;if(n.shape==='rackcab')n.back=true;made=true}}catch(_){}}
+          if(!made){const src=await ctx.img(sh)||(mshape&&await ctx.img(mshape));if(src){const aid=uid('a');assets[aid]=src;
+            n=mkNode({shape:'image',imgId:aid,ar:box.h/Math.max(.01,box.w),w:r2(box.w),mh:r2(box.h),fill:'none',sw:0,text:'',fz:1});n.x=box.x;n.y=box.y;made=true}}
+          if(!made)continue;n.x=r2(n.x);n.y=r2(n.y);fin(n);if(S.text)addText();continue}
+        let shape='rect',hasLine=false,noFill=false,G=vis,cc=c,sF=sty;
+        // ana şekilden gelen gruplar: çerçeve alt şekildedir
+        if(boxLike&&!vis.length){for(const [ch,cm] of kidsL){const x=vShape(ch,cm),v=Object.entries(x.secs).filter(([k,g])=>k.startsWith('Geometry')&&g.cells.NoShow!=='1');
+            if(!v.length)continue;G=v;cc={...x.cells};for(const k of ['FillForegnd','FillPattern','LineColor','LinePattern','LineWeight','Rounding'])if(c[k]!=null)cc[k]=c[k];sF=styOf(ch,cm,cc);
+            if(!S.text)S.text=x.text;if(!S.secs['Character']&&x.secs['Character'])S.secs['Character']=x.secs['Character'];break}}
+        for(const [,g] of G){const rows=Object.values(g.rows).filter(r=>!r.del);
+          if(rows.some(r=>r.T==='Ellipse'))shape='ellipse';
+          else if(rows.length===5||rows.length===6){const P=rows.filter(r=>/LineTo|MoveTo/.test(r.T||'')).map(r=>{let x=num(r.c.X,0),y=num(r.c.Y,0);if(/^Rel/.test(r.T||'')){x*=w;y*=h}return [x/(w||1),y/(h||1)]});
+            const near=(a,b)=>P.some(p=>Math.abs(p[0]-a)<.08&&Math.abs(p[1]-b)<.08);
+            if(near(.5,0)&&near(1,.5)&&near(.5,1)&&near(0,.5))shape='diamond'}
+          if(g.cells.NoLine!=='1')hasLine=true;if(g.cells.NoFill==='1')noFill=true;break}
+        if(!G.length){if(S.text)addText();await finish();continue}
+        if(shape==='rect'&&num(cc.Rounding,0)*PXI>1.5)shape=num(cc.Rounding,0)*PXI>=Math.min(box.w,box.h)/2-1?'pill':'round';
+        if(shape==='rect'&&/ellipse|circle|daire|elips/.test(nm))shape='ellipse';else if(shape==='rect'&&/diamond|decision|karar|karo|mekik/.test(nm))shape='diamond';
+        const fp=num(sF('FillPattern','Fill'),1),lp=num(sF('LinePattern','Line'),1),ft=num(sF('FillForegndTrans','Fill'),0),lt=num(sF('LineColorTrans','Line'),0);
+        const fg=vColor(sF('FillForegnd','Fill'))||'#ffffff',bk=vColor(sF('FillBkgnd','Fill'))||'#ffffff',HT={2:'f',3:'+',4:'x',5:'b',6:'h',7:'v'},pat=fp>1&&fp<25;
+        let fill=noFill||fp===0||ft>=.6?'none':pat?bk:ft>.03?mix(fg,ft):fg;const wantLine=lp!==0&&hasLine&&lt<.9;
+        const st=chOf(S),tr=q90(ang+ta),pc=px(tcx,tcy),mx=box.x+box.w/2,my=box.y+box.h/2;
+        const va=c.VerticalAlign??styleCell(ctx.styles,sh.getAttribute('TextStyle'),'VerticalAlign','Text');
+        // yazı şeklin ortasında değilse (etiket altta, üstte, kenarda…) ayrı bir yazı olarak Visio'daki yerine konur
+        const inC=S.text&&Math.hypot(pc[0]-mx,pc[1]-my)<2.5&&!((va==='0'||va==='2')&&th*PXI>S.text.split('\n').length*st.fs*1.3+6);
+        const bare=fill==='none'&&!wantLine;
+        if(bare){if(S.text){const t=addText();if(id)idMap[id]=t.id}await finish();continue}
+        const rot=inC?tr.rot:0,sw90=rot===90||rot===270,W=sw90?box.h:box.w,H=sw90?box.w:box.h;
+        n=mkNode({shape,text:inC?S.text:'',...st,w:r2(Math.max(1,W)),mh:r2(Math.max(1,H)),fill,stroke:vColor(sF('LineColor','Line'))||'#000000',sw:wantLine?Math.max(.4,r2(num(sF('LineWeight','Line'),.01)*PXI)):0,fz:1});
+        if(pat&&ft<.6&&!noFill&&HT[fp]||pat&&fp>7&&ft<.6&&!noFill){n.ht=HT[fp]||'d';n.hc=fg;n.hg=4;n.hw=.5}
+        n.h=n.mh;n.x=r2(mx-n.w/2);n.y=r2(my-n.mh/2);if(rot)n.rot=rot;
+        if(inC)fitFs(n,Math.max(4,Math.min(n.w,Math.max(tw*PXI,n.w*.5))-2),n.mh);
+        if(inC&&n.al!=='center'){const lw=Math.max(...wrapLines(n,Math.max(4,n.w-2)).map(l=>txtW(n,l)));n.fp=r2(Math.max(1,Math.min(num(c[n.al==='left'?'LeftMargin':'RightMargin'],.0556)*PXI,n.w-lw-2)))}
+        fin(n);if(S.text&&!inC)addText();await finish()}
     };
-    const shapesEl=kid(pd.documentElement,'Shapes');if(shapesEl)await walk(shapesEl,(x,y)=>[x,y],null);
+    const shapesEl=kid(pd.documentElement,'Shapes');if(shapesEl)await walk(kids(shapesEl,'Shape').map(x=>[x,null]),(x,y)=>[x,y],null,0,null);
     // bağlantılar
-    const conn={};const cs=kid(pd.documentElement,'Connects');
-    if(cs)for(const c of kids(cs,'Connect')){const f=c.getAttribute('FromSheet'),cell=c.getAttribute('FromCell')||'',to=c.getAttribute('ToSheet');(conn[f]||(conn[f]={}))[/^Begin/.test(cell)?'a':'b']=to}
+    const conn={};const cns=kid(pd.documentElement,'Connects'),byN=new Map(B.nodes.map(n=>[n.id,n])),real=B.nodes.filter(n=>n.shape!=='text'),vb=new Map(real.map(n=>[n.id,vbox(n)]));
+    if(cns)for(const c of kids(cns,'Connect')){const f=c.getAttribute('FromSheet'),cell=c.getAttribute('FromCell')||'',to=c.getAttribute('ToSheet');(conn[f]||(conn[f]={}))[/^Begin/.test(cell)?'a':'b']=to}
+    const solid=real.filter(n=>n.fill!=='none'||n.shape==='image');
+    const topE=[],ARW=[3.5,4.5,6,8,10,13,17];
     for(const L of lines){
-      const cn=conn[L.id]||{},P=L.pts.map(([x,y])=>[x*PXI,(PH-y)*PXI]);
-      const near=p=>{let best=null,bd=6;for(const n of B.nodes){if(n.shape==='pt')continue;const dx=Math.max(n.x-p[0],0,p[0]-(n.x+n.w)),dy=Math.max(n.y-p[1],0,p[1]-(n.y+n.mh)),d=Math.hypot(dx,dy);if(d<bd){bd=d;best=n}}return best};
-      const end=(which,p)=>{const to=which==='a'?cn.a:cn.b;if(to&&idMap[to])return idMap[to];
-        const nn=near(p);if(nn){(cn.snap||(cn.snap={}))[which]=1;return nn.id}const pt=mkNode({shape:'pt',w:10,mh:10,h:10,fill:'none',sw:0,x:p[0]-5,y:p[1]-5});B.nodes.push(pt);return pt.id};
-      const a=end('a',P[0]),b=end('b',P[P.length-1]);if(a===b)continue;
-      const c=L.c,ba=num(c.BeginArrow,0),ea=num(c.EndArrow,0),col=/^#[0-9a-f]{6}$/i.test(c.LineColor||'')?c.LineColor.toLowerCase():'#5b6475';
-      const isN=id=>{const q=B.nodes.find(x=>x.id===id);return q&&q.shape!=='pt'},glued=isN(a)&&isN(b);
-      const o={color:col,w:Math.max(1,Math.round(num(c.LineWeight,.0208)*PXI*10)/10),dash:num(c.LinePattern,1)>1,dir:ea>0?'end':ba>0?'start':'none'};o.arrow=o.dir!=='none';
-      if(glued||P.length<=2)B.edges.push(mkEdge(a,'auto',b,'auto',{...o,style:glued?'elbow':'straight'}));
-      else B.edges.push(mkEdge(a,'auto',b,'auto',{...o,style:'manual',way:P.slice(1,-1).map(p=>[Math.round(p[0]),Math.round(p[1])])}));
-    }
+      const cn=conn[L.id]||{},P=[];for(const p of L.pts){const q=P[P.length-1];if(q&&Math.hypot(p[0]-q[0],p[1]-q[1])<.3)continue;
+        const o=P[P.length-2];if(o){const dx=p[0]-o[0],dy=p[1]-o[1],D=Math.hypot(dx,dy)||1;if(Math.abs((q[0]-o[0])*dy-(q[1]-o[1])*dx)/D<.25&&(q[0]-o[0])*(p[0]-q[0])+(q[1]-o[1])*(p[1]-q[1])>=0)P.pop()}P.push([r2(p[0]),r2(p[1])])}
+      if(P.length<2)continue;
+      // uç: Visio'da yapışıksa ya da tam kenardaysa şekle bağlanır; yeri değişmez (q:x:y oranı)
+      const edgeNear=p=>{let best=null,ba=1e12;for(const n of real){const v=vb.get(n.id);if(p[0]<v.x-1.5||p[0]>v.x+v.w+1.5||p[1]<v.y-1.5||p[1]>v.y+v.h+1.5)continue;
+        const d=Math.min(Math.abs(p[0]-v.x),Math.abs(p[0]-v.x-v.w),Math.abs(p[1]-v.y),Math.abs(p[1]-v.y-v.h));if(d<=1.5&&v.w*v.h<ba){ba=v.w*v.h;best=n}}return best};
+      const end=(w,p)=>{const to=cn[w];let n=to&&idMap[to]?byN.get(idMap[to]):null;if(n&&n.shape!=='text'){const v=vbox(n),m=Math.max(6,Math.min(v.w,v.h)*.5);if(p[0]<v.x-m||p[0]>v.x+v.w+m||p[1]<v.y-m||p[1]>v.y+v.h+m)n=null}else n=null;
+        if(!n)n=edgeNear(p);if(!n)return null;
+        const r=(360-rotOf(n))%360,q=r?rotPt({x:n.x,y:n.y,w:n.w,h:n.mh,shape:'rect',rot:r},p):p;return {id:n.id,s:`q:${Math.round((q[0]-n.x)/n.w*1e4)/1e4}:${Math.round((q[1]-n.y)/n.mh*1e4)/1e4}`}};
+      const free=p=>{const n=mkNode({shape:'pt',w:10,mh:10,h:10,fill:'none',sw:0,x:r2(p[0]-5),y:r2(p[1]-5)});B.nodes.push(n);byN.set(n.id,n);return {id:n.id,s:'auto'}};
+      const a=end('a',P[0])||free(P[0]);let b=end('b',P[P.length-1])||free(P[P.length-1]);if(b.id===a.id)b=free(P[P.length-1]);
+      const ba=num(L.sty('BeginArrow','Line'),0),ea=num(L.sty('EndArrow','Line'),0),dir=ea>0?'end':ba>0?'start':'none',ak=dir==='end'?ea:ba,lw=Math.max(.4,r2(num(L.sty('LineWeight','Line'),.01)*PXI));
+      const o={color:vColor(L.sty('LineColor','Line'))||'#000000',w:lw,dash:num(L.sty('LinePattern','Line'),1)>1,dir,arrow:dir!=='none'};
+      if(dir!=='none'){const z=num(L.sty(dir==='end'?'EndArrowSize':'BeginArrowSize','Line'),2);o.al=r2((ARW[z]||6)*(.6+lw*.4));if([10,11,20,21,22,41,42].includes(ak)){o.ak='dot';o.al=r2(o.al*.75)}}
+      const way=P.slice(1,-1),orth=P.every((p,i)=>!i||Math.abs(p[0]-P[i-1][0])<.5||Math.abs(p[1]-P[i-1][1])<.5);
+      const e=mkEdge(a.id,a.s,b.id,b.s,{...o,...(way.length?{style:'manual',way}:{style:'straight'})});if(way.length&&!orth)e.ex=1;
+      B.edges.push(e);
+      // şekillerin üstünden geçen çizgi (Visio sırasına göre) üst katmana alınır
+      let up=false;for(const n of solid){if(zOf.get(n.id)>L.z)continue;const v=vb.get(n.id);if(P.some((p,i)=>{if(!i)return false;const q=P[i-1];for(const t of [.02,.25,.5,.75,.98]){const x=q[0]+(p[0]-q[0])*t,y=q[1]+(p[1]-q[1])*t;if(x>v.x+.5&&x<v.x+v.w-.5&&y>v.y+.5&&y<v.y+v.h-.5)return true}return false})){up=true;break}}
+      if(up||o.ak)topE.push(e)}
+    if(topE.length){const l0=uid('ly'),l1=uid('ly');B.layers=[{id:l0,name:__T('Çizim')},{id:l1,name:__T('Üst çizgiler')}];B.lyA=l0;const T=new Set(topE);
+      for(const n of B.nodes)n.ly=l0;for(const e of B.edges){e.ly=T.has(e)?l1:l0;if(T.has(e))for(const k of [e.a,e.b]){const n=byN.get(k);if(n.shape==='pt')n.ly=l1}}}
     if(B.nodes.length)boards.push(B);
   }
   if(!boards.length)throw new Error('Dosyada içe aktarılacak şekil bulunamadı');
@@ -4582,8 +4642,8 @@ const vColor=v=>{if(v==null||v==='')return null;if(/^#[0-9a-f]{6}$/i.test(v))ret
 // stil sayfaları (document.xml): şekil kendisi belirtmediğinde dolgu/çizgi buradan gelir
 function parseStyles(xml){const st={};if(!xml)return st;const d=new DOMParser().parseFromString(xml,'application/xml');
   for(const s of d.getElementsByTagName('StyleSheet')){const cells={};for(const c of kids(s,'Cell'))cells[c.getAttribute('N')]=c.getAttribute('V');
-    st[s.getAttribute('ID')]={cells,line:s.getAttribute('LineStyle'),fill:s.getAttribute('FillStyle')}}return st}
-function styleCell(styles,id,name,kind,guard){let n=0;while(id!=null&&styles[id]&&n++<12){const s=styles[id];if(s.cells[name]!=null)return s.cells[name];id=kind==='Line'?s.line:s.fill}return null}
+    st[s.getAttribute('ID')]={cells,line:s.getAttribute('LineStyle'),fill:s.getAttribute('FillStyle'),text:s.getAttribute('TextStyle')}}return st}
+function styleCell(styles,id,name,kind,guard){let n=0;while(id!=null&&styles[id]&&n++<12){const s=styles[id];if(s.cells[name]!=null)return s.cells[name];id=kind==='Line'?s.line:kind==='Text'?s.text:s.fill}return null}
 const M2=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]];
 const MP=(T,x,y)=>[T[0]*x+T[2]*y+T[4],T[1]*x+T[3]*y+T[5]];
 function localM(c){const w=num(c.Width,0),h=num(c.Height,0),lx=num(c.LocPinX,w/2),ly=num(c.LocPinY,h/2),an=num(c.Angle,0),fx=c.FlipX==='1'?-1:1,fy=c.FlipY==='1'?-1:1;
@@ -4620,7 +4680,7 @@ function geomPaths(g,w,h){
   return subs.filter(s=>s.length>1);
 }
 // bir Visio şeklini (gruplar ve alt şekillerle) kendi çerçevesinde SVG'ye çizer
-async function shapeSvg(top,topM,M,ctx){
+async function shapeSvg(top,topM,M,ctx,own){
   const S0=vShape(top,topM),W=num(S0.cells.Width,0),H=num(S0.cells.Height,0);
   const K=PXI,base=[K,0,0,-K,0,K*H];let out='',count=0,hadImg=false,X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;
   const grow=q=>{if(q[0]<X0)X0=q[0];if(q[0]>X1)X1=q[0];if(q[1]<Y0)Y0=q[1];if(q[1]>Y1)Y1=q[1]};
@@ -4640,6 +4700,7 @@ async function shapeSvg(top,topM,M,ctx){
       const fill=g.cells.NoFill==='1'||fp===0?'none':fc,stroke=g.cells.NoLine==='1'||lp===0?'none':lc;if(fill==='none'&&stroke==='none')continue;
       out+=`<path d="${d}" fill="${fill}"${ft>0&&fill!=='none'?` fill-opacity="${r1(1-ft)}"`:''} stroke="${stroke}" stroke-width="${r1(lw*sk*10)/10}" stroke-linejoin="round" fill-rule="evenodd"${lp>1?` stroke-dasharray="${r1(lw*3)} ${r1(lw*2)}"`:''}/>`;count++}
     // alt şekiller
+    if(own)return;
     const inner=kid(el,'Shapes'),src=inner?kids(inner,'Shape').map(ch=>[ch,Mm&&ch.getAttribute('MasterShape')?Mm.byId[ch.getAttribute('MasterShape')]:null])
       :(mel&&kid(mel,'Shapes')?kids(kid(mel,'Shapes'),'Shape').map(ch=>[ch,null]):[]);
     for(const [ch,cm] of src){const Mc=ch.getAttribute('Master')&&ctx.masters?ctx.masters[ch.getAttribute('Master')]:Mm;
@@ -5447,7 +5508,7 @@ const STOPS=['et_tablo_isik_ana','et_tablo_isik_tali','et_tablo_kuvvet_ana','et_
 const isSrc=n=>!!n&&(BRK.includes(n.shape)||LEGACY_BRK.includes(n.shape));
 const pxM=px=>realCm(px)/100;
 function edgeLenPx(e){const A=get(e.a),B=get(e.b);if(!A||!B)return 0;const [sa,sb]=sidesOf(e,A,B),pa=anchor(A,sa),pb=anchor(B,sb);
-  let pts=e.style==='manual'&&e.way&&e.way.length?manualPts(pa,sa,e.way,pb,sb):e.style==='straight'||e.style==='curve'?[pa,pb]:clean(elbow(pa,nrm(sa),pb,nrm(sb)));
+  let pts=e.style==='manual'&&e.way&&e.way.length?(e.ex?[pa,...e.way.map(q=>[q[0],q[1]]),pb]:manualPts(pa,sa,e.way,pb,sb)):e.style==='straight'||e.style==='curve'?[pa,pb]:clean(elbow(pa,nrm(sa),pb,nrm(sb)));
   let L=0;for(let i=1;i<pts.length;i++)L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);return e.style==='curve'?L*1.12:L}
 function edgeSides(e){const A=get(e.a),B=get(e.b);if(!A||!B)return ['',''];const [sa,sb]=sidesOf(e,A,B);return [uw(sa),uw(sb)]}
 const outSide=(n,s)=>{if(BRK.includes(n.shape))return /^b:1:/.test(s);const b=baseSide(s);return b==='bottom'||b==='right'};

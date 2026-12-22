@@ -8,7 +8,7 @@ def patch(s):
         "  n.w=tbRound(tbSum(tb.c));n.mh=tbRound(tbSum(tb.r));\n  el.style.width=n.w+'px';el.style.minHeight=n.mh+'px';")
     # ---------- iç boşluklar (pk) ölçeğe uysun: küçültülen kutuda yazı gereksiz sarılmasın ----------
     rep("function pads(n){\n  if(isSym(n))return symPads(n);\n  switch(n.shape){",
-        "function pads(n){const q=pads0(n),k=+n.pk;if(isSym(n)||!(k>0)||Math.abs(k-1)<.002)return q;const pr=n.shape==='diamond'||n.shape==='ellipse'||n.shape==='hexagon'||n.shape==='para';return {t:q.t*k,b:q.b*k,l:pr?q.l:q.l*k,r:pr?q.r:q.r*k}}\nfunction pads0(n){\n  if(isSym(n))return symPads(n);\n  switch(n.shape){")
+        "function pads(n){if(n.fz&&!isSym(n))return {t:0,b:0,l:n.al==='left'&&n.fp||1,r:n.al==='right'&&n.fp||1};const q=pads0(n),k=+n.pk;if(isSym(n)||!(k>0)||Math.abs(k-1)<.002)return q;const pr=n.shape==='diamond'||n.shape==='ellipse'||n.shape==='hexagon'||n.shape==='para';return {t:q.t*k,b:q.b*k,l:pr?q.l:q.l*k,r:pr?q.r:q.r*k}}\nfunction pads0(n){\n  if(isSym(n))return symPads(n);\n  switch(n.shape){")
     rep("function vpads(n){ // dikey yazıda ekran üzerindeki iç boşluklar\n",
         "function vpads(n){const q=vpads0(n),k=+n.pk;if(!(k>0)||Math.abs(k-1)<.002)return q;const pr=n.shape==='diamond'||n.shape==='ellipse'||n.shape==='cyl';return {t:pr?q.t:q.t*k,b:pr?q.b:q.b*k,l:q.l*k,r:q.r*k}}\nfunction vpads0(n){ // dikey yazıda ekran üzerindeki iç boşluklar\n")
     rep(".tbc{box-sizing:border-box;min-width:0;padding:4px 8px;",".tbc{box-sizing:border-box;min-width:0;padding:calc(4px*var(--tbk,1)) calc(8px*var(--tbk,1));")

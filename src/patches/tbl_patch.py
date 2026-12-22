@@ -79,8 +79,8 @@ def patch(s):
     rep("  if(drag.type==='rz'){const dx=(e.clientX-drag.sx)/view.z,dy=(e.clientY-drag.sy)/view.z;drag.moved=true;",
         "  if(drag.type==='tbg'){tblGripMove(e);return}\n"
         "  if(drag.type==='rz'){const dx=(e.clientX-drag.sx)/view.z,dy=(e.clientY-drag.sy)/view.z;drag.moved=true;")
-    rep("n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy))}render();return}",
-        "n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:24,sn(drag.h0+dy));if(n.shape==='table')tblResizeTo(n,n.w,n.mh)}render();return}")
+    rep("n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:n.fz?3:24,sn(drag.h0+dy))}render();return}",
+        "n.mh=n.shape==='image'?Math.round(n.w*(n.ar||1)):symFixed(n)?symMinH(n):Math.max(ar_?5:n.fz?3:24,sn(drag.h0+dy));if(n.shape==='table')tblResizeTo(n,n.w,n.mh)}render();return}")
     rep("  if(d.type==='move'||d.type==='rz'){if(d.moved)pushHist(d.snap);render();return}",
         "  if(d.type==='move'||d.type==='rz'||d.type==='tbg'){if(d.moved)pushHist(d.snap);render();return}")
 
