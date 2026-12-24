@@ -3073,3 +3073,8 @@ Giriş sayısı	Number of inputs
 Her satır bir porttur. Boş satır aralık bırakır; # ile başlayan satır yeni bölüm açar.	Each line is a port. An empty line leaves a gap; a line starting with # opens a new section.
 Alt yazı (IP adresi, not)	Footer (IP address, note)
 Cihaz güncellendi	Device updated
+Grubu orantılı boyutlandır (yazılar ve çizgiler birlikte)	Resize the group proportionally (text and lines together)
+Köşeden boyutlandır	Resize from the corner
+Yazı da birlikte büyür / küçülür ·	Text grows / shrinks with it ·
+: oranı koru ·	: keep the ratio ·
+: yazı aynı kalsın · grubun köşesi her şeyi orantılı ölçekler	: keep the text size · the corner of a group scales everything proportionally

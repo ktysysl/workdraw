@@ -2,6 +2,16 @@
 
 Masaüstü (Windows .exe, Electron) + tarayıcı sürümü. Proje dosyası: `.wdf` (eski `.cbs` ve `.json` açılır; kaydedince aynı adla `.wdf` olur).
 
+## 2.13.0 (24 Aralık 2026)
+- **Grup tek köşesinden boyutlandırılıyor.** Grubu seçince çerçevenin sağ alt köşesinde bir tutamaç çıkıyor; sürükleyince gruptaki her şey aynı oranda büyüyüp küçülüyor, oran yüzde olarak yazıyor.
+  - Kutular, semboller, cihaz blokları, tablolar, resimler, **yazılar**, çizgi kalınlıkları, oklar, dirsekler ve köşe yuvarlaklıkları birlikte ölçekleniyor; satır düzeni ve bağlantılar değişmiyor.
+  - Kilitli öğe içeren grupta tutamaç çıkmıyor. 800'den çok öğeli grupta sürüklerken yalnız çerçeve görünüyor, bırakınca uygulanıyor.
+- **Tek öğede de yazı birlikte ölçekleniyor.** Köşeden büyütüp küçültünce yazı da büyüyüp küçülüyor. Yalnız genişletince ya da yalnız uzatınca yazı aynı kalıyor.
+  - **Shift**: en–boy oranı korunur. **Alt**: yazı boyutu aynı kalır.
+- **Serbest çizgiler artık gruba giriyor.** Önceden gruplayınca dışarıda kalıyor, grup taşınınca yerinde duruyorlardı. Gruptaki çizgiye ilk tık grubu, ikinci tık çizgiyi seçiyor.
+- Kalabalık tabloda 60'tan çok öğe seçiliyken bağlantı noktaları çizilmiyor.
+- Test: `tests/t350/resize.js`.
+
 ## 2.12.0 (22 Aralık 2026)
 - **89 yeni sembol.** Gerçek bir yayın tesisi Visio çiziminde geçip WorkDraw'da olmayan cihaz, parça ve işaretler, tamamlayıcılarıyla birlikte eklendi (hepsi kendi çizimimiz, marka adı yok).
   - **Broadcast (8 → 67):** 40 cihaz bloğu (CCU, kamera, playout, CG, görüntü mikseri, ana kumanda, SDI router 12 / 32 / 96, video patch, multiviewer, frame senkronizör, up/down/cross ve HDMI / SDI dönüştürücüler, scan converter, ses gömücü / ayırıcı, dağıtıcılar, modüler kasa, encoder, decoder, IRD, IP decoder, bonding alıcısı, yazılım mikseri, ingest, videowall sunucusu, LED işlemcisi, WFM, ses monitörü, ses mikseri, senkron üreteci, genel cihaz) ve 19 küçük sembol (Jimmy jib, stüdyo ve PTZ kamera, prompter, LED duvar, SMPTE fiber, sinyal etiketleri…).

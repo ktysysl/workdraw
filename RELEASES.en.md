@@ -3,6 +3,16 @@
 Desktop (Windows `.exe`, Electron) + browser edition. Project file: `.wdf` (old `.cbs` and `.json` files still open; saving writes a `.wdf` with the same name).
 Turkish version of these notes: [RELEASES.md](RELEASES.md)
 
+## 2.13.0 (24 December 2026)
+- **Resize a whole group from one corner.** Selecting a group shows a handle at the bottom right corner of its frame; dragging it scales everything in the group by the same ratio and shows the percentage.
+  - Boxes, symbols, device blocks, tables, pictures, **text**, line widths, arrows, elbows and corner radii scale together; line breaks and connections stay as they are.
+  - The handle is not shown for a group that contains a locked item. For groups with more than 800 items only the frame is shown while dragging and the change is applied on release.
+- **Text also scales when you resize a single item.** Dragging the corner makes the text larger or smaller with the box. Making it only wider or only taller leaves the text as it is.
+  - **Shift**: keep the aspect ratio. **Alt**: keep the text size.
+- **Free lines can now be part of a group.** Before, they were left out and stayed behind when the group moved. The first click on a line in a group selects the group, the second one selects the line.
+- On crowded boards connection points are not drawn while more than 60 items are selected.
+- Test: `tests/t350/resize.js`.
+
 ## 2.12.0 (22 December 2026)
 - **89 new symbols.** Devices, parts and marks that appear in a real broadcast facility Visio drawing but were missing in WorkDraw, plus matching ones (all our own drawings, no brand names).
   - **Broadcast (8 → 67):** 40 device blocks (CCU, camera, playout, CG, vision mixer, master control, SDI router 12 / 32 / 96, video patch, multiviewers, frame synchronizer, up/down/cross and HDMI / SDI converters, scan converter, audio embedder / de-embedder, distribution amplifiers, modular frame, encoder, decoder, IRD, IP decoder, bonding receiver, software mixer, ingest, videowall server, LED processor, WFM, audio monitor, audio mixer, sync generator, generic device) and 19 small symbols (jimmy jib, studio and PTZ camera, prompter, LED wall, SMPTE fiber, signal tags…).
